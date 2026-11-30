@@ -1,5 +1,14 @@
 # Changelog
 
+## [3.3.4](https://github.com/conductor-is/quickbooks-desktop-python/compare/v3.3.3...v3.3.4) (2026-11-29)
+
+
+### Bug Fixes
+
+* **api:** give the deposit payment refusal its own code and safer advice ([a7936a7](https://github.com/conductor-is/quickbooks-desktop-python/commit/a7936a7d3ecedead1ce3742d6fbe374662c2fd0c))
+* **api:** refuse a deposit update that adds a payment beside kept lines ([32985bf](https://github.com/conductor-is/quickbooks-desktop-python/commit/32985bf1b0e0205a931ce348bd068205b5949dc2))
+* **api:** stop refusing a deposit update that adds a payment line ([d50a165](https://github.com/conductor-is/quickbooks-desktop-python/commit/d50a165a6597b19768e88bcae2bf3846f006adae))
+
 ## [3.3.3](https://github.com/conductor-is/quickbooks-desktop-python/compare/v3.3.2...v3.3.3) (2026-11-28)
 
 
