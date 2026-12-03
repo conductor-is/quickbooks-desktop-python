@@ -132,7 +132,7 @@ class DiscountItem(BaseModel):
     object types.
     """
 
-    account: Account
+    account: Optional[Account] = None
     """
     The posting account to which transactions involving this discount item are
     posted for tracking discounts.
