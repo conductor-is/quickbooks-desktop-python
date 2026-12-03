@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.3.5](https://github.com/conductor-is/quickbooks-desktop-python/compare/v3.3.4...v3.3.5) (2026-12-03)
+
+
+### Bug Fixes
+
+* **qbd:** handle discount items without accounts ([d80733e](https://github.com/conductor-is/quickbooks-desktop-python/commit/d80733eb12f6966f831c2111f6ad71406966317c))
+
 ## [3.3.4](https://github.com/conductor-is/quickbooks-desktop-python/compare/v3.3.3...v3.3.4) (2026-11-29)
 
 
