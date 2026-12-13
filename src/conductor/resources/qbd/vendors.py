@@ -863,19 +863,34 @@ class VendorsResource(SyncAPIResource):
           total_balance: Filter for vendors whose `totalBalance` equals this amount, represented as a
               decimal string. You can only use one total-balance filter at a time.
 
+              Decimal string format: exactly 2 decimal places when cents are included and up
+              to 13 digits before the decimal point (for example, "123.45").
+
           total_balance_greater_than: Filter for vendors whose `totalBalance` is greater than this amount, represented
               as a decimal string. You can only use one total-balance filter at a time.
+
+              Decimal string format: exactly 2 decimal places when cents are included and up
+              to 13 digits before the decimal point (for example, "123.45").
 
           total_balance_greater_than_or_equal_to: Filter for vendors whose `totalBalance` is greater than or equal to this amount,
               represented as a decimal string. You can only use one total-balance filter at a
               time.
 
+              Decimal string format: exactly 2 decimal places when cents are included and up
+              to 13 digits before the decimal point (for example, "123.45").
+
           total_balance_less_than: Filter for vendors whose `totalBalance` is less than this amount, represented as
               a decimal string. You can only use one total-balance filter at a time.
+
+              Decimal string format: exactly 2 decimal places when cents are included and up
+              to 13 digits before the decimal point (for example, "123.45").
 
           total_balance_less_than_or_equal_to: Filter for vendors whose `totalBalance` is less than or equal to this amount,
               represented as a decimal string. You can only use one total-balance filter at a
               time.
+
+              Decimal string format: exactly 2 decimal places when cents are included and up
+              to 13 digits before the decimal point (for example, "123.45").
 
           updated_after: Filter for vendors updated on or after this date/time. Accepts the following ISO
               8601 formats:
@@ -1835,19 +1850,34 @@ class AsyncVendorsResource(AsyncAPIResource):
           total_balance: Filter for vendors whose `totalBalance` equals this amount, represented as a
               decimal string. You can only use one total-balance filter at a time.
 
+              Decimal string format: exactly 2 decimal places when cents are included and up
+              to 13 digits before the decimal point (for example, "123.45").
+
           total_balance_greater_than: Filter for vendors whose `totalBalance` is greater than this amount, represented
               as a decimal string. You can only use one total-balance filter at a time.
+
+              Decimal string format: exactly 2 decimal places when cents are included and up
+              to 13 digits before the decimal point (for example, "123.45").
 
           total_balance_greater_than_or_equal_to: Filter for vendors whose `totalBalance` is greater than or equal to this amount,
               represented as a decimal string. You can only use one total-balance filter at a
               time.
 
+              Decimal string format: exactly 2 decimal places when cents are included and up
+              to 13 digits before the decimal point (for example, "123.45").
+
           total_balance_less_than: Filter for vendors whose `totalBalance` is less than this amount, represented as
               a decimal string. You can only use one total-balance filter at a time.
+
+              Decimal string format: exactly 2 decimal places when cents are included and up
+              to 13 digits before the decimal point (for example, "123.45").
 
           total_balance_less_than_or_equal_to: Filter for vendors whose `totalBalance` is less than or equal to this amount,
               represented as a decimal string. You can only use one total-balance filter at a
               time.
+
+              Decimal string format: exactly 2 decimal places when cents are included and up
+              to 13 digits before the decimal point (for example, "123.45").
 
           updated_after: Filter for vendors updated on or after this date/time. Accepts the following ISO
               8601 formats:
