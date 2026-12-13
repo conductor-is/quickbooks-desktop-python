@@ -156,6 +156,9 @@ class CustomerListParams(TypedDict, total=False):
     """
     Filter for customers whose `totalBalance` equals this amount, represented as a
     decimal string. You can only use one total-balance filter at a time.
+
+    Decimal string format: exactly 2 decimal places when cents are included and up
+    to 13 digits before the decimal point (for example, "123.45").
     """
 
     total_balance_greater_than: Annotated[str, PropertyInfo(alias="totalBalanceGreaterThan")]
@@ -163,6 +166,9 @@ class CustomerListParams(TypedDict, total=False):
     Filter for customers whose `totalBalance` is greater than this amount,
     represented as a decimal string. You can only use one total-balance filter at a
     time.
+
+    Decimal string format: exactly 2 decimal places when cents are included and up
+    to 13 digits before the decimal point (for example, "123.45").
     """
 
     total_balance_greater_than_or_equal_to: Annotated[str, PropertyInfo(alias="totalBalanceGreaterThanOrEqualTo")]
@@ -170,12 +176,18 @@ class CustomerListParams(TypedDict, total=False):
     Filter for customers whose `totalBalance` is greater than or equal to this
     amount, represented as a decimal string. You can only use one total-balance
     filter at a time.
+
+    Decimal string format: exactly 2 decimal places when cents are included and up
+    to 13 digits before the decimal point (for example, "123.45").
     """
 
     total_balance_less_than: Annotated[str, PropertyInfo(alias="totalBalanceLessThan")]
     """
     Filter for customers whose `totalBalance` is less than this amount, represented
     as a decimal string. You can only use one total-balance filter at a time.
+
+    Decimal string format: exactly 2 decimal places when cents are included and up
+    to 13 digits before the decimal point (for example, "123.45").
     """
 
     total_balance_less_than_or_equal_to: Annotated[str, PropertyInfo(alias="totalBalanceLessThanOrEqualTo")]
@@ -183,6 +195,9 @@ class CustomerListParams(TypedDict, total=False):
     Filter for customers whose `totalBalance` is less than or equal to this amount,
     represented as a decimal string. You can only use one total-balance filter at a
     time.
+
+    Decimal string format: exactly 2 decimal places when cents are included and up
+    to 13 digits before the decimal point (for example, "123.45").
     """
 
     updated_after: Annotated[str, PropertyInfo(alias="updatedAfter")]
