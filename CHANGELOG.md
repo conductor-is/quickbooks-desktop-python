@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.4.0](https://github.com/conductor-is/quickbooks-desktop-python/compare/v3.3.5...v3.4.0) (2026-12-14)
+
+
+### Features
+
+* **api:** return Markdown error messages when a request asks ([3c99f2d](https://github.com/conductor-is/quickbooks-desktop-python/commit/3c99f2d24e61835ab0684c512a17846b92220dd3))
+
 ## [3.3.5](https://github.com/conductor-is/quickbooks-desktop-python/compare/v3.3.4...v3.3.5) (2026-12-03)
 
 
