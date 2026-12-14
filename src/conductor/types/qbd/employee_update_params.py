@@ -133,7 +133,7 @@ class EmployeeUpdateParams(TypedDict, total=False):
     Desktop: sign in as Admin in Single-User Mode and go to
     `Edit > Preferences > Integrated Applications > Company Preferences`, select the
     app, click `Properties`, then check "Allow this application to access personal
-    data such as Social Security Numbers and customer credit card information".
+    data such as Social Security Number and customer Credit Card information".
     """
 
     employee_type: Annotated[Literal["officer", "owner", "regular", "statutory"], PropertyInfo(alias="employeeType")]
@@ -620,7 +620,7 @@ class EmployeePayrollVacationHours(TypedDict, total=False):
 class EmployeePayroll(TypedDict, total=False):
     """The employee's payroll information.
 
-    **IMPORTANT**: QuickBooks Desktop requires the connected app to have personal data access enabled to update this field. If updating this field fails with a personal data permission error, confirm this setting is enabled in QuickBooks Desktop: sign in as Admin in Single-User Mode and go to `Edit > Preferences > Integrated Applications > Company Preferences`, select the app, click `Properties`, then check "Allow this application to access personal data such as Social Security Numbers and customer credit card information".
+    **IMPORTANT**: QuickBooks Desktop requires the connected app to have personal data access enabled to update this field. If updating this field fails with a personal data permission error, confirm this setting is enabled in QuickBooks Desktop: sign in as Admin in Single-User Mode and go to `Edit > Preferences > Integrated Applications > Company Preferences`, select the app, click `Properties`, then check "Allow this application to access personal data such as Social Security Number and customer Credit Card information".
     """
 
     class_id: Annotated[str, PropertyInfo(alias="classId")]
