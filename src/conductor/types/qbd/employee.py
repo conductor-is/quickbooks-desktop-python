@@ -343,7 +343,7 @@ class EmployeePayrollVacationHours(BaseModel):
 class EmployeePayroll(BaseModel):
     """The employee's payroll information.
 
-    **IMPORTANT**: QuickBooks Desktop only returns this field if the connected app has personal data access enabled. If this field is `null` or missing, confirm this setting is enabled in QuickBooks Desktop: sign in as Admin in Single-User Mode and go to `Edit > Preferences > Integrated Applications > Company Preferences`, select the app, click `Properties`, then check "Allow this application to access personal data such as Social Security Numbers and customer credit card information".
+    **IMPORTANT**: QuickBooks Desktop only returns this field if the connected app has personal data access enabled. If this field is `null` or missing, confirm this setting is enabled in QuickBooks Desktop: sign in as Admin in Single-User Mode and go to `Edit > Preferences > Integrated Applications > Company Preferences`, select the app, click `Properties`, then check "Allow this application to access personal data such as Social Security Number and customer Credit Card information".
     """
 
     class_: Optional[EmployeePayrollClass] = FieldInfo(alias="class", default=None)
@@ -512,7 +512,7 @@ class Employee(BaseModel):
     Mode and go to
     `Edit > Preferences > Integrated Applications > Company Preferences`, select the
     app, click `Properties`, then check "Allow this application to access personal
-    data such as Social Security Numbers and customer credit card information".
+    data such as Social Security Number and customer Credit Card information".
     """
 
     employee_type: Optional[Literal["officer", "owner", "regular", "statutory"]] = FieldInfo(
