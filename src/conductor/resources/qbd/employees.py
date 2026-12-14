@@ -547,7 +547,7 @@ class EmployeesResource(SyncAPIResource):
               Desktop: sign in as Admin in Single-User Mode and go to
               `Edit > Preferences > Integrated Applications > Company Preferences`, select the
               app, click `Properties`, then check "Allow this application to access personal
-              data such as Social Security Numbers and customer credit card information".
+              data such as Social Security Number and customer Credit Card information".
 
           employee_type: The employee type. This affects payroll taxes - a statutory employee is defined
               as an employee by statute. Note that owners/partners are typically on the "Other
@@ -1450,7 +1450,7 @@ class AsyncEmployeesResource(AsyncAPIResource):
               Desktop: sign in as Admin in Single-User Mode and go to
               `Edit > Preferences > Integrated Applications > Company Preferences`, select the
               app, click `Properties`, then check "Allow this application to access personal
-              data such as Social Security Numbers and customer credit card information".
+              data such as Social Security Number and customer Credit Card information".
 
           employee_type: The employee type. This affects payroll taxes - a statutory employee is defined
               as an employee by statute. Note that owners/partners are typically on the "Other
