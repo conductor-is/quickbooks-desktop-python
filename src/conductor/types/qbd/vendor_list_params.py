@@ -134,32 +134,32 @@ class VendorListParams(TypedDict, total=False):
 
     total_balance: Annotated[str, PropertyInfo(alias="totalBalance")]
     """
-    Filter for vendors whose `totalBalance` equals this amount, represented as a
-    decimal string. You can only use one total-balance filter at a time.
+    Filter for vendors whose `balance` equals this amount, represented as a decimal
+    string. You can only use one total-balance filter at a time.
     """
 
     total_balance_greater_than: Annotated[str, PropertyInfo(alias="totalBalanceGreaterThan")]
     """
-    Filter for vendors whose `totalBalance` is greater than this amount, represented
-    as a decimal string. You can only use one total-balance filter at a time.
+    Filter for vendors whose `balance` is greater than this amount, represented as a
+    decimal string. You can only use one total-balance filter at a time.
     """
 
     total_balance_greater_than_or_equal_to: Annotated[str, PropertyInfo(alias="totalBalanceGreaterThanOrEqualTo")]
     """
-    Filter for vendors whose `totalBalance` is greater than or equal to this amount,
+    Filter for vendors whose `balance` is greater than or equal to this amount,
     represented as a decimal string. You can only use one total-balance filter at a
     time.
     """
 
     total_balance_less_than: Annotated[str, PropertyInfo(alias="totalBalanceLessThan")]
     """
-    Filter for vendors whose `totalBalance` is less than this amount, represented as
-    a decimal string. You can only use one total-balance filter at a time.
+    Filter for vendors whose `balance` is less than this amount, represented as a
+    decimal string. You can only use one total-balance filter at a time.
     """
 
     total_balance_less_than_or_equal_to: Annotated[str, PropertyInfo(alias="totalBalanceLessThanOrEqualTo")]
     """
-    Filter for vendors whose `totalBalance` is less than or equal to this amount,
+    Filter for vendors whose `balance` is less than or equal to this amount,
     represented as a decimal string. You can only use one total-balance filter at a
     time.
     """
