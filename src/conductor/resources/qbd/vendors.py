@@ -860,20 +860,20 @@ class VendorsResource(SyncAPIResource):
 
           status: Filter for vendors that are active, inactive, or both.
 
-          total_balance: Filter for vendors whose `totalBalance` equals this amount, represented as a
+          total_balance: Filter for vendors whose `balance` equals this amount, represented as a decimal
+              string. You can only use one total-balance filter at a time.
+
+          total_balance_greater_than: Filter for vendors whose `balance` is greater than this amount, represented as a
               decimal string. You can only use one total-balance filter at a time.
 
-          total_balance_greater_than: Filter for vendors whose `totalBalance` is greater than this amount, represented
-              as a decimal string. You can only use one total-balance filter at a time.
-
-          total_balance_greater_than_or_equal_to: Filter for vendors whose `totalBalance` is greater than or equal to this amount,
+          total_balance_greater_than_or_equal_to: Filter for vendors whose `balance` is greater than or equal to this amount,
               represented as a decimal string. You can only use one total-balance filter at a
               time.
 
-          total_balance_less_than: Filter for vendors whose `totalBalance` is less than this amount, represented as
-              a decimal string. You can only use one total-balance filter at a time.
+          total_balance_less_than: Filter for vendors whose `balance` is less than this amount, represented as a
+              decimal string. You can only use one total-balance filter at a time.
 
-          total_balance_less_than_or_equal_to: Filter for vendors whose `totalBalance` is less than or equal to this amount,
+          total_balance_less_than_or_equal_to: Filter for vendors whose `balance` is less than or equal to this amount,
               represented as a decimal string. You can only use one total-balance filter at a
               time.
 
@@ -1832,20 +1832,20 @@ class AsyncVendorsResource(AsyncAPIResource):
 
           status: Filter for vendors that are active, inactive, or both.
 
-          total_balance: Filter for vendors whose `totalBalance` equals this amount, represented as a
+          total_balance: Filter for vendors whose `balance` equals this amount, represented as a decimal
+              string. You can only use one total-balance filter at a time.
+
+          total_balance_greater_than: Filter for vendors whose `balance` is greater than this amount, represented as a
               decimal string. You can only use one total-balance filter at a time.
 
-          total_balance_greater_than: Filter for vendors whose `totalBalance` is greater than this amount, represented
-              as a decimal string. You can only use one total-balance filter at a time.
-
-          total_balance_greater_than_or_equal_to: Filter for vendors whose `totalBalance` is greater than or equal to this amount,
+          total_balance_greater_than_or_equal_to: Filter for vendors whose `balance` is greater than or equal to this amount,
               represented as a decimal string. You can only use one total-balance filter at a
               time.
 
-          total_balance_less_than: Filter for vendors whose `totalBalance` is less than this amount, represented as
-              a decimal string. You can only use one total-balance filter at a time.
+          total_balance_less_than: Filter for vendors whose `balance` is less than this amount, represented as a
+              decimal string. You can only use one total-balance filter at a time.
 
-          total_balance_less_than_or_equal_to: Filter for vendors whose `totalBalance` is less than or equal to this amount,
+          total_balance_less_than_or_equal_to: Filter for vendors whose `balance` is less than or equal to this amount,
               represented as a decimal string. You can only use one total-balance filter at a
               time.
 
