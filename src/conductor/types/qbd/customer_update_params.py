@@ -263,12 +263,13 @@ class CustomerUpdateParams(TypedDict, total=False):
     Maximum length: 21 characters.
     """
 
-    preferred_delivery_method: Annotated[
-        Literal["email", "mail", "none"], PropertyInfo(alias="preferredDeliveryMethod")
-    ]
+    preferred_delivery_method: Annotated[Literal["email", "none"], PropertyInfo(alias="preferredDeliveryMethod")]
     """
     The preferred method for delivering invoices and other documents to this
-    customer.
+    customer: `email` or `none`. The value `mail` is returned for a customer set to
+    "Mail" in QuickBooks Desktop but cannot be set through the API, because
+    QuickBooks refuses it on a create or update (tested on QuickBooks Enterprise
+    24.0).
     """
 
     preferred_payment_method_id: Annotated[str, PropertyInfo(alias="preferredPaymentMethodId")]
