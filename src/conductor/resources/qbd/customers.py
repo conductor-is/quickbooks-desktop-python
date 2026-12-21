@@ -92,7 +92,7 @@ class CustomersResource(SyncAPIResource):
         opening_balance_date: Union[str, date] | Omit = omit,
         parent_id: str | Omit = omit,
         phone: str | Omit = omit,
-        preferred_delivery_method: Literal["email", "mail", "none"] | Omit = omit,
+        preferred_delivery_method: Literal["email", "none"] | Omit = omit,
         preferred_payment_method_id: str | Omit = omit,
         price_level_id: str | Omit = omit,
         resale_number: str | Omit = omit,
@@ -267,7 +267,10 @@ class CustomersResource(SyncAPIResource):
               Maximum length: 21 characters.
 
           preferred_delivery_method: The preferred method for delivering invoices and other documents to this
-              customer.
+              customer: `email` or `none`. The value `mail` is returned for a customer set to
+              "Mail" in QuickBooks Desktop but cannot be set through the API, because
+              QuickBooks refuses it on a create or update (tested on QuickBooks Enterprise
+              24.0).
 
           preferred_payment_method_id: The customer's preferred payment method (e.g., cash, check, credit card).
 
@@ -482,7 +485,7 @@ class CustomersResource(SyncAPIResource):
         note: str | Omit = omit,
         parent_id: str | Omit = omit,
         phone: str | Omit = omit,
-        preferred_delivery_method: Literal["email", "mail", "none"] | Omit = omit,
+        preferred_delivery_method: Literal["email", "none"] | Omit = omit,
         preferred_payment_method_id: str | Omit = omit,
         price_level_id: str | Omit = omit,
         resale_number: str | Omit = omit,
@@ -656,7 +659,10 @@ class CustomersResource(SyncAPIResource):
               Maximum length: 21 characters.
 
           preferred_delivery_method: The preferred method for delivering invoices and other documents to this
-              customer.
+              customer: `email` or `none`. The value `mail` is returned for a customer set to
+              "Mail" in QuickBooks Desktop but cannot be set through the API, because
+              QuickBooks refuses it on a create or update (tested on QuickBooks Enterprise
+              24.0).
 
           preferred_payment_method_id: The customer's preferred payment method (e.g., cash, check, credit card).
 
@@ -1131,7 +1137,7 @@ class AsyncCustomersResource(AsyncAPIResource):
         opening_balance_date: Union[str, date] | Omit = omit,
         parent_id: str | Omit = omit,
         phone: str | Omit = omit,
-        preferred_delivery_method: Literal["email", "mail", "none"] | Omit = omit,
+        preferred_delivery_method: Literal["email", "none"] | Omit = omit,
         preferred_payment_method_id: str | Omit = omit,
         price_level_id: str | Omit = omit,
         resale_number: str | Omit = omit,
@@ -1306,7 +1312,10 @@ class AsyncCustomersResource(AsyncAPIResource):
               Maximum length: 21 characters.
 
           preferred_delivery_method: The preferred method for delivering invoices and other documents to this
-              customer.
+              customer: `email` or `none`. The value `mail` is returned for a customer set to
+              "Mail" in QuickBooks Desktop but cannot be set through the API, because
+              QuickBooks refuses it on a create or update (tested on QuickBooks Enterprise
+              24.0).
 
           preferred_payment_method_id: The customer's preferred payment method (e.g., cash, check, credit card).
 
@@ -1521,7 +1530,7 @@ class AsyncCustomersResource(AsyncAPIResource):
         note: str | Omit = omit,
         parent_id: str | Omit = omit,
         phone: str | Omit = omit,
-        preferred_delivery_method: Literal["email", "mail", "none"] | Omit = omit,
+        preferred_delivery_method: Literal["email", "none"] | Omit = omit,
         preferred_payment_method_id: str | Omit = omit,
         price_level_id: str | Omit = omit,
         resale_number: str | Omit = omit,
@@ -1695,7 +1704,10 @@ class AsyncCustomersResource(AsyncAPIResource):
               Maximum length: 21 characters.
 
           preferred_delivery_method: The preferred method for delivering invoices and other documents to this
-              customer.
+              customer: `email` or `none`. The value `mail` is returned for a customer set to
+              "Mail" in QuickBooks Desktop but cannot be set through the API, because
+              QuickBooks refuses it on a create or update (tested on QuickBooks Enterprise
+              24.0).
 
           preferred_payment_method_id: The customer's preferred payment method (e.g., cash, check, credit card).
 

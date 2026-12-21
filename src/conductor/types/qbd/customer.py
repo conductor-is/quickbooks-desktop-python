@@ -762,12 +762,14 @@ class Customer(BaseModel):
     phone: Optional[str] = None
     """The customer's primary telephone number."""
 
-    preferred_delivery_method: Optional[Literal["email", "mail", "none"]] = FieldInfo(
+    preferred_delivery_method: Optional[Literal["email", "none", "mail"]] = FieldInfo(
         alias="preferredDeliveryMethod", default=None
     )
     """
     The preferred method for delivering invoices and other documents to this
-    customer.
+    customer. The value `mail` is returned for a customer set to "Mail" in
+    QuickBooks Desktop, but it cannot be set through the API, because QuickBooks
+    refuses it on a create or update (tested on QuickBooks Enterprise 24.0).
     """
 
     preferred_payment_method: Optional[PreferredPaymentMethod] = FieldInfo(alias="preferredPaymentMethod", default=None)
