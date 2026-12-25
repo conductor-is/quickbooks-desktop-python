@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.4.1](https://github.com/conductor-is/quickbooks-desktop-python/compare/v3.4.0...v3.4.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **api:** name balance in the vendor total-balance filter docs ([8abd35d](https://github.com/conductor-is/quickbooks-desktop-python/commit/8abd35dfc2aeaffc9893181edd862090ee68c93e))
+* **api:** remove mail from customer preferredDeliveryMethod inputs ([46d6c8f](https://github.com/conductor-is/quickbooks-desktop-python/commit/46d6c8fd44c755c379f28729f920f77d63ad495a))
+
 ## [3.4.0](https://github.com/conductor-is/quickbooks-desktop-python/compare/v3.3.5...v3.4.0) (2026-12-14)
 
 
