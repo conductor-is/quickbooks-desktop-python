@@ -271,9 +271,7 @@ class CustomerCreateParams(TypedDict, total=False):
     Maximum length: 21 characters.
     """
 
-    preferred_delivery_method: Annotated[
-        Literal["email", "mail", "none"], PropertyInfo(alias="preferredDeliveryMethod")
-    ]
+    preferred_delivery_method: Annotated[Literal["email", "none"], PropertyInfo(alias="preferredDeliveryMethod")]
     """
     The preferred method for delivering invoices and other documents to this
     customer.
