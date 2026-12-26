@@ -15,6 +15,7 @@ from conductor.types.qbd import (
     TimeTrackingActivityDeleteResponse,
 )
 from conductor.pagination import SyncCursorPage, AsyncCursorPage
+from conductor.types.shared import Count
 
 base_url = os.environ.get("TEST_API_BASE_URL", "http://127.0.0.1:4010")
 
@@ -281,6 +282,49 @@ class TestTimeTrackingActivities:
                 conductor_end_user_id="end_usr_1234567abcdefg",
             )
 
+    @parametrize
+    def test_method_count(self, client: Conductor) -> None:
+        time_tracking_activity = client.qbd.time_tracking_activities.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        )
+        assert_matches_type(Count, time_tracking_activity, path=["response"])
+
+    @parametrize
+    def test_method_count_with_all_params(self, client: Conductor) -> None:
+        time_tracking_activity = client.qbd.time_tracking_activities.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+            entity_ids=["80000001-1234567890"],
+            transaction_date_from=parse_date("2025-01-01"),
+            transaction_date_to=parse_date("2025-02-01"),
+            updated_after="2025-01-01T12:34:56+00:00",
+            updated_before="2025-02-01T12:34:56+00:00",
+        )
+        assert_matches_type(Count, time_tracking_activity, path=["response"])
+
+    @parametrize
+    def test_raw_response_count(self, client: Conductor) -> None:
+        response = client.qbd.time_tracking_activities.with_raw_response.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        time_tracking_activity = response.parse()
+        assert_matches_type(Count, time_tracking_activity, path=["response"])
+
+    @parametrize
+    def test_streaming_response_count(self, client: Conductor) -> None:
+        with client.qbd.time_tracking_activities.with_streaming_response.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            time_tracking_activity = response.parse()
+            assert_matches_type(Count, time_tracking_activity, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
 
 class TestAsyncTimeTrackingActivities:
     parametrize = pytest.mark.parametrize(
@@ -545,3 +589,46 @@ class TestAsyncTimeTrackingActivities:
                 id="",
                 conductor_end_user_id="end_usr_1234567abcdefg",
             )
+
+    @parametrize
+    async def test_method_count(self, async_client: AsyncConductor) -> None:
+        time_tracking_activity = await async_client.qbd.time_tracking_activities.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        )
+        assert_matches_type(Count, time_tracking_activity, path=["response"])
+
+    @parametrize
+    async def test_method_count_with_all_params(self, async_client: AsyncConductor) -> None:
+        time_tracking_activity = await async_client.qbd.time_tracking_activities.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+            entity_ids=["80000001-1234567890"],
+            transaction_date_from=parse_date("2025-01-01"),
+            transaction_date_to=parse_date("2025-02-01"),
+            updated_after="2025-01-01T12:34:56+00:00",
+            updated_before="2025-02-01T12:34:56+00:00",
+        )
+        assert_matches_type(Count, time_tracking_activity, path=["response"])
+
+    @parametrize
+    async def test_raw_response_count(self, async_client: AsyncConductor) -> None:
+        response = await async_client.qbd.time_tracking_activities.with_raw_response.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        time_tracking_activity = await response.parse()
+        assert_matches_type(Count, time_tracking_activity, path=["response"])
+
+    @parametrize
+    async def test_streaming_response_count(self, async_client: AsyncConductor) -> None:
+        async with async_client.qbd.time_tracking_activities.with_streaming_response.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            time_tracking_activity = await response.parse()
+            assert_matches_type(Count, time_tracking_activity, path=["response"])
+
+        assert cast(Any, response.is_closed) is True

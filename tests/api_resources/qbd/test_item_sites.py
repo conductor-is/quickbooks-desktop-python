@@ -11,6 +11,7 @@ from conductor import Conductor, AsyncConductor
 from tests.utils import assert_matches_type
 from conductor.types.qbd import ItemSite
 from conductor.pagination import SyncCursorPage, AsyncCursorPage
+from conductor.types.shared import Count
 
 base_url = os.environ.get("TEST_API_BASE_URL", "http://127.0.0.1:4010")
 
@@ -105,6 +106,48 @@ class TestItemSites:
 
         assert cast(Any, response.is_closed) is True
 
+    @parametrize
+    def test_method_count(self, client: Conductor) -> None:
+        item_site = client.qbd.item_sites.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        )
+        assert_matches_type(Count, item_site, path=["response"])
+
+    @parametrize
+    def test_method_count_with_all_params(self, client: Conductor) -> None:
+        item_site = client.qbd.item_sites.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+            item_ids=["80000001-1234567890"],
+            item_type="inventory",
+            site_ids=["80000001-1234567890"],
+            status="active",
+        )
+        assert_matches_type(Count, item_site, path=["response"])
+
+    @parametrize
+    def test_raw_response_count(self, client: Conductor) -> None:
+        response = client.qbd.item_sites.with_raw_response.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        item_site = response.parse()
+        assert_matches_type(Count, item_site, path=["response"])
+
+    @parametrize
+    def test_streaming_response_count(self, client: Conductor) -> None:
+        with client.qbd.item_sites.with_streaming_response.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            item_site = response.parse()
+            assert_matches_type(Count, item_site, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
 
 class TestAsyncItemSites:
     parametrize = pytest.mark.parametrize(
@@ -195,5 +238,47 @@ class TestAsyncItemSites:
 
             item_site = await response.parse()
             assert_matches_type(AsyncCursorPage[ItemSite], item_site, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    async def test_method_count(self, async_client: AsyncConductor) -> None:
+        item_site = await async_client.qbd.item_sites.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        )
+        assert_matches_type(Count, item_site, path=["response"])
+
+    @parametrize
+    async def test_method_count_with_all_params(self, async_client: AsyncConductor) -> None:
+        item_site = await async_client.qbd.item_sites.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+            item_ids=["80000001-1234567890"],
+            item_type="inventory",
+            site_ids=["80000001-1234567890"],
+            status="active",
+        )
+        assert_matches_type(Count, item_site, path=["response"])
+
+    @parametrize
+    async def test_raw_response_count(self, async_client: AsyncConductor) -> None:
+        response = await async_client.qbd.item_sites.with_raw_response.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        item_site = await response.parse()
+        assert_matches_type(Count, item_site, path=["response"])
+
+    @parametrize
+    async def test_streaming_response_count(self, async_client: AsyncConductor) -> None:
+        async with async_client.qbd.item_sites.with_streaming_response.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            item_site = await response.parse()
+            assert_matches_type(Count, item_site, path=["response"])
 
         assert cast(Any, response.is_closed) is True

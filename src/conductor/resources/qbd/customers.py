@@ -20,6 +20,7 @@ from ..._response import (
 )
 from ...types.qbd import (
     customer_list_params,
+    customer_count_params,
     customer_create_params,
     customer_update_params,
     customer_retrieve_params,
@@ -28,6 +29,7 @@ from ...types.qbd import (
 from ...pagination import SyncCursorPage, AsyncCursorPage
 from ..._base_client import AsyncPaginator, make_request_options
 from ...types.qbd.customer import Customer
+from ...types.shared.count import Count
 
 __all__ = ["CustomersResource", "AsyncCustomersResource"]
 
@@ -1009,6 +1011,162 @@ class CustomersResource(SyncAPIResource):
                 ),
             ),
             model=Customer,
+        )
+
+    def count(
+        self,
+        *,
+        conductor_end_user_id: str,
+        class_ids: SequenceNotStr[str] | Omit = omit,
+        currency_ids: SequenceNotStr[str] | Omit = omit,
+        name_contains: str | Omit = omit,
+        name_ends_with: str | Omit = omit,
+        name_from: str | Omit = omit,
+        name_starts_with: str | Omit = omit,
+        name_to: str | Omit = omit,
+        status: Literal["active", "all", "inactive"] | Omit = omit,
+        total_balance: str | Omit = omit,
+        total_balance_greater_than: str | Omit = omit,
+        total_balance_greater_than_or_equal_to: str | Omit = omit,
+        total_balance_less_than: str | Omit = omit,
+        total_balance_less_than_or_equal_to: str | Omit = omit,
+        updated_after: str | Omit = omit,
+        updated_before: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> Count:
+        """
+        Returns the total number of customers that match your filters, without fetching
+        the records themselves. It accepts only the list operation's filter parameters.
+        Only paginated lists return `remainingCount`, the number of records left after
+        the current page.
+
+        Args:
+          conductor_end_user_id: The ID of the End-User to receive this request.
+
+          class_ids: Filter for customers of these classes. A class is a way end-users can categorize
+              customers in QuickBooks.
+
+          currency_ids: Filter for customers in these currencies.
+
+          name_contains: Filter for customers whose `fullName` contains this substring, case-insensitive.
+
+              **NOTE**: If you use this parameter, you cannot also use `nameStartsWith` or
+              `nameEndsWith`.
+
+          name_ends_with: Filter for customers whose `fullName` ends with this substring,
+              case-insensitive.
+
+              **NOTE**: If you use this parameter, you cannot also use `nameContains` or
+              `nameStartsWith`.
+
+          name_from: Filter for customers whose `fullName` sorts at or after this value (inclusive),
+              compared case-insensitively in QuickBooks' sort order: punctuation first, then
+              digits, then letters.
+
+              **NOTE**: If you use this parameter, you cannot also use `nameContains`,
+              `nameStartsWith`, or `nameEndsWith`.
+
+          name_starts_with: Filter for customers whose `fullName` starts with this substring,
+              case-insensitive. To get everything under a parent, pass the parent's `fullName`
+              followed by a colon, such as "ABC:". Records under a parent are not matched by
+              the start of their own `name`; use `nameContains`.
+
+              **NOTE**: If you use this parameter, you cannot also use `nameContains` or
+              `nameEndsWith`.
+
+          name_to: Filter for customers whose `fullName` sorts at or before this value (inclusive),
+              compared case-insensitively in QuickBooks' sort order: punctuation first, then
+              digits, then letters. If you also set `nameFrom`, it must not sort after this
+              value, or QuickBooks returns an error.
+
+              **NOTE**: If you use this parameter, you cannot also use `nameContains`,
+              `nameStartsWith`, or `nameEndsWith`.
+
+          status: Filter for customers that are active, inactive, or both.
+
+          total_balance: Filter for customers whose `totalBalance` equals this amount, represented as a
+              decimal string. You can only use one total-balance filter at a time.
+
+          total_balance_greater_than: Filter for customers whose `totalBalance` is greater than this amount,
+              represented as a decimal string. You can only use one total-balance filter at a
+              time.
+
+          total_balance_greater_than_or_equal_to: Filter for customers whose `totalBalance` is greater than or equal to this
+              amount, represented as a decimal string. You can only use one total-balance
+              filter at a time.
+
+          total_balance_less_than: Filter for customers whose `totalBalance` is less than this amount, represented
+              as a decimal string. You can only use one total-balance filter at a time.
+
+          total_balance_less_than_or_equal_to: Filter for customers whose `totalBalance` is less than or equal to this amount,
+              represented as a decimal string. You can only use one total-balance filter at a
+              time.
+
+          updated_after: Filter for customers updated on or after this date/time. Accepts the following
+              ISO 8601 formats:
+
+              - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+                **start of the specified day** in the local timezone of the end-user's
+                computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).
+              - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+                interprets the timestamp in the local timezone of the end-user's computer.
+              - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+                interprets the timestamp using the specified timezone.
+
+          updated_before: Filter for customers updated on or before this date/time. Accepts the following
+              ISO 8601 formats:
+
+              - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+                **end of the specified day** in the local timezone of the end-user's computer
+                (e.g., `2025-01-01` → `2025-01-01T23:59:59`).
+              - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+                interprets the timestamp in the local timezone of the end-user's computer.
+              - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+                interprets the timestamp using the specified timezone.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        extra_headers = {"Conductor-End-User-Id": conductor_end_user_id, **(extra_headers or {})}
+        return self._get(
+            "/quickbooks-desktop/customers/count",
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "class_ids": class_ids,
+                        "currency_ids": currency_ids,
+                        "name_contains": name_contains,
+                        "name_ends_with": name_ends_with,
+                        "name_from": name_from,
+                        "name_starts_with": name_starts_with,
+                        "name_to": name_to,
+                        "status": status,
+                        "total_balance": total_balance,
+                        "total_balance_greater_than": total_balance_greater_than,
+                        "total_balance_greater_than_or_equal_to": total_balance_greater_than_or_equal_to,
+                        "total_balance_less_than": total_balance_less_than,
+                        "total_balance_less_than_or_equal_to": total_balance_less_than_or_equal_to,
+                        "updated_after": updated_after,
+                        "updated_before": updated_before,
+                    },
+                    customer_count_params.CustomerCountParams,
+                ),
+            ),
+            cast_to=Count,
         )
 
     def set_custom_fields(
@@ -2050,6 +2208,162 @@ class AsyncCustomersResource(AsyncAPIResource):
             model=Customer,
         )
 
+    async def count(
+        self,
+        *,
+        conductor_end_user_id: str,
+        class_ids: SequenceNotStr[str] | Omit = omit,
+        currency_ids: SequenceNotStr[str] | Omit = omit,
+        name_contains: str | Omit = omit,
+        name_ends_with: str | Omit = omit,
+        name_from: str | Omit = omit,
+        name_starts_with: str | Omit = omit,
+        name_to: str | Omit = omit,
+        status: Literal["active", "all", "inactive"] | Omit = omit,
+        total_balance: str | Omit = omit,
+        total_balance_greater_than: str | Omit = omit,
+        total_balance_greater_than_or_equal_to: str | Omit = omit,
+        total_balance_less_than: str | Omit = omit,
+        total_balance_less_than_or_equal_to: str | Omit = omit,
+        updated_after: str | Omit = omit,
+        updated_before: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> Count:
+        """
+        Returns the total number of customers that match your filters, without fetching
+        the records themselves. It accepts only the list operation's filter parameters.
+        Only paginated lists return `remainingCount`, the number of records left after
+        the current page.
+
+        Args:
+          conductor_end_user_id: The ID of the End-User to receive this request.
+
+          class_ids: Filter for customers of these classes. A class is a way end-users can categorize
+              customers in QuickBooks.
+
+          currency_ids: Filter for customers in these currencies.
+
+          name_contains: Filter for customers whose `fullName` contains this substring, case-insensitive.
+
+              **NOTE**: If you use this parameter, you cannot also use `nameStartsWith` or
+              `nameEndsWith`.
+
+          name_ends_with: Filter for customers whose `fullName` ends with this substring,
+              case-insensitive.
+
+              **NOTE**: If you use this parameter, you cannot also use `nameContains` or
+              `nameStartsWith`.
+
+          name_from: Filter for customers whose `fullName` sorts at or after this value (inclusive),
+              compared case-insensitively in QuickBooks' sort order: punctuation first, then
+              digits, then letters.
+
+              **NOTE**: If you use this parameter, you cannot also use `nameContains`,
+              `nameStartsWith`, or `nameEndsWith`.
+
+          name_starts_with: Filter for customers whose `fullName` starts with this substring,
+              case-insensitive. To get everything under a parent, pass the parent's `fullName`
+              followed by a colon, such as "ABC:". Records under a parent are not matched by
+              the start of their own `name`; use `nameContains`.
+
+              **NOTE**: If you use this parameter, you cannot also use `nameContains` or
+              `nameEndsWith`.
+
+          name_to: Filter for customers whose `fullName` sorts at or before this value (inclusive),
+              compared case-insensitively in QuickBooks' sort order: punctuation first, then
+              digits, then letters. If you also set `nameFrom`, it must not sort after this
+              value, or QuickBooks returns an error.
+
+              **NOTE**: If you use this parameter, you cannot also use `nameContains`,
+              `nameStartsWith`, or `nameEndsWith`.
+
+          status: Filter for customers that are active, inactive, or both.
+
+          total_balance: Filter for customers whose `totalBalance` equals this amount, represented as a
+              decimal string. You can only use one total-balance filter at a time.
+
+          total_balance_greater_than: Filter for customers whose `totalBalance` is greater than this amount,
+              represented as a decimal string. You can only use one total-balance filter at a
+              time.
+
+          total_balance_greater_than_or_equal_to: Filter for customers whose `totalBalance` is greater than or equal to this
+              amount, represented as a decimal string. You can only use one total-balance
+              filter at a time.
+
+          total_balance_less_than: Filter for customers whose `totalBalance` is less than this amount, represented
+              as a decimal string. You can only use one total-balance filter at a time.
+
+          total_balance_less_than_or_equal_to: Filter for customers whose `totalBalance` is less than or equal to this amount,
+              represented as a decimal string. You can only use one total-balance filter at a
+              time.
+
+          updated_after: Filter for customers updated on or after this date/time. Accepts the following
+              ISO 8601 formats:
+
+              - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+                **start of the specified day** in the local timezone of the end-user's
+                computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).
+              - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+                interprets the timestamp in the local timezone of the end-user's computer.
+              - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+                interprets the timestamp using the specified timezone.
+
+          updated_before: Filter for customers updated on or before this date/time. Accepts the following
+              ISO 8601 formats:
+
+              - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+                **end of the specified day** in the local timezone of the end-user's computer
+                (e.g., `2025-01-01` → `2025-01-01T23:59:59`).
+              - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+                interprets the timestamp in the local timezone of the end-user's computer.
+              - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+                interprets the timestamp using the specified timezone.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        extra_headers = {"Conductor-End-User-Id": conductor_end_user_id, **(extra_headers or {})}
+        return await self._get(
+            "/quickbooks-desktop/customers/count",
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "class_ids": class_ids,
+                        "currency_ids": currency_ids,
+                        "name_contains": name_contains,
+                        "name_ends_with": name_ends_with,
+                        "name_from": name_from,
+                        "name_starts_with": name_starts_with,
+                        "name_to": name_to,
+                        "status": status,
+                        "total_balance": total_balance,
+                        "total_balance_greater_than": total_balance_greater_than,
+                        "total_balance_greater_than_or_equal_to": total_balance_greater_than_or_equal_to,
+                        "total_balance_less_than": total_balance_less_than,
+                        "total_balance_less_than_or_equal_to": total_balance_less_than_or_equal_to,
+                        "updated_after": updated_after,
+                        "updated_before": updated_before,
+                    },
+                    customer_count_params.CustomerCountParams,
+                ),
+            ),
+            cast_to=Count,
+        )
+
     async def set_custom_fields(
         self,
         id: str,
@@ -2126,6 +2440,9 @@ class CustomersResourceWithRawResponse:
         self.list = to_raw_response_wrapper(
             customers.list,
         )
+        self.count = to_raw_response_wrapper(
+            customers.count,
+        )
         self.set_custom_fields = to_raw_response_wrapper(
             customers.set_custom_fields,
         )
@@ -2146,6 +2463,9 @@ class AsyncCustomersResourceWithRawResponse:
         )
         self.list = async_to_raw_response_wrapper(
             customers.list,
+        )
+        self.count = async_to_raw_response_wrapper(
+            customers.count,
         )
         self.set_custom_fields = async_to_raw_response_wrapper(
             customers.set_custom_fields,
@@ -2168,6 +2488,9 @@ class CustomersResourceWithStreamingResponse:
         self.list = to_streamed_response_wrapper(
             customers.list,
         )
+        self.count = to_streamed_response_wrapper(
+            customers.count,
+        )
         self.set_custom_fields = to_streamed_response_wrapper(
             customers.set_custom_fields,
         )
@@ -2188,6 +2511,9 @@ class AsyncCustomersResourceWithStreamingResponse:
         )
         self.list = async_to_streamed_response_wrapper(
             customers.list,
+        )
+        self.count = async_to_streamed_response_wrapper(
+            customers.count,
         )
         self.set_custom_fields = async_to_streamed_response_wrapper(
             customers.set_custom_fields,
