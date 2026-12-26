@@ -19,6 +19,7 @@ from ..._response import (
 )
 from ...types.qbd import (
     vendor_credit_list_params,
+    vendor_credit_count_params,
     vendor_credit_create_params,
     vendor_credit_update_params,
     vendor_credit_retrieve_params,
@@ -26,6 +27,7 @@ from ...types.qbd import (
 )
 from ...pagination import SyncCursorPage, AsyncCursorPage
 from ..._base_client import AsyncPaginator, make_request_options
+from ...types.shared.count import Count
 from ...types.qbd.vendor_credit import VendorCredit
 from ...types.qbd.vendor_credit_void_response import VendorCreditVoidResponse
 from ...types.qbd.vendor_credit_delete_response import VendorCreditDeleteResponse
@@ -646,6 +648,155 @@ class VendorCreditsResource(SyncAPIResource):
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
             cast_to=VendorCreditDeleteResponse,
+        )
+
+    def count(
+        self,
+        *,
+        conductor_end_user_id: str,
+        account_ids: SequenceNotStr[str] | Omit = omit,
+        currency_ids: SequenceNotStr[str] | Omit = omit,
+        ref_number_contains: str | Omit = omit,
+        ref_number_ends_with: str | Omit = omit,
+        ref_number_from: str | Omit = omit,
+        ref_number_starts_with: str | Omit = omit,
+        ref_number_to: str | Omit = omit,
+        transaction_date_from: Union[str, date] | Omit = omit,
+        transaction_date_to: Union[str, date] | Omit = omit,
+        updated_after: str | Omit = omit,
+        updated_before: str | Omit = omit,
+        vendor_ids: SequenceNotStr[str] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> Count:
+        """
+        Returns the total number of vendor credits that match your filters, without
+        fetching the records themselves. It accepts only the list operation's filter
+        parameters. Only paginated lists return `remainingCount`, the number of records
+        left after the current page.
+
+        Args:
+          conductor_end_user_id: The ID of the End-User to receive this request.
+
+          account_ids: Filter for vendor credits associated with these accounts.
+
+          currency_ids: Filter for vendor credits in these currencies.
+
+          ref_number_contains: Filter for vendor credits whose `refNumber` contains this substring.
+
+              **NOTE**: If you use this parameter, you cannot also use `refNumberStartsWith`
+              or `refNumberEndsWith`.
+
+          ref_number_ends_with: Filter for vendor credits whose `refNumber` ends with this substring.
+
+              **NOTE**: If you use this parameter, you cannot also use `refNumberContains` or
+              `refNumberStartsWith`.
+
+          ref_number_from: Filter for vendor credits whose `refNumber` is greater than or equal to this
+              value. If omitted, the range will begin with the first number of the list. Uses
+              a numerical comparison for values that contain only digits; otherwise, uses a
+              lexicographical comparison.
+
+              **NOTE**: If you use this parameter, you cannot also use `refNumberContains`,
+              `refNumberStartsWith`, or `refNumberEndsWith`.
+
+          ref_number_starts_with: Filter for vendor credits whose `refNumber` starts with this substring.
+
+              **NOTE**: If you use this parameter, you cannot also use `refNumberContains` or
+              `refNumberEndsWith`.
+
+          ref_number_to: Filter for vendor credits whose `refNumber` is less than or equal to this value.
+              If omitted, the range will end with the last number of the list. Uses a
+              numerical comparison for values that contain only digits; otherwise, uses a
+              lexicographical comparison.
+
+              **NOTE**: If you use this parameter, you cannot also use `refNumberContains`,
+              `refNumberStartsWith`, or `refNumberEndsWith`.
+
+          transaction_date_from: Filter for vendor credits whose `date` field is on or after this date, in ISO
+              8601 format (YYYY-MM-DD).
+
+              **NOTE**: QuickBooks Desktop interprets this date as the **start of the
+              specified day** in the local timezone of the end-user's computer (e.g.,
+              `2025-01-01` → `2025-01-01T00:00:00`).
+
+              **NOTE**: If you use this parameter, you cannot also use `updatedAfter` or
+              `updatedBefore`.
+
+          transaction_date_to: Filter for vendor credits whose `date` field is on or before this date, in ISO
+              8601 format (YYYY-MM-DD).
+
+              **NOTE**: QuickBooks Desktop interprets this date as the **end of the specified
+              day** in the local timezone of the end-user's computer (e.g., `2025-01-01` →
+              `2025-01-01T23:59:59`).
+
+              **NOTE**: If you use this parameter, you cannot also use `updatedAfter` or
+              `updatedBefore`.
+
+          updated_after: Filter for vendor credits updated on or after this date/time. Accepts the
+              following ISO 8601 formats:
+
+              - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+                **start of the specified day** in the local timezone of the end-user's
+                computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).
+              - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+                interprets the timestamp in the local timezone of the end-user's computer.
+              - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+                interprets the timestamp using the specified timezone.
+
+          updated_before: Filter for vendor credits updated on or before this date/time. Accepts the
+              following ISO 8601 formats:
+
+              - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+                **end of the specified day** in the local timezone of the end-user's computer
+                (e.g., `2025-01-01` → `2025-01-01T23:59:59`).
+              - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+                interprets the timestamp in the local timezone of the end-user's computer.
+              - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+                interprets the timestamp using the specified timezone.
+
+          vendor_ids: Filter for vendor credits received from these vendors. These are the vendors who
+              owe the QuickBooks user money.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        extra_headers = {"Conductor-End-User-Id": conductor_end_user_id, **(extra_headers or {})}
+        return self._get(
+            "/quickbooks-desktop/vendor-credits/count",
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "account_ids": account_ids,
+                        "currency_ids": currency_ids,
+                        "ref_number_contains": ref_number_contains,
+                        "ref_number_ends_with": ref_number_ends_with,
+                        "ref_number_from": ref_number_from,
+                        "ref_number_starts_with": ref_number_starts_with,
+                        "ref_number_to": ref_number_to,
+                        "transaction_date_from": transaction_date_from,
+                        "transaction_date_to": transaction_date_to,
+                        "updated_after": updated_after,
+                        "updated_before": updated_before,
+                        "vendor_ids": vendor_ids,
+                    },
+                    vendor_credit_count_params.VendorCreditCountParams,
+                ),
+            ),
+            cast_to=Count,
         )
 
     def set_custom_fields(
@@ -1380,6 +1531,155 @@ class AsyncVendorCreditsResource(AsyncAPIResource):
             cast_to=VendorCreditDeleteResponse,
         )
 
+    async def count(
+        self,
+        *,
+        conductor_end_user_id: str,
+        account_ids: SequenceNotStr[str] | Omit = omit,
+        currency_ids: SequenceNotStr[str] | Omit = omit,
+        ref_number_contains: str | Omit = omit,
+        ref_number_ends_with: str | Omit = omit,
+        ref_number_from: str | Omit = omit,
+        ref_number_starts_with: str | Omit = omit,
+        ref_number_to: str | Omit = omit,
+        transaction_date_from: Union[str, date] | Omit = omit,
+        transaction_date_to: Union[str, date] | Omit = omit,
+        updated_after: str | Omit = omit,
+        updated_before: str | Omit = omit,
+        vendor_ids: SequenceNotStr[str] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> Count:
+        """
+        Returns the total number of vendor credits that match your filters, without
+        fetching the records themselves. It accepts only the list operation's filter
+        parameters. Only paginated lists return `remainingCount`, the number of records
+        left after the current page.
+
+        Args:
+          conductor_end_user_id: The ID of the End-User to receive this request.
+
+          account_ids: Filter for vendor credits associated with these accounts.
+
+          currency_ids: Filter for vendor credits in these currencies.
+
+          ref_number_contains: Filter for vendor credits whose `refNumber` contains this substring.
+
+              **NOTE**: If you use this parameter, you cannot also use `refNumberStartsWith`
+              or `refNumberEndsWith`.
+
+          ref_number_ends_with: Filter for vendor credits whose `refNumber` ends with this substring.
+
+              **NOTE**: If you use this parameter, you cannot also use `refNumberContains` or
+              `refNumberStartsWith`.
+
+          ref_number_from: Filter for vendor credits whose `refNumber` is greater than or equal to this
+              value. If omitted, the range will begin with the first number of the list. Uses
+              a numerical comparison for values that contain only digits; otherwise, uses a
+              lexicographical comparison.
+
+              **NOTE**: If you use this parameter, you cannot also use `refNumberContains`,
+              `refNumberStartsWith`, or `refNumberEndsWith`.
+
+          ref_number_starts_with: Filter for vendor credits whose `refNumber` starts with this substring.
+
+              **NOTE**: If you use this parameter, you cannot also use `refNumberContains` or
+              `refNumberEndsWith`.
+
+          ref_number_to: Filter for vendor credits whose `refNumber` is less than or equal to this value.
+              If omitted, the range will end with the last number of the list. Uses a
+              numerical comparison for values that contain only digits; otherwise, uses a
+              lexicographical comparison.
+
+              **NOTE**: If you use this parameter, you cannot also use `refNumberContains`,
+              `refNumberStartsWith`, or `refNumberEndsWith`.
+
+          transaction_date_from: Filter for vendor credits whose `date` field is on or after this date, in ISO
+              8601 format (YYYY-MM-DD).
+
+              **NOTE**: QuickBooks Desktop interprets this date as the **start of the
+              specified day** in the local timezone of the end-user's computer (e.g.,
+              `2025-01-01` → `2025-01-01T00:00:00`).
+
+              **NOTE**: If you use this parameter, you cannot also use `updatedAfter` or
+              `updatedBefore`.
+
+          transaction_date_to: Filter for vendor credits whose `date` field is on or before this date, in ISO
+              8601 format (YYYY-MM-DD).
+
+              **NOTE**: QuickBooks Desktop interprets this date as the **end of the specified
+              day** in the local timezone of the end-user's computer (e.g., `2025-01-01` →
+              `2025-01-01T23:59:59`).
+
+              **NOTE**: If you use this parameter, you cannot also use `updatedAfter` or
+              `updatedBefore`.
+
+          updated_after: Filter for vendor credits updated on or after this date/time. Accepts the
+              following ISO 8601 formats:
+
+              - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+                **start of the specified day** in the local timezone of the end-user's
+                computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).
+              - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+                interprets the timestamp in the local timezone of the end-user's computer.
+              - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+                interprets the timestamp using the specified timezone.
+
+          updated_before: Filter for vendor credits updated on or before this date/time. Accepts the
+              following ISO 8601 formats:
+
+              - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+                **end of the specified day** in the local timezone of the end-user's computer
+                (e.g., `2025-01-01` → `2025-01-01T23:59:59`).
+              - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+                interprets the timestamp in the local timezone of the end-user's computer.
+              - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+                interprets the timestamp using the specified timezone.
+
+          vendor_ids: Filter for vendor credits received from these vendors. These are the vendors who
+              owe the QuickBooks user money.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        extra_headers = {"Conductor-End-User-Id": conductor_end_user_id, **(extra_headers or {})}
+        return await self._get(
+            "/quickbooks-desktop/vendor-credits/count",
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "account_ids": account_ids,
+                        "currency_ids": currency_ids,
+                        "ref_number_contains": ref_number_contains,
+                        "ref_number_ends_with": ref_number_ends_with,
+                        "ref_number_from": ref_number_from,
+                        "ref_number_starts_with": ref_number_starts_with,
+                        "ref_number_to": ref_number_to,
+                        "transaction_date_from": transaction_date_from,
+                        "transaction_date_to": transaction_date_to,
+                        "updated_after": updated_after,
+                        "updated_before": updated_before,
+                        "vendor_ids": vendor_ids,
+                    },
+                    vendor_credit_count_params.VendorCreditCountParams,
+                ),
+            ),
+            cast_to=Count,
+        )
+
     async def set_custom_fields(
         self,
         id: str,
@@ -1516,6 +1816,9 @@ class VendorCreditsResourceWithRawResponse:
         self.delete = to_raw_response_wrapper(
             vendor_credits.delete,
         )
+        self.count = to_raw_response_wrapper(
+            vendor_credits.count,
+        )
         self.set_custom_fields = to_raw_response_wrapper(
             vendor_credits.set_custom_fields,
         )
@@ -1542,6 +1845,9 @@ class AsyncVendorCreditsResourceWithRawResponse:
         )
         self.delete = async_to_raw_response_wrapper(
             vendor_credits.delete,
+        )
+        self.count = async_to_raw_response_wrapper(
+            vendor_credits.count,
         )
         self.set_custom_fields = async_to_raw_response_wrapper(
             vendor_credits.set_custom_fields,
@@ -1570,6 +1876,9 @@ class VendorCreditsResourceWithStreamingResponse:
         self.delete = to_streamed_response_wrapper(
             vendor_credits.delete,
         )
+        self.count = to_streamed_response_wrapper(
+            vendor_credits.count,
+        )
         self.set_custom_fields = to_streamed_response_wrapper(
             vendor_credits.set_custom_fields,
         )
@@ -1596,6 +1905,9 @@ class AsyncVendorCreditsResourceWithStreamingResponse:
         )
         self.delete = async_to_streamed_response_wrapper(
             vendor_credits.delete,
+        )
+        self.count = async_to_streamed_response_wrapper(
+            vendor_credits.count,
         )
         self.set_custom_fields = async_to_streamed_response_wrapper(
             vendor_credits.set_custom_fields,
