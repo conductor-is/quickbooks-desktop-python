@@ -20,6 +20,7 @@ from ..._response import (
 )
 from ...types.qbd import (
     employee_list_params,
+    employee_count_params,
     employee_create_params,
     employee_update_params,
     employee_retrieve_params,
@@ -27,6 +28,7 @@ from ...types.qbd import (
 )
 from ..._base_client import make_request_options
 from ...types.qbd.employee import Employee
+from ...types.shared.count import Count
 from ...types.qbd.employee_list_response import EmployeeListResponse
 
 __all__ = ["EmployeesResource", "AsyncEmployeesResource"]
@@ -873,6 +875,121 @@ class EmployeesResource(SyncAPIResource):
                 ),
             ),
             cast_to=EmployeeListResponse,
+        )
+
+    def count(
+        self,
+        *,
+        conductor_end_user_id: str,
+        name_contains: str | Omit = omit,
+        name_ends_with: str | Omit = omit,
+        name_from: str | Omit = omit,
+        name_starts_with: str | Omit = omit,
+        name_to: str | Omit = omit,
+        status: Literal["active", "all", "inactive"] | Omit = omit,
+        updated_after: str | Omit = omit,
+        updated_before: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> Count:
+        """
+        Returns the total number of employees that match your filters, without fetching
+        the records themselves. It accepts only the list operation's filter parameters.
+        Only paginated lists return `remainingCount`, the number of records left after
+        the current page.
+
+        Args:
+          conductor_end_user_id: The ID of the End-User to receive this request.
+
+          name_contains: Filter for employees whose `name` contains this substring, case-insensitive.
+
+              **NOTE**: If you use this parameter, you cannot also use `nameStartsWith` or
+              `nameEndsWith`.
+
+          name_ends_with: Filter for employees whose `name` ends with this substring, case-insensitive.
+
+              **NOTE**: If you use this parameter, you cannot also use `nameContains` or
+              `nameStartsWith`.
+
+          name_from: Filter for employees whose `name` sorts at or after this value (inclusive),
+              compared case-insensitively in QuickBooks' sort order: punctuation first, then
+              digits, then letters.
+
+              **NOTE**: If you use this parameter, you cannot also use `nameContains`,
+              `nameStartsWith`, or `nameEndsWith`.
+
+          name_starts_with: Filter for employees whose `name` starts with this substring, case-insensitive.
+
+              **NOTE**: If you use this parameter, you cannot also use `nameContains` or
+              `nameEndsWith`.
+
+          name_to: Filter for employees whose `name` sorts at or before this value (inclusive),
+              compared case-insensitively in QuickBooks' sort order: punctuation first, then
+              digits, then letters. If you also set `nameFrom`, it must not sort after this
+              value, or QuickBooks returns an error.
+
+              **NOTE**: If you use this parameter, you cannot also use `nameContains`,
+              `nameStartsWith`, or `nameEndsWith`.
+
+          status: Filter for employees that are active, inactive, or both.
+
+          updated_after: Filter for employees updated on or after this date/time. Accepts the following
+              ISO 8601 formats:
+
+              - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+                **start of the specified day** in the local timezone of the end-user's
+                computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).
+              - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+                interprets the timestamp in the local timezone of the end-user's computer.
+              - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+                interprets the timestamp using the specified timezone.
+
+          updated_before: Filter for employees updated on or before this date/time. Accepts the following
+              ISO 8601 formats:
+
+              - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+                **end of the specified day** in the local timezone of the end-user's computer
+                (e.g., `2025-01-01` → `2025-01-01T23:59:59`).
+              - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+                interprets the timestamp in the local timezone of the end-user's computer.
+              - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+                interprets the timestamp using the specified timezone.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        extra_headers = {"Conductor-End-User-Id": conductor_end_user_id, **(extra_headers or {})}
+        return self._get(
+            "/quickbooks-desktop/employees/count",
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "name_contains": name_contains,
+                        "name_ends_with": name_ends_with,
+                        "name_from": name_from,
+                        "name_starts_with": name_starts_with,
+                        "name_to": name_to,
+                        "status": status,
+                        "updated_after": updated_after,
+                        "updated_before": updated_before,
+                    },
+                    employee_count_params.EmployeeCountParams,
+                ),
+            ),
+            cast_to=Count,
         )
 
     def set_custom_fields(
@@ -1778,6 +1895,121 @@ class AsyncEmployeesResource(AsyncAPIResource):
             cast_to=EmployeeListResponse,
         )
 
+    async def count(
+        self,
+        *,
+        conductor_end_user_id: str,
+        name_contains: str | Omit = omit,
+        name_ends_with: str | Omit = omit,
+        name_from: str | Omit = omit,
+        name_starts_with: str | Omit = omit,
+        name_to: str | Omit = omit,
+        status: Literal["active", "all", "inactive"] | Omit = omit,
+        updated_after: str | Omit = omit,
+        updated_before: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> Count:
+        """
+        Returns the total number of employees that match your filters, without fetching
+        the records themselves. It accepts only the list operation's filter parameters.
+        Only paginated lists return `remainingCount`, the number of records left after
+        the current page.
+
+        Args:
+          conductor_end_user_id: The ID of the End-User to receive this request.
+
+          name_contains: Filter for employees whose `name` contains this substring, case-insensitive.
+
+              **NOTE**: If you use this parameter, you cannot also use `nameStartsWith` or
+              `nameEndsWith`.
+
+          name_ends_with: Filter for employees whose `name` ends with this substring, case-insensitive.
+
+              **NOTE**: If you use this parameter, you cannot also use `nameContains` or
+              `nameStartsWith`.
+
+          name_from: Filter for employees whose `name` sorts at or after this value (inclusive),
+              compared case-insensitively in QuickBooks' sort order: punctuation first, then
+              digits, then letters.
+
+              **NOTE**: If you use this parameter, you cannot also use `nameContains`,
+              `nameStartsWith`, or `nameEndsWith`.
+
+          name_starts_with: Filter for employees whose `name` starts with this substring, case-insensitive.
+
+              **NOTE**: If you use this parameter, you cannot also use `nameContains` or
+              `nameEndsWith`.
+
+          name_to: Filter for employees whose `name` sorts at or before this value (inclusive),
+              compared case-insensitively in QuickBooks' sort order: punctuation first, then
+              digits, then letters. If you also set `nameFrom`, it must not sort after this
+              value, or QuickBooks returns an error.
+
+              **NOTE**: If you use this parameter, you cannot also use `nameContains`,
+              `nameStartsWith`, or `nameEndsWith`.
+
+          status: Filter for employees that are active, inactive, or both.
+
+          updated_after: Filter for employees updated on or after this date/time. Accepts the following
+              ISO 8601 formats:
+
+              - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+                **start of the specified day** in the local timezone of the end-user's
+                computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).
+              - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+                interprets the timestamp in the local timezone of the end-user's computer.
+              - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+                interprets the timestamp using the specified timezone.
+
+          updated_before: Filter for employees updated on or before this date/time. Accepts the following
+              ISO 8601 formats:
+
+              - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+                **end of the specified day** in the local timezone of the end-user's computer
+                (e.g., `2025-01-01` → `2025-01-01T23:59:59`).
+              - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+                interprets the timestamp in the local timezone of the end-user's computer.
+              - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+                interprets the timestamp using the specified timezone.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        extra_headers = {"Conductor-End-User-Id": conductor_end_user_id, **(extra_headers or {})}
+        return await self._get(
+            "/quickbooks-desktop/employees/count",
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "name_contains": name_contains,
+                        "name_ends_with": name_ends_with,
+                        "name_from": name_from,
+                        "name_starts_with": name_starts_with,
+                        "name_to": name_to,
+                        "status": status,
+                        "updated_after": updated_after,
+                        "updated_before": updated_before,
+                    },
+                    employee_count_params.EmployeeCountParams,
+                ),
+            ),
+            cast_to=Count,
+        )
+
     async def set_custom_fields(
         self,
         id: str,
@@ -1854,6 +2086,9 @@ class EmployeesResourceWithRawResponse:
         self.list = to_raw_response_wrapper(
             employees.list,
         )
+        self.count = to_raw_response_wrapper(
+            employees.count,
+        )
         self.set_custom_fields = to_raw_response_wrapper(
             employees.set_custom_fields,
         )
@@ -1874,6 +2109,9 @@ class AsyncEmployeesResourceWithRawResponse:
         )
         self.list = async_to_raw_response_wrapper(
             employees.list,
+        )
+        self.count = async_to_raw_response_wrapper(
+            employees.count,
         )
         self.set_custom_fields = async_to_raw_response_wrapper(
             employees.set_custom_fields,
@@ -1896,6 +2134,9 @@ class EmployeesResourceWithStreamingResponse:
         self.list = to_streamed_response_wrapper(
             employees.list,
         )
+        self.count = to_streamed_response_wrapper(
+            employees.count,
+        )
         self.set_custom_fields = to_streamed_response_wrapper(
             employees.set_custom_fields,
         )
@@ -1916,6 +2157,9 @@ class AsyncEmployeesResourceWithStreamingResponse:
         )
         self.list = async_to_streamed_response_wrapper(
             employees.list,
+        )
+        self.count = async_to_streamed_response_wrapper(
+            employees.count,
         )
         self.set_custom_fields = async_to_streamed_response_wrapper(
             employees.set_custom_fields,
