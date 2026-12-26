@@ -15,6 +15,7 @@ from conductor.types.qbd import (
     EstimateDeleteResponse,
 )
 from conductor.pagination import SyncCursorPage, AsyncCursorPage
+from conductor.types.shared import Count
 
 base_url = os.environ.get("TEST_API_BASE_URL", "http://127.0.0.1:4010")
 
@@ -456,6 +457,56 @@ class TestEstimates:
                 id="",
                 conductor_end_user_id="end_usr_1234567abcdefg",
             )
+
+    @parametrize
+    def test_method_count(self, client: Conductor) -> None:
+        estimate = client.qbd.estimates.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        )
+        assert_matches_type(Count, estimate, path=["response"])
+
+    @parametrize
+    def test_method_count_with_all_params(self, client: Conductor) -> None:
+        estimate = client.qbd.estimates.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+            account_ids=["80000001-1234567890"],
+            currency_ids=["80000001-1234567890"],
+            customer_ids=["80000001-1234567890"],
+            ref_number_contains="EST-1234",
+            ref_number_ends_with="1234",
+            ref_number_from="EST-0001",
+            ref_number_starts_with="EST",
+            ref_number_to="EST-9999",
+            transaction_date_from=parse_date("2025-01-01"),
+            transaction_date_to=parse_date("2025-02-01"),
+            updated_after="2025-01-01T12:34:56+00:00",
+            updated_before="2025-02-01T12:34:56+00:00",
+        )
+        assert_matches_type(Count, estimate, path=["response"])
+
+    @parametrize
+    def test_raw_response_count(self, client: Conductor) -> None:
+        response = client.qbd.estimates.with_raw_response.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        estimate = response.parse()
+        assert_matches_type(Count, estimate, path=["response"])
+
+    @parametrize
+    def test_streaming_response_count(self, client: Conductor) -> None:
+        with client.qbd.estimates.with_streaming_response.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            estimate = response.parse()
+            assert_matches_type(Count, estimate, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
 
     @parametrize
     def test_method_set_custom_fields(self, client: Conductor) -> None:
@@ -966,6 +1017,56 @@ class TestAsyncEstimates:
                 id="",
                 conductor_end_user_id="end_usr_1234567abcdefg",
             )
+
+    @parametrize
+    async def test_method_count(self, async_client: AsyncConductor) -> None:
+        estimate = await async_client.qbd.estimates.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        )
+        assert_matches_type(Count, estimate, path=["response"])
+
+    @parametrize
+    async def test_method_count_with_all_params(self, async_client: AsyncConductor) -> None:
+        estimate = await async_client.qbd.estimates.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+            account_ids=["80000001-1234567890"],
+            currency_ids=["80000001-1234567890"],
+            customer_ids=["80000001-1234567890"],
+            ref_number_contains="EST-1234",
+            ref_number_ends_with="1234",
+            ref_number_from="EST-0001",
+            ref_number_starts_with="EST",
+            ref_number_to="EST-9999",
+            transaction_date_from=parse_date("2025-01-01"),
+            transaction_date_to=parse_date("2025-02-01"),
+            updated_after="2025-01-01T12:34:56+00:00",
+            updated_before="2025-02-01T12:34:56+00:00",
+        )
+        assert_matches_type(Count, estimate, path=["response"])
+
+    @parametrize
+    async def test_raw_response_count(self, async_client: AsyncConductor) -> None:
+        response = await async_client.qbd.estimates.with_raw_response.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        estimate = await response.parse()
+        assert_matches_type(Count, estimate, path=["response"])
+
+    @parametrize
+    async def test_streaming_response_count(self, async_client: AsyncConductor) -> None:
+        async with async_client.qbd.estimates.with_streaming_response.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            estimate = await response.parse()
+            assert_matches_type(Count, estimate, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
 
     @parametrize
     async def test_method_set_custom_fields(self, async_client: AsyncConductor) -> None:
