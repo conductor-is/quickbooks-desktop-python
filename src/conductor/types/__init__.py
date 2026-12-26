@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from .shared import Count as Count
 from .end_user import EndUser as EndUser
 from .auth_session import AuthSession as AuthSession
 from .end_user_create_params import EndUserCreateParams as EndUserCreateParams
