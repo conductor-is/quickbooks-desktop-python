@@ -9,6 +9,7 @@ import pytest
 
 from conductor import Conductor, AsyncConductor
 from tests.utils import assert_matches_type
+from conductor.types import Count
 from conductor.types.qbd import (
     SalesTaxCode,
     SalesTaxCodeListResponse,
@@ -220,6 +221,52 @@ class TestSalesTaxCodes:
 
         assert cast(Any, response.is_closed) is True
 
+    @parametrize
+    def test_method_count(self, client: Conductor) -> None:
+        sales_tax_code = client.qbd.sales_tax_codes.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        )
+        assert_matches_type(Count, sales_tax_code, path=["response"])
+
+    @parametrize
+    def test_method_count_with_all_params(self, client: Conductor) -> None:
+        sales_tax_code = client.qbd.sales_tax_codes.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+            name_contains="ABC",
+            name_ends_with="ABC",
+            name_from="A",
+            name_starts_with="ABC",
+            name_to="Z",
+            status="active",
+            updated_after="2025-01-01T12:34:56+00:00",
+            updated_before="2025-02-01T12:34:56+00:00",
+        )
+        assert_matches_type(Count, sales_tax_code, path=["response"])
+
+    @parametrize
+    def test_raw_response_count(self, client: Conductor) -> None:
+        response = client.qbd.sales_tax_codes.with_raw_response.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        sales_tax_code = response.parse()
+        assert_matches_type(Count, sales_tax_code, path=["response"])
+
+    @parametrize
+    def test_streaming_response_count(self, client: Conductor) -> None:
+        with client.qbd.sales_tax_codes.with_streaming_response.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            sales_tax_code = response.parse()
+            assert_matches_type(Count, sales_tax_code, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
 
 class TestAsyncSalesTaxCodes:
     parametrize = pytest.mark.parametrize(
@@ -423,5 +470,51 @@ class TestAsyncSalesTaxCodes:
 
             sales_tax_code = await response.parse()
             assert_matches_type(SalesTaxCodeListResponse, sales_tax_code, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    async def test_method_count(self, async_client: AsyncConductor) -> None:
+        sales_tax_code = await async_client.qbd.sales_tax_codes.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        )
+        assert_matches_type(Count, sales_tax_code, path=["response"])
+
+    @parametrize
+    async def test_method_count_with_all_params(self, async_client: AsyncConductor) -> None:
+        sales_tax_code = await async_client.qbd.sales_tax_codes.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+            name_contains="ABC",
+            name_ends_with="ABC",
+            name_from="A",
+            name_starts_with="ABC",
+            name_to="Z",
+            status="active",
+            updated_after="2025-01-01T12:34:56+00:00",
+            updated_before="2025-02-01T12:34:56+00:00",
+        )
+        assert_matches_type(Count, sales_tax_code, path=["response"])
+
+    @parametrize
+    async def test_raw_response_count(self, async_client: AsyncConductor) -> None:
+        response = await async_client.qbd.sales_tax_codes.with_raw_response.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        sales_tax_code = await response.parse()
+        assert_matches_type(Count, sales_tax_code, path=["response"])
+
+    @parametrize
+    async def test_streaming_response_count(self, async_client: AsyncConductor) -> None:
+        async with async_client.qbd.sales_tax_codes.with_streaming_response.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            sales_tax_code = await response.parse()
+            assert_matches_type(Count, sales_tax_code, path=["response"])
 
         assert cast(Any, response.is_closed) is True
