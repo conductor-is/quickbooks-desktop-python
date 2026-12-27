@@ -19,6 +19,19 @@ class InventoryAdjustmentListParams(TypedDict, total=False):
     account_ids: Annotated[SequenceNotStr[str], PropertyInfo(alias="accountIds")]
     """Filter for inventory adjustments associated with these accounts."""
 
+    cursor: str
+    """
+    The pagination token to fetch the next set of results when paginating with the
+    `limit` parameter. Do not include this parameter on the first call. Use the
+    `nextCursor` value returned in the previous response to request subsequent
+    results.
+
+    **IMPORTANT**: The cursor is the same value for every page, and requests that
+    send it are not idempotent: each one returns the next page. Send each request
+    within 20 seconds of the previous response. If you miss that window or a request
+    fails, start over without a cursor.
+    """
+
     customer_ids: Annotated[SequenceNotStr[str], PropertyInfo(alias="customerIds")]
     """Filter for inventory adjustments associated with these customers."""
 
@@ -53,11 +66,14 @@ class InventoryAdjustmentListParams(TypedDict, total=False):
     limit: int
     """The maximum number of objects to return.
 
-    **IMPORTANT**: QuickBooks Desktop does not support cursor-based pagination for
-    inventory adjustments, so this parameter only limits the response size.
+    When used with cursor-based pagination, this parameter controls how many results
+    are returned per page. To paginate through results, combine this with the
+    `cursor` parameter. If `hasMore` is `true`, include `limit` and pass
+    `nextCursor` as `cursor` on the next request.
 
-    When this parameter is omitted, the endpoint returns all inventory adjustments
-    without limit, unlike paginated endpoints which default to 150 records.
+    **NOTE**: `limit` accepts any positive integer and has no default or maximum. If
+    you omit `limit`, the endpoint returns all matching inventory adjustments in one
+    response.
     """
 
     ref_number_contains: Annotated[str, PropertyInfo(alias="refNumberContains")]
