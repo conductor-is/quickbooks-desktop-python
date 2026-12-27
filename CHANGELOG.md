@@ -1,5 +1,18 @@
 # Changelog
 
+## [3.5.0](https://github.com/conductor-is/quickbooks-desktop-python/compare/v3.4.1...v3.5.0) (2026-12-27)
+
+
+### Features
+
+* **api:** count the records that match a list's filters ([2e0fdc9](https://github.com/conductor-is/quickbooks-desktop-python/commit/2e0fdc9b8ddb9e11811b689cd4106145a87c6cfd))
+
+
+### Documentation
+
+* **qbd:** bold every NOTE and IMPORTANT prefix the same way ([c5f892f](https://github.com/conductor-is/quickbooks-desktop-python/commit/c5f892f0d81d96a72d1fa9f9f67ebf15a3bf5367))
+* **qbd:** complete the early payment sentence on discount items ([3d0aaf0](https://github.com/conductor-is/quickbooks-desktop-python/commit/3d0aaf085ee90ec2f498e91af83bf13289e51104))
+
 ## [3.4.1](https://github.com/conductor-is/quickbooks-desktop-python/compare/v3.4.0...v3.4.1) (2026-12-25)
 
 
