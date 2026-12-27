@@ -7,7 +7,7 @@ from typing_extensions import Literal
 import httpx
 
 from ..._types import Body, Omit, Query, Headers, NotGiven, SequenceNotStr, omit, not_given
-from ..._utils import path_template, maybe_transform
+from ..._utils import path_template, maybe_transform, async_maybe_transform
 from ..._compat import cached_property
 from ..._resource import SyncAPIResource, AsyncAPIResource
 from ..._response import (
@@ -16,8 +16,9 @@ from ..._response import (
     async_to_raw_response_wrapper,
     async_to_streamed_response_wrapper,
 )
-from ...types.qbd import item_site_list_params
+from ...types.qbd import item_site_list_params, item_site_count_params
 from ...pagination import SyncCursorPage, AsyncCursorPage
+from ...types.count import Count
 from ..._base_client import AsyncPaginator, make_request_options
 from ...types.qbd.item_site import ItemSite
 
@@ -201,6 +202,88 @@ class ItemSitesResource(SyncAPIResource):
             model=ItemSite,
         )
 
+    def count(
+        self,
+        *,
+        conductor_end_user_id: str,
+        item_ids: SequenceNotStr[str] | Omit = omit,
+        item_type: Literal[
+            "all_except_fixed_asset",
+            "assembly",
+            "discount",
+            "fixed_asset",
+            "inventory",
+            "inventory_and_assembly",
+            "non_inventory",
+            "other_charge",
+            "payment",
+            "sales",
+            "sales_tax",
+            "service",
+        ]
+        | Omit = omit,
+        site_ids: SequenceNotStr[str] | Omit = omit,
+        status: Literal["active", "all", "inactive"] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> Count:
+        """
+        Returns the total number of item sites that match your filters, without fetching
+        the records themselves. It accepts only the list operation's filter parameters.
+        Only paginated lists return `remainingCount`, the number of records left after
+        the current page.
+
+        Args:
+          conductor_end_user_id: The ID of the End-User to receive this request.
+
+          item_ids: Filter for item sites for these items.
+
+              **NOTE**: If you use this parameter, you cannot also use `itemType`.
+
+          item_type: Filter for item sites that match this item type.
+
+              **NOTE**: If you use this parameter, you cannot also use `itemIds` or `siteIds`.
+
+          site_ids: Filter for item sites at these sites. A site represents a physical location,
+              such as a warehouse or store.
+
+              **NOTE**: If you use this parameter, you cannot also use `itemType`.
+
+          status: Filter for item sites that are active, inactive, or both.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        extra_headers = {"Conductor-End-User-Id": conductor_end_user_id, **(extra_headers or {})}
+        return self._get(
+            "/quickbooks-desktop/item-sites/count",
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "item_ids": item_ids,
+                        "item_type": item_type,
+                        "site_ids": site_ids,
+                        "status": status,
+                    },
+                    item_site_count_params.ItemSiteCountParams,
+                ),
+            ),
+            cast_to=Count,
+        )
+
 
 class AsyncItemSitesResource(AsyncAPIResource):
     @cached_property
@@ -379,6 +462,88 @@ class AsyncItemSitesResource(AsyncAPIResource):
             model=ItemSite,
         )
 
+    async def count(
+        self,
+        *,
+        conductor_end_user_id: str,
+        item_ids: SequenceNotStr[str] | Omit = omit,
+        item_type: Literal[
+            "all_except_fixed_asset",
+            "assembly",
+            "discount",
+            "fixed_asset",
+            "inventory",
+            "inventory_and_assembly",
+            "non_inventory",
+            "other_charge",
+            "payment",
+            "sales",
+            "sales_tax",
+            "service",
+        ]
+        | Omit = omit,
+        site_ids: SequenceNotStr[str] | Omit = omit,
+        status: Literal["active", "all", "inactive"] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> Count:
+        """
+        Returns the total number of item sites that match your filters, without fetching
+        the records themselves. It accepts only the list operation's filter parameters.
+        Only paginated lists return `remainingCount`, the number of records left after
+        the current page.
+
+        Args:
+          conductor_end_user_id: The ID of the End-User to receive this request.
+
+          item_ids: Filter for item sites for these items.
+
+              **NOTE**: If you use this parameter, you cannot also use `itemType`.
+
+          item_type: Filter for item sites that match this item type.
+
+              **NOTE**: If you use this parameter, you cannot also use `itemIds` or `siteIds`.
+
+          site_ids: Filter for item sites at these sites. A site represents a physical location,
+              such as a warehouse or store.
+
+              **NOTE**: If you use this parameter, you cannot also use `itemType`.
+
+          status: Filter for item sites that are active, inactive, or both.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        extra_headers = {"Conductor-End-User-Id": conductor_end_user_id, **(extra_headers or {})}
+        return await self._get(
+            "/quickbooks-desktop/item-sites/count",
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "item_ids": item_ids,
+                        "item_type": item_type,
+                        "site_ids": site_ids,
+                        "status": status,
+                    },
+                    item_site_count_params.ItemSiteCountParams,
+                ),
+            ),
+            cast_to=Count,
+        )
+
 
 class ItemSitesResourceWithRawResponse:
     def __init__(self, item_sites: ItemSitesResource) -> None:
@@ -389,6 +554,9 @@ class ItemSitesResourceWithRawResponse:
         )
         self.list = to_raw_response_wrapper(
             item_sites.list,
+        )
+        self.count = to_raw_response_wrapper(
+            item_sites.count,
         )
 
 
@@ -402,6 +570,9 @@ class AsyncItemSitesResourceWithRawResponse:
         self.list = async_to_raw_response_wrapper(
             item_sites.list,
         )
+        self.count = async_to_raw_response_wrapper(
+            item_sites.count,
+        )
 
 
 class ItemSitesResourceWithStreamingResponse:
@@ -414,6 +585,9 @@ class ItemSitesResourceWithStreamingResponse:
         self.list = to_streamed_response_wrapper(
             item_sites.list,
         )
+        self.count = to_streamed_response_wrapper(
+            item_sites.count,
+        )
 
 
 class AsyncItemSitesResourceWithStreamingResponse:
@@ -425,4 +599,7 @@ class AsyncItemSitesResourceWithStreamingResponse:
         )
         self.list = async_to_streamed_response_wrapper(
             item_sites.list,
+        )
+        self.count = async_to_streamed_response_wrapper(
+            item_sites.count,
         )
