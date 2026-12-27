@@ -106,7 +106,7 @@ class DeletedListObjectsResource(SyncAPIResource):
         ordered by actual delete time (ascending). For deleted transactions (e.g.,
         invoices, bills, estimates), see the deleted-transactions endpoint.
 
-        **NOTE:** QuickBooks Desktop does not support pagination for deleted
+        **NOTE**: QuickBooks Desktop does not support pagination for deleted
         list-objects; hence, there is no `cursor` parameter. Users typically have few
         deleted list-objects.
 
@@ -363,7 +363,7 @@ class AsyncDeletedListObjectsResource(AsyncAPIResource):
         ordered by actual delete time (ascending). For deleted transactions (e.g.,
         invoices, bills, estimates), see the deleted-transactions endpoint.
 
-        **NOTE:** QuickBooks Desktop does not support pagination for deleted
+        **NOTE**: QuickBooks Desktop does not support pagination for deleted
         list-objects; hence, there is no `cursor` parameter. Users typically have few
         deleted list-objects.
 

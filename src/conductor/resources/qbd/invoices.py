@@ -334,11 +334,11 @@ class InvoicesResource(SyncAPIResource):
         """
         Retrieves an invoice by ID.
 
-        **IMPORTANT:** If you need to fetch multiple specific invoices by ID, use the
+        **IMPORTANT**: If you need to fetch multiple specific invoices by ID, use the
         list endpoint instead with the `ids` parameter. It accepts an array of IDs so
         you can batch the request into a single call, which is significantly faster.
 
-        NOTE: The response automatically includes any linked transactions.
+        **NOTE**: The response automatically includes any linked transactions.
 
         Args:
           id: The QuickBooks-assigned unique identifier of the invoice to retrieve.
@@ -419,7 +419,7 @@ class InvoicesResource(SyncAPIResource):
         """
         Updates an existing invoice.
 
-        **NOTE:** If you include `lines` or `lineGroups`, QuickBooks Desktop replaces
+        **NOTE**: If you include `lines` or `lineGroups`, QuickBooks Desktop replaces
         each included line list with the array you send, so include unchanged lines you
         want to keep and use `id: "-1"` for new lines.
 
@@ -1463,11 +1463,11 @@ class AsyncInvoicesResource(AsyncAPIResource):
         """
         Retrieves an invoice by ID.
 
-        **IMPORTANT:** If you need to fetch multiple specific invoices by ID, use the
+        **IMPORTANT**: If you need to fetch multiple specific invoices by ID, use the
         list endpoint instead with the `ids` parameter. It accepts an array of IDs so
         you can batch the request into a single call, which is significantly faster.
 
-        NOTE: The response automatically includes any linked transactions.
+        **NOTE**: The response automatically includes any linked transactions.
 
         Args:
           id: The QuickBooks-assigned unique identifier of the invoice to retrieve.
@@ -1548,7 +1548,7 @@ class AsyncInvoicesResource(AsyncAPIResource):
         """
         Updates an existing invoice.
 
-        **NOTE:** If you include `lines` or `lineGroups`, QuickBooks Desktop replaces
+        **NOTE**: If you include `lines` or `lineGroups`, QuickBooks Desktop replaces
         each included line list with the array you send, so include unchanged lines you
         want to keep and use `id: "-1"` for new lines.
 

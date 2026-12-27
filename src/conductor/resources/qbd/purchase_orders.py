@@ -275,11 +275,11 @@ class PurchaseOrdersResource(SyncAPIResource):
         """
         Retrieves a purchase order by ID.
 
-        **IMPORTANT:** If you need to fetch multiple specific purchase orders by ID, use
+        **IMPORTANT**: If you need to fetch multiple specific purchase orders by ID, use
         the list endpoint instead with the `ids` parameter. It accepts an array of IDs
         so you can batch the request into a single call, which is significantly faster.
 
-        NOTE: The response automatically includes any linked transactions.
+        **NOTE**: The response automatically includes any linked transactions.
 
         Args:
           id: The QuickBooks-assigned unique identifier of the purchase order to retrieve.
@@ -360,7 +360,7 @@ class PurchaseOrdersResource(SyncAPIResource):
         """
         Updates an existing purchase order.
 
-        **NOTE:** If you include `lines` or `lineGroups`, QuickBooks Desktop replaces
+        **NOTE**: If you include `lines` or `lineGroups`, QuickBooks Desktop replaces
         each included line list with the array you send, so include unchanged lines you
         want to keep and use `id: "-1"` for new lines.
 
@@ -1278,11 +1278,11 @@ class AsyncPurchaseOrdersResource(AsyncAPIResource):
         """
         Retrieves a purchase order by ID.
 
-        **IMPORTANT:** If you need to fetch multiple specific purchase orders by ID, use
+        **IMPORTANT**: If you need to fetch multiple specific purchase orders by ID, use
         the list endpoint instead with the `ids` parameter. It accepts an array of IDs
         so you can batch the request into a single call, which is significantly faster.
 
-        NOTE: The response automatically includes any linked transactions.
+        **NOTE**: The response automatically includes any linked transactions.
 
         Args:
           id: The QuickBooks-assigned unique identifier of the purchase order to retrieve.
@@ -1363,7 +1363,7 @@ class AsyncPurchaseOrdersResource(AsyncAPIResource):
         """
         Updates an existing purchase order.
 
-        **NOTE:** If you include `lines` or `lineGroups`, QuickBooks Desktop replaces
+        **NOTE**: If you include `lines` or `lineGroups`, QuickBooks Desktop replaces
         each included line list with the array you send, so include unchanged lines you
         want to keep and use `id: "-1"` for new lines.
 

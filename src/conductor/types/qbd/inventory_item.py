@@ -217,7 +217,7 @@ class UnitOfMeasureSet(BaseModel):
     """
     The unit-of-measure set associated with this inventory item, which consists of a base unit and related units.
 
-    IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an alternate `id` for a unit-of-measure set, so match on `fullName` when joining to the unit-of-measure sets list.
+    **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an alternate `id` for a unit-of-measure set, so match on `fullName` when joining to the unit-of-measure sets list.
     """
 
     id: Optional[str] = None
@@ -439,7 +439,7 @@ class InventoryItem(BaseModel):
     The unit-of-measure set associated with this inventory item, which consists of a
     base unit and related units.
 
-    IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+    **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
     alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
     the unit-of-measure sets list.
     """

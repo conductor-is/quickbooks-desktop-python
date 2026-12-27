@@ -168,7 +168,7 @@ class InventoryAdjustmentsResource(SyncAPIResource):
         """
         Retrieves an inventory adjustment by ID.
 
-        **IMPORTANT:** If you need to fetch multiple specific inventory adjustments by
+        **IMPORTANT**: If you need to fetch multiple specific inventory adjustments by
         ID, use the list endpoint instead with the `ids` parameter. It accepts an array
         of IDs so you can batch the request into a single call, which is significantly
         faster.
@@ -236,7 +236,7 @@ class InventoryAdjustmentsResource(SyncAPIResource):
         """
         Updates an existing inventory adjustment.
 
-        **NOTE:** If you include `lines`, QuickBooks Desktop replaces that line list
+        **NOTE**: If you include `lines`, QuickBooks Desktop replaces that line list
         with the array you send, so include unchanged lines you want to keep and use
         `id: "-1"` for new lines.
 
@@ -355,7 +355,7 @@ class InventoryAdjustmentsResource(SyncAPIResource):
         """
         Returns a list of inventory adjustments.
 
-        **NOTE:** QuickBooks Desktop does not support pagination for inventory
+        **NOTE**: QuickBooks Desktop does not support pagination for inventory
         adjustments; hence, there is no `cursor` parameter. Users typically have few
         inventory adjustments.
 
@@ -944,7 +944,7 @@ class AsyncInventoryAdjustmentsResource(AsyncAPIResource):
         """
         Retrieves an inventory adjustment by ID.
 
-        **IMPORTANT:** If you need to fetch multiple specific inventory adjustments by
+        **IMPORTANT**: If you need to fetch multiple specific inventory adjustments by
         ID, use the list endpoint instead with the `ids` parameter. It accepts an array
         of IDs so you can batch the request into a single call, which is significantly
         faster.
@@ -1012,7 +1012,7 @@ class AsyncInventoryAdjustmentsResource(AsyncAPIResource):
         """
         Updates an existing inventory adjustment.
 
-        **NOTE:** If you include `lines`, QuickBooks Desktop replaces that line list
+        **NOTE**: If you include `lines`, QuickBooks Desktop replaces that line list
         with the array you send, so include unchanged lines you want to keep and use
         `id: "-1"` for new lines.
 
@@ -1131,7 +1131,7 @@ class AsyncInventoryAdjustmentsResource(AsyncAPIResource):
         """
         Returns a list of inventory adjustments.
 
-        **NOTE:** QuickBooks Desktop does not support pagination for inventory
+        **NOTE**: QuickBooks Desktop does not support pagination for inventory
         adjustments; hence, there is no `cursor` parameter. Users typically have few
         inventory adjustments.
 

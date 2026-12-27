@@ -309,7 +309,7 @@ class SalesReceiptsResource(SyncAPIResource):
         """
         Retrieves a sales receipt by ID.
 
-        **IMPORTANT:** If you need to fetch multiple specific sales receipts by ID, use
+        **IMPORTANT**: If you need to fetch multiple specific sales receipts by ID, use
         the list endpoint instead with the `ids` parameter. It accepts an array of IDs
         so you can batch the request into a single call, which is significantly faster.
 
@@ -396,7 +396,7 @@ class SalesReceiptsResource(SyncAPIResource):
         credit-card payment method and remain deposited to Undeposited Funds, so don’t
         switch the deposit account in those scenarios.
 
-        **NOTE:** If you include `lines` or `lineGroups`, QuickBooks Desktop replaces
+        **NOTE**: If you include `lines` or `lineGroups`, QuickBooks Desktop replaces
         each included line list with the array you send, so include unchanged lines you
         want to keep and use `id: "-1"` for new lines.
 
@@ -1393,7 +1393,7 @@ class AsyncSalesReceiptsResource(AsyncAPIResource):
         """
         Retrieves a sales receipt by ID.
 
-        **IMPORTANT:** If you need to fetch multiple specific sales receipts by ID, use
+        **IMPORTANT**: If you need to fetch multiple specific sales receipts by ID, use
         the list endpoint instead with the `ids` parameter. It accepts an array of IDs
         so you can batch the request into a single call, which is significantly faster.
 
@@ -1480,7 +1480,7 @@ class AsyncSalesReceiptsResource(AsyncAPIResource):
         credit-card payment method and remain deposited to Undeposited Funds, so don’t
         switch the deposit account in those scenarios.
 
-        **NOTE:** If you include `lines` or `lineGroups`, QuickBooks Desktop replaces
+        **NOTE**: If you include `lines` or `lineGroups`, QuickBooks Desktop replaces
         each included line list with the array you send, so include unchanged lines you
         want to keep and use `id: "-1"` for new lines.
 

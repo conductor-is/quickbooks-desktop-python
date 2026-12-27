@@ -141,7 +141,7 @@ class InventorySitesResource(SyncAPIResource):
         """
         Retrieves an inventory site by ID.
 
-        **IMPORTANT:** If you need to fetch multiple specific inventory sites by ID, use
+        **IMPORTANT**: If you need to fetch multiple specific inventory sites by ID, use
         the list endpoint instead with the `ids` parameter. It accepts an array of IDs
         so you can batch the request into a single call, which is significantly faster.
 
@@ -298,7 +298,7 @@ class InventorySitesResource(SyncAPIResource):
         """
         Returns a list of inventory sites.
 
-        **NOTE:** QuickBooks Desktop does not support pagination for inventory sites;
+        **NOTE**: QuickBooks Desktop does not support pagination for inventory sites;
         hence, there is no `cursor` parameter. Users typically have few inventory sites.
 
         Args:
@@ -644,7 +644,7 @@ class AsyncInventorySitesResource(AsyncAPIResource):
         """
         Retrieves an inventory site by ID.
 
-        **IMPORTANT:** If you need to fetch multiple specific inventory sites by ID, use
+        **IMPORTANT**: If you need to fetch multiple specific inventory sites by ID, use
         the list endpoint instead with the `ids` parameter. It accepts an array of IDs
         so you can batch the request into a single call, which is significantly faster.
 
@@ -801,7 +801,7 @@ class AsyncInventorySitesResource(AsyncAPIResource):
         """
         Returns a list of inventory sites.
 
-        **NOTE:** QuickBooks Desktop does not support pagination for inventory sites;
+        **NOTE**: QuickBooks Desktop does not support pagination for inventory sites;
         hence, there is no `cursor` parameter. Users typically have few inventory sites.
 
         Args:

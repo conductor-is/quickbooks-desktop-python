@@ -157,7 +157,7 @@ class PayrollWageItemsResource(SyncAPIResource):
         """
         Retrieves a payroll wage item by ID.
 
-        **IMPORTANT:** If you need to fetch multiple specific payroll wage items by ID,
+        **IMPORTANT**: If you need to fetch multiple specific payroll wage items by ID,
         use the list endpoint instead with the `ids` parameter. It accepts an array of
         IDs so you can batch the request into a single call, which is significantly
         faster.
@@ -211,7 +211,7 @@ class PayrollWageItemsResource(SyncAPIResource):
         """
         Returns a list of payroll wage items.
 
-        **NOTE:** QuickBooks Desktop does not support pagination for payroll wage items;
+        **NOTE**: QuickBooks Desktop does not support pagination for payroll wage items;
         hence, there is no `cursor` parameter. Users typically have few payroll wage
         items.
 
@@ -598,7 +598,7 @@ class AsyncPayrollWageItemsResource(AsyncAPIResource):
         """
         Retrieves a payroll wage item by ID.
 
-        **IMPORTANT:** If you need to fetch multiple specific payroll wage items by ID,
+        **IMPORTANT**: If you need to fetch multiple specific payroll wage items by ID,
         use the list endpoint instead with the `ids` parameter. It accepts an array of
         IDs so you can batch the request into a single call, which is significantly
         faster.
@@ -652,7 +652,7 @@ class AsyncPayrollWageItemsResource(AsyncAPIResource):
         """
         Returns a list of payroll wage items.
 
-        **NOTE:** QuickBooks Desktop does not support pagination for payroll wage items;
+        **NOTE**: QuickBooks Desktop does not support pagination for payroll wage items;
         hence, there is no `cursor` parameter. Users typically have few payroll wage
         items.
 

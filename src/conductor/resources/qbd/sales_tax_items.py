@@ -169,7 +169,7 @@ class SalesTaxItemsResource(SyncAPIResource):
         """
         Retrieves a sales-tax item by ID.
 
-        **IMPORTANT:** If you need to fetch multiple specific sales-tax items by ID, use
+        **IMPORTANT**: If you need to fetch multiple specific sales-tax items by ID, use
         the list endpoint instead with the `ids` parameter. It accepts an array of IDs
         so you can batch the request into a single call, which is significantly faster.
 
@@ -818,7 +818,7 @@ class AsyncSalesTaxItemsResource(AsyncAPIResource):
         """
         Retrieves a sales-tax item by ID.
 
-        **IMPORTANT:** If you need to fetch multiple specific sales-tax items by ID, use
+        **IMPORTANT**: If you need to fetch multiple specific sales-tax items by ID, use
         the list endpoint instead with the `ids` parameter. It accepts an array of IDs
         so you can batch the request into a single call, which is significantly faster.
 

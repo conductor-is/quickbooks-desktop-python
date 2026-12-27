@@ -53,7 +53,7 @@ class InventoryItemUpdateParams(TypedDict, total=False):
     error; hence, this field is equivalent to accepting the warning prompt in the
     QuickBooks UI.
 
-    NOTE: Changing the base unit requires you to update the item's
+    **NOTE**: Changing the base unit requires you to update the item's
     quantities-on-hand and cost to reflect the new unit; otherwise, these values
     will be inaccurate. Alternatively, consider creating a new item with the desired
     unit-of-measure set and deactivating the old item.
@@ -165,7 +165,7 @@ class InventoryItemUpdateParams(TypedDict, total=False):
     The unit-of-measure set associated with this inventory item, which consists of a
     base unit and related units.
 
-    IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+    **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
     alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
     the unit-of-measure sets list.
     """
