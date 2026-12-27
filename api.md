@@ -488,7 +488,6 @@ Types:
 ```python
 from conductor.types.qbd import (
     InventoryAdjustment,
-    InventoryAdjustmentListResponse,
     InventoryAdjustmentDeleteResponse,
     InventoryAdjustmentVoidResponse,
 )
@@ -499,7 +498,7 @@ Methods:
 - <code title="post /quickbooks-desktop/inventory-adjustments">conductor.qbd.inventory_adjustments.<a href="./src/conductor/resources/qbd/inventory_adjustments.py">create</a>(\*\*<a href="src/conductor/types/qbd/inventory_adjustment_create_params.py">params</a>) -> <a href="./src/conductor/types/qbd/inventory_adjustment.py">InventoryAdjustment</a></code>
 - <code title="get /quickbooks-desktop/inventory-adjustments/{id}">conductor.qbd.inventory_adjustments.<a href="./src/conductor/resources/qbd/inventory_adjustments.py">retrieve</a>(id, \*\*<a href="src/conductor/types/qbd/inventory_adjustment_retrieve_params.py">params</a>) -> <a href="./src/conductor/types/qbd/inventory_adjustment.py">InventoryAdjustment</a></code>
 - <code title="post /quickbooks-desktop/inventory-adjustments/{id}">conductor.qbd.inventory_adjustments.<a href="./src/conductor/resources/qbd/inventory_adjustments.py">update</a>(id, \*\*<a href="src/conductor/types/qbd/inventory_adjustment_update_params.py">params</a>) -> <a href="./src/conductor/types/qbd/inventory_adjustment.py">InventoryAdjustment</a></code>
-- <code title="get /quickbooks-desktop/inventory-adjustments">conductor.qbd.inventory_adjustments.<a href="./src/conductor/resources/qbd/inventory_adjustments.py">list</a>(\*\*<a href="src/conductor/types/qbd/inventory_adjustment_list_params.py">params</a>) -> <a href="./src/conductor/types/qbd/inventory_adjustment_list_response.py">InventoryAdjustmentListResponse</a></code>
+- <code title="get /quickbooks-desktop/inventory-adjustments">conductor.qbd.inventory_adjustments.<a href="./src/conductor/resources/qbd/inventory_adjustments.py">list</a>(\*\*<a href="src/conductor/types/qbd/inventory_adjustment_list_params.py">params</a>) -> <a href="./src/conductor/types/qbd/inventory_adjustment.py">SyncCursorPage[InventoryAdjustment]</a></code>
 - <code title="delete /quickbooks-desktop/inventory-adjustments/{id}">conductor.qbd.inventory_adjustments.<a href="./src/conductor/resources/qbd/inventory_adjustments.py">delete</a>(id) -> <a href="./src/conductor/types/qbd/inventory_adjustment_delete_response.py">InventoryAdjustmentDeleteResponse</a></code>
 - <code title="get /quickbooks-desktop/inventory-adjustments/count">conductor.qbd.inventory_adjustments.<a href="./src/conductor/resources/qbd/inventory_adjustments.py">count</a>(\*\*<a href="src/conductor/types/qbd/inventory_adjustment_count_params.py">params</a>) -> <a href="./src/conductor/types/count.py">Count</a></code>
 - <code title="post /quickbooks-desktop/inventory-adjustments/{id}/set-custom-fields">conductor.qbd.inventory_adjustments.<a href="./src/conductor/resources/qbd/inventory_adjustments.py">set_custom_fields</a>(id, \*\*<a href="src/conductor/types/qbd/inventory_adjustment_set_custom_fields_params.py">params</a>) -> <a href="./src/conductor/types/qbd/inventory_adjustment.py">InventoryAdjustment</a></code>
