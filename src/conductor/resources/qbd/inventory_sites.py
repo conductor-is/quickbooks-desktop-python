@@ -16,7 +16,13 @@ from ..._response import (
     async_to_raw_response_wrapper,
     async_to_streamed_response_wrapper,
 )
-from ...types.qbd import inventory_site_list_params, inventory_site_create_params, inventory_site_update_params
+from ...types.qbd import (
+    inventory_site_list_params,
+    inventory_site_count_params,
+    inventory_site_create_params,
+    inventory_site_update_params,
+)
+from ...types.count import Count
 from ..._base_client import make_request_options
 from ...types.qbd.inventory_site import InventorySite
 from ...types.qbd.inventory_site_list_response import InventorySiteListResponse
@@ -408,6 +414,124 @@ class InventorySitesResource(SyncAPIResource):
             cast_to=InventorySiteListResponse,
         )
 
+    def count(
+        self,
+        *,
+        conductor_end_user_id: str,
+        name_contains: str | Omit = omit,
+        name_ends_with: str | Omit = omit,
+        name_from: str | Omit = omit,
+        name_starts_with: str | Omit = omit,
+        name_to: str | Omit = omit,
+        status: Literal["active", "all", "inactive"] | Omit = omit,
+        updated_after: str | Omit = omit,
+        updated_before: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> Count:
+        """
+        Returns the total number of inventory sites that match your filters, without
+        fetching the records themselves. It accepts only the list operation's filter
+        parameters. Only paginated lists return `remainingCount`, the number of records
+        left after the current page.
+
+        Args:
+          conductor_end_user_id: The ID of the End-User to receive this request.
+
+          name_contains: Filter for inventory sites whose `name` contains this substring,
+              case-insensitive.
+
+              **NOTE**: If you use this parameter, you cannot also use `nameStartsWith` or
+              `nameEndsWith`.
+
+          name_ends_with: Filter for inventory sites whose `name` ends with this substring,
+              case-insensitive.
+
+              **NOTE**: If you use this parameter, you cannot also use `nameContains` or
+              `nameStartsWith`.
+
+          name_from: Filter for inventory sites whose `name` sorts at or after this value
+              (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation
+              first, then digits, then letters.
+
+              **NOTE**: If you use this parameter, you cannot also use `nameContains`,
+              `nameStartsWith`, or `nameEndsWith`.
+
+          name_starts_with: Filter for inventory sites whose `name` starts with this substring,
+              case-insensitive.
+
+              **NOTE**: If you use this parameter, you cannot also use `nameContains` or
+              `nameEndsWith`.
+
+          name_to: Filter for inventory sites whose `name` sorts at or before this value
+              (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation
+              first, then digits, then letters. If you also set `nameFrom`, it must not sort
+              after this value, or QuickBooks returns an error.
+
+              **NOTE**: If you use this parameter, you cannot also use `nameContains`,
+              `nameStartsWith`, or `nameEndsWith`.
+
+          status: Filter for inventory sites that are active, inactive, or both.
+
+          updated_after: Filter for inventory sites updated on or after this date/time. Accepts the
+              following ISO 8601 formats:
+
+              - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+                **start of the specified day** in the local timezone of the end-user's
+                computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).
+              - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+                interprets the timestamp in the local timezone of the end-user's computer.
+              - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+                interprets the timestamp using the specified timezone.
+
+          updated_before: Filter for inventory sites updated on or before this date/time. Accepts the
+              following ISO 8601 formats:
+
+              - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+                **end of the specified day** in the local timezone of the end-user's computer
+                (e.g., `2025-01-01` → `2025-01-01T23:59:59`).
+              - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+                interprets the timestamp in the local timezone of the end-user's computer.
+              - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+                interprets the timestamp using the specified timezone.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        extra_headers = {"Conductor-End-User-Id": conductor_end_user_id, **(extra_headers or {})}
+        return self._get(
+            "/quickbooks-desktop/inventory-sites/count",
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "name_contains": name_contains,
+                        "name_ends_with": name_ends_with,
+                        "name_from": name_from,
+                        "name_starts_with": name_starts_with,
+                        "name_to": name_to,
+                        "status": status,
+                        "updated_after": updated_after,
+                        "updated_before": updated_before,
+                    },
+                    inventory_site_count_params.InventorySiteCountParams,
+                ),
+            ),
+            cast_to=Count,
+        )
+
 
 class AsyncInventorySitesResource(AsyncAPIResource):
     @cached_property
@@ -793,6 +917,124 @@ class AsyncInventorySitesResource(AsyncAPIResource):
             cast_to=InventorySiteListResponse,
         )
 
+    async def count(
+        self,
+        *,
+        conductor_end_user_id: str,
+        name_contains: str | Omit = omit,
+        name_ends_with: str | Omit = omit,
+        name_from: str | Omit = omit,
+        name_starts_with: str | Omit = omit,
+        name_to: str | Omit = omit,
+        status: Literal["active", "all", "inactive"] | Omit = omit,
+        updated_after: str | Omit = omit,
+        updated_before: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> Count:
+        """
+        Returns the total number of inventory sites that match your filters, without
+        fetching the records themselves. It accepts only the list operation's filter
+        parameters. Only paginated lists return `remainingCount`, the number of records
+        left after the current page.
+
+        Args:
+          conductor_end_user_id: The ID of the End-User to receive this request.
+
+          name_contains: Filter for inventory sites whose `name` contains this substring,
+              case-insensitive.
+
+              **NOTE**: If you use this parameter, you cannot also use `nameStartsWith` or
+              `nameEndsWith`.
+
+          name_ends_with: Filter for inventory sites whose `name` ends with this substring,
+              case-insensitive.
+
+              **NOTE**: If you use this parameter, you cannot also use `nameContains` or
+              `nameStartsWith`.
+
+          name_from: Filter for inventory sites whose `name` sorts at or after this value
+              (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation
+              first, then digits, then letters.
+
+              **NOTE**: If you use this parameter, you cannot also use `nameContains`,
+              `nameStartsWith`, or `nameEndsWith`.
+
+          name_starts_with: Filter for inventory sites whose `name` starts with this substring,
+              case-insensitive.
+
+              **NOTE**: If you use this parameter, you cannot also use `nameContains` or
+              `nameEndsWith`.
+
+          name_to: Filter for inventory sites whose `name` sorts at or before this value
+              (inclusive), compared case-insensitively in QuickBooks' sort order: punctuation
+              first, then digits, then letters. If you also set `nameFrom`, it must not sort
+              after this value, or QuickBooks returns an error.
+
+              **NOTE**: If you use this parameter, you cannot also use `nameContains`,
+              `nameStartsWith`, or `nameEndsWith`.
+
+          status: Filter for inventory sites that are active, inactive, or both.
+
+          updated_after: Filter for inventory sites updated on or after this date/time. Accepts the
+              following ISO 8601 formats:
+
+              - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+                **start of the specified day** in the local timezone of the end-user's
+                computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).
+              - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+                interprets the timestamp in the local timezone of the end-user's computer.
+              - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+                interprets the timestamp using the specified timezone.
+
+          updated_before: Filter for inventory sites updated on or before this date/time. Accepts the
+              following ISO 8601 formats:
+
+              - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+                **end of the specified day** in the local timezone of the end-user's computer
+                (e.g., `2025-01-01` → `2025-01-01T23:59:59`).
+              - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+                interprets the timestamp in the local timezone of the end-user's computer.
+              - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+                interprets the timestamp using the specified timezone.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        extra_headers = {"Conductor-End-User-Id": conductor_end_user_id, **(extra_headers or {})}
+        return await self._get(
+            "/quickbooks-desktop/inventory-sites/count",
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "name_contains": name_contains,
+                        "name_ends_with": name_ends_with,
+                        "name_from": name_from,
+                        "name_starts_with": name_starts_with,
+                        "name_to": name_to,
+                        "status": status,
+                        "updated_after": updated_after,
+                        "updated_before": updated_before,
+                    },
+                    inventory_site_count_params.InventorySiteCountParams,
+                ),
+            ),
+            cast_to=Count,
+        )
+
 
 class InventorySitesResourceWithRawResponse:
     def __init__(self, inventory_sites: InventorySitesResource) -> None:
@@ -809,6 +1051,9 @@ class InventorySitesResourceWithRawResponse:
         )
         self.list = to_raw_response_wrapper(
             inventory_sites.list,
+        )
+        self.count = to_raw_response_wrapper(
+            inventory_sites.count,
         )
 
 
@@ -828,6 +1073,9 @@ class AsyncInventorySitesResourceWithRawResponse:
         self.list = async_to_raw_response_wrapper(
             inventory_sites.list,
         )
+        self.count = async_to_raw_response_wrapper(
+            inventory_sites.count,
+        )
 
 
 class InventorySitesResourceWithStreamingResponse:
@@ -846,6 +1094,9 @@ class InventorySitesResourceWithStreamingResponse:
         self.list = to_streamed_response_wrapper(
             inventory_sites.list,
         )
+        self.count = to_streamed_response_wrapper(
+            inventory_sites.count,
+        )
 
 
 class AsyncInventorySitesResourceWithStreamingResponse:
@@ -863,4 +1114,7 @@ class AsyncInventorySitesResourceWithStreamingResponse:
         )
         self.list = async_to_streamed_response_wrapper(
             inventory_sites.list,
+        )
+        self.count = async_to_streamed_response_wrapper(
+            inventory_sites.count,
         )

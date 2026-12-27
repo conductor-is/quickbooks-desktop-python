@@ -9,6 +9,7 @@ import pytest
 
 from conductor import Conductor, AsyncConductor
 from tests.utils import assert_matches_type
+from conductor.types import Count
 from conductor._utils import parse_date
 from conductor.types.qbd import (
     BuildAssembly,
@@ -294,6 +295,55 @@ class TestBuildAssemblies:
                 id="",
                 conductor_end_user_id="end_usr_1234567abcdefg",
             )
+
+    @parametrize
+    def test_method_count(self, client: Conductor) -> None:
+        build_assembly = client.qbd.build_assemblies.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        )
+        assert_matches_type(Count, build_assembly, path=["response"])
+
+    @parametrize
+    def test_method_count_with_all_params(self, client: Conductor) -> None:
+        build_assembly = client.qbd.build_assemblies.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+            item_ids=["80000001-1234567890"],
+            pending_status="pending",
+            ref_number_contains="BUILD-1234",
+            ref_number_ends_with="1234",
+            ref_number_from="BUILD-0001",
+            ref_number_starts_with="BUILD",
+            ref_number_to="BUILD-9999",
+            transaction_date_from=parse_date("2025-01-01"),
+            transaction_date_to=parse_date("2025-02-01"),
+            updated_after="2025-01-01T12:34:56+00:00",
+            updated_before="2025-02-01T12:34:56+00:00",
+        )
+        assert_matches_type(Count, build_assembly, path=["response"])
+
+    @parametrize
+    def test_raw_response_count(self, client: Conductor) -> None:
+        response = client.qbd.build_assemblies.with_raw_response.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        build_assembly = response.parse()
+        assert_matches_type(Count, build_assembly, path=["response"])
+
+    @parametrize
+    def test_streaming_response_count(self, client: Conductor) -> None:
+        with client.qbd.build_assemblies.with_streaming_response.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            build_assembly = response.parse()
+            assert_matches_type(Count, build_assembly, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
 
     @parametrize
     def test_method_set_custom_fields(self, client: Conductor) -> None:
@@ -639,6 +689,55 @@ class TestAsyncBuildAssemblies:
                 id="",
                 conductor_end_user_id="end_usr_1234567abcdefg",
             )
+
+    @parametrize
+    async def test_method_count(self, async_client: AsyncConductor) -> None:
+        build_assembly = await async_client.qbd.build_assemblies.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        )
+        assert_matches_type(Count, build_assembly, path=["response"])
+
+    @parametrize
+    async def test_method_count_with_all_params(self, async_client: AsyncConductor) -> None:
+        build_assembly = await async_client.qbd.build_assemblies.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+            item_ids=["80000001-1234567890"],
+            pending_status="pending",
+            ref_number_contains="BUILD-1234",
+            ref_number_ends_with="1234",
+            ref_number_from="BUILD-0001",
+            ref_number_starts_with="BUILD",
+            ref_number_to="BUILD-9999",
+            transaction_date_from=parse_date("2025-01-01"),
+            transaction_date_to=parse_date("2025-02-01"),
+            updated_after="2025-01-01T12:34:56+00:00",
+            updated_before="2025-02-01T12:34:56+00:00",
+        )
+        assert_matches_type(Count, build_assembly, path=["response"])
+
+    @parametrize
+    async def test_raw_response_count(self, async_client: AsyncConductor) -> None:
+        response = await async_client.qbd.build_assemblies.with_raw_response.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        build_assembly = await response.parse()
+        assert_matches_type(Count, build_assembly, path=["response"])
+
+    @parametrize
+    async def test_streaming_response_count(self, async_client: AsyncConductor) -> None:
+        async with async_client.qbd.build_assemblies.with_streaming_response.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            build_assembly = await response.parse()
+            assert_matches_type(Count, build_assembly, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
 
     @parametrize
     async def test_method_set_custom_fields(self, async_client: AsyncConductor) -> None:
