@@ -17,8 +17,9 @@ from ..._response import (
     async_to_raw_response_wrapper,
     async_to_streamed_response_wrapper,
 )
-from ...types.qbd import transfer_list_params, transfer_create_params, transfer_update_params
+from ...types.qbd import transfer_list_params, transfer_count_params, transfer_create_params, transfer_update_params
 from ...pagination import SyncCursorPage, AsyncCursorPage
+from ...types.count import Count
 from ..._base_client import AsyncPaginator, make_request_options
 from ...types.qbd.transfer import Transfer
 
@@ -366,6 +367,101 @@ class TransfersResource(SyncAPIResource):
             model=Transfer,
         )
 
+    def count(
+        self,
+        *,
+        conductor_end_user_id: str,
+        transaction_date_from: Union[str, date] | Omit = omit,
+        transaction_date_to: Union[str, date] | Omit = omit,
+        updated_after: str | Omit = omit,
+        updated_before: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> Count:
+        """
+        Returns the total number of transfers that match your filters, without fetching
+        the records themselves. It accepts only the list operation's filter parameters.
+        Only paginated lists return `remainingCount`, the number of records left after
+        the current page.
+
+        Args:
+          conductor_end_user_id: The ID of the End-User to receive this request.
+
+          transaction_date_from: Filter for transfers whose `date` field is on or after this date, in ISO 8601
+              format (YYYY-MM-DD).
+
+              **NOTE**: QuickBooks Desktop interprets this date as the **start of the
+              specified day** in the local timezone of the end-user's computer (e.g.,
+              `2025-01-01` → `2025-01-01T00:00:00`).
+
+              **NOTE**: If you use this parameter, you cannot also use `updatedAfter` or
+              `updatedBefore`.
+
+          transaction_date_to: Filter for transfers whose `date` field is on or before this date, in ISO 8601
+              format (YYYY-MM-DD).
+
+              **NOTE**: QuickBooks Desktop interprets this date as the **end of the specified
+              day** in the local timezone of the end-user's computer (e.g., `2025-01-01` →
+              `2025-01-01T23:59:59`).
+
+              **NOTE**: If you use this parameter, you cannot also use `updatedAfter` or
+              `updatedBefore`.
+
+          updated_after: Filter for transfers updated on or after this date/time. Accepts the following
+              ISO 8601 formats:
+
+              - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+                **start of the specified day** in the local timezone of the end-user's
+                computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).
+              - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+                interprets the timestamp in the local timezone of the end-user's computer.
+              - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+                interprets the timestamp using the specified timezone.
+
+          updated_before: Filter for transfers updated on or before this date/time. Accepts the following
+              ISO 8601 formats:
+
+              - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+                **end of the specified day** in the local timezone of the end-user's computer
+                (e.g., `2025-01-01` → `2025-01-01T23:59:59`).
+              - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+                interprets the timestamp in the local timezone of the end-user's computer.
+              - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+                interprets the timestamp using the specified timezone.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        extra_headers = {"Conductor-End-User-Id": conductor_end_user_id, **(extra_headers or {})}
+        return self._get(
+            "/quickbooks-desktop/transfers/count",
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "transaction_date_from": transaction_date_from,
+                        "transaction_date_to": transaction_date_to,
+                        "updated_after": updated_after,
+                        "updated_before": updated_before,
+                    },
+                    transfer_count_params.TransferCountParams,
+                ),
+            ),
+            cast_to=Count,
+        )
+
 
 class AsyncTransfersResource(AsyncAPIResource):
     @cached_property
@@ -708,6 +804,101 @@ class AsyncTransfersResource(AsyncAPIResource):
             model=Transfer,
         )
 
+    async def count(
+        self,
+        *,
+        conductor_end_user_id: str,
+        transaction_date_from: Union[str, date] | Omit = omit,
+        transaction_date_to: Union[str, date] | Omit = omit,
+        updated_after: str | Omit = omit,
+        updated_before: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> Count:
+        """
+        Returns the total number of transfers that match your filters, without fetching
+        the records themselves. It accepts only the list operation's filter parameters.
+        Only paginated lists return `remainingCount`, the number of records left after
+        the current page.
+
+        Args:
+          conductor_end_user_id: The ID of the End-User to receive this request.
+
+          transaction_date_from: Filter for transfers whose `date` field is on or after this date, in ISO 8601
+              format (YYYY-MM-DD).
+
+              **NOTE**: QuickBooks Desktop interprets this date as the **start of the
+              specified day** in the local timezone of the end-user's computer (e.g.,
+              `2025-01-01` → `2025-01-01T00:00:00`).
+
+              **NOTE**: If you use this parameter, you cannot also use `updatedAfter` or
+              `updatedBefore`.
+
+          transaction_date_to: Filter for transfers whose `date` field is on or before this date, in ISO 8601
+              format (YYYY-MM-DD).
+
+              **NOTE**: QuickBooks Desktop interprets this date as the **end of the specified
+              day** in the local timezone of the end-user's computer (e.g., `2025-01-01` →
+              `2025-01-01T23:59:59`).
+
+              **NOTE**: If you use this parameter, you cannot also use `updatedAfter` or
+              `updatedBefore`.
+
+          updated_after: Filter for transfers updated on or after this date/time. Accepts the following
+              ISO 8601 formats:
+
+              - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+                **start of the specified day** in the local timezone of the end-user's
+                computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).
+              - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+                interprets the timestamp in the local timezone of the end-user's computer.
+              - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+                interprets the timestamp using the specified timezone.
+
+          updated_before: Filter for transfers updated on or before this date/time. Accepts the following
+              ISO 8601 formats:
+
+              - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+                **end of the specified day** in the local timezone of the end-user's computer
+                (e.g., `2025-01-01` → `2025-01-01T23:59:59`).
+              - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+                interprets the timestamp in the local timezone of the end-user's computer.
+              - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+                interprets the timestamp using the specified timezone.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        extra_headers = {"Conductor-End-User-Id": conductor_end_user_id, **(extra_headers or {})}
+        return await self._get(
+            "/quickbooks-desktop/transfers/count",
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "transaction_date_from": transaction_date_from,
+                        "transaction_date_to": transaction_date_to,
+                        "updated_after": updated_after,
+                        "updated_before": updated_before,
+                    },
+                    transfer_count_params.TransferCountParams,
+                ),
+            ),
+            cast_to=Count,
+        )
+
 
 class TransfersResourceWithRawResponse:
     def __init__(self, transfers: TransfersResource) -> None:
@@ -724,6 +915,9 @@ class TransfersResourceWithRawResponse:
         )
         self.list = to_raw_response_wrapper(
             transfers.list,
+        )
+        self.count = to_raw_response_wrapper(
+            transfers.count,
         )
 
 
@@ -743,6 +937,9 @@ class AsyncTransfersResourceWithRawResponse:
         self.list = async_to_raw_response_wrapper(
             transfers.list,
         )
+        self.count = async_to_raw_response_wrapper(
+            transfers.count,
+        )
 
 
 class TransfersResourceWithStreamingResponse:
@@ -761,6 +958,9 @@ class TransfersResourceWithStreamingResponse:
         self.list = to_streamed_response_wrapper(
             transfers.list,
         )
+        self.count = to_streamed_response_wrapper(
+            transfers.count,
+        )
 
 
 class AsyncTransfersResourceWithStreamingResponse:
@@ -778,4 +978,7 @@ class AsyncTransfersResourceWithStreamingResponse:
         )
         self.list = async_to_streamed_response_wrapper(
             transfers.list,
+        )
+        self.count = async_to_streamed_response_wrapper(
+            transfers.count,
         )

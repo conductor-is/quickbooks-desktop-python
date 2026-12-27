@@ -9,6 +9,7 @@ import pytest
 
 from conductor import Conductor, AsyncConductor
 from tests.utils import assert_matches_type
+from conductor.types import Count
 from conductor.types.qbd import (
     ShippingMethod,
     ShippingMethodListResponse,
@@ -154,6 +155,52 @@ class TestShippingMethods:
 
         assert cast(Any, response.is_closed) is True
 
+    @parametrize
+    def test_method_count(self, client: Conductor) -> None:
+        shipping_method = client.qbd.shipping_methods.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        )
+        assert_matches_type(Count, shipping_method, path=["response"])
+
+    @parametrize
+    def test_method_count_with_all_params(self, client: Conductor) -> None:
+        shipping_method = client.qbd.shipping_methods.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+            name_contains="ABC",
+            name_ends_with="ABC",
+            name_from="A",
+            name_starts_with="ABC",
+            name_to="Z",
+            status="active",
+            updated_after="2025-01-01T12:34:56+00:00",
+            updated_before="2025-02-01T12:34:56+00:00",
+        )
+        assert_matches_type(Count, shipping_method, path=["response"])
+
+    @parametrize
+    def test_raw_response_count(self, client: Conductor) -> None:
+        response = client.qbd.shipping_methods.with_raw_response.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        shipping_method = response.parse()
+        assert_matches_type(Count, shipping_method, path=["response"])
+
+    @parametrize
+    def test_streaming_response_count(self, client: Conductor) -> None:
+        with client.qbd.shipping_methods.with_streaming_response.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            shipping_method = response.parse()
+            assert_matches_type(Count, shipping_method, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
 
 class TestAsyncShippingMethods:
     parametrize = pytest.mark.parametrize(
@@ -291,5 +338,51 @@ class TestAsyncShippingMethods:
 
             shipping_method = await response.parse()
             assert_matches_type(ShippingMethodListResponse, shipping_method, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    async def test_method_count(self, async_client: AsyncConductor) -> None:
+        shipping_method = await async_client.qbd.shipping_methods.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        )
+        assert_matches_type(Count, shipping_method, path=["response"])
+
+    @parametrize
+    async def test_method_count_with_all_params(self, async_client: AsyncConductor) -> None:
+        shipping_method = await async_client.qbd.shipping_methods.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+            name_contains="ABC",
+            name_ends_with="ABC",
+            name_from="A",
+            name_starts_with="ABC",
+            name_to="Z",
+            status="active",
+            updated_after="2025-01-01T12:34:56+00:00",
+            updated_before="2025-02-01T12:34:56+00:00",
+        )
+        assert_matches_type(Count, shipping_method, path=["response"])
+
+    @parametrize
+    async def test_raw_response_count(self, async_client: AsyncConductor) -> None:
+        response = await async_client.qbd.shipping_methods.with_raw_response.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        shipping_method = await response.parse()
+        assert_matches_type(Count, shipping_method, path=["response"])
+
+    @parametrize
+    async def test_streaming_response_count(self, async_client: AsyncConductor) -> None:
+        async with async_client.qbd.shipping_methods.with_streaming_response.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            shipping_method = await response.parse()
+            assert_matches_type(Count, shipping_method, path=["response"])
 
         assert cast(Any, response.is_closed) is True
