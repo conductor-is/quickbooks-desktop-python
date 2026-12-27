@@ -287,11 +287,11 @@ class CreditMemosResource(SyncAPIResource):
         """
         Retrieves a credit memo by ID.
 
-        **IMPORTANT:** If you need to fetch multiple specific credit memos by ID, use
+        **IMPORTANT**: If you need to fetch multiple specific credit memos by ID, use
         the list endpoint instead with the `ids` parameter. It accepts an array of IDs
         so you can batch the request into a single call, which is significantly faster.
 
-        NOTE: The response automatically includes any linked transactions.
+        **NOTE**: The response automatically includes any linked transactions.
 
         Args:
           id: The QuickBooks-assigned unique identifier of the credit memo to retrieve.
@@ -373,7 +373,7 @@ class CreditMemosResource(SyncAPIResource):
         """
         Updates an existing credit memo.
 
-        **NOTE:** If you include `lines` or `lineGroups`, QuickBooks Desktop replaces
+        **NOTE**: If you include `lines` or `lineGroups`, QuickBooks Desktop replaces
         each included line list with the array you send, so include unchanged lines you
         want to keep and use `id: "-1"` for new lines.
 
@@ -1347,11 +1347,11 @@ class AsyncCreditMemosResource(AsyncAPIResource):
         """
         Retrieves a credit memo by ID.
 
-        **IMPORTANT:** If you need to fetch multiple specific credit memos by ID, use
+        **IMPORTANT**: If you need to fetch multiple specific credit memos by ID, use
         the list endpoint instead with the `ids` parameter. It accepts an array of IDs
         so you can batch the request into a single call, which is significantly faster.
 
-        NOTE: The response automatically includes any linked transactions.
+        **NOTE**: The response automatically includes any linked transactions.
 
         Args:
           id: The QuickBooks-assigned unique identifier of the credit memo to retrieve.
@@ -1433,7 +1433,7 @@ class AsyncCreditMemosResource(AsyncAPIResource):
         """
         Updates an existing credit memo.
 
-        **NOTE:** If you include `lines` or `lineGroups`, QuickBooks Desktop replaces
+        **NOTE**: If you include `lines` or `lineGroups`, QuickBooks Desktop replaces
         each included line list with the array you send, so include unchanged lines you
         want to keep and use `id: "-1"` for new lines.
 

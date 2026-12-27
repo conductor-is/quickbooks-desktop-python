@@ -226,11 +226,11 @@ class BillsResource(SyncAPIResource):
         """
         Retrieves a bill by ID.
 
-        **IMPORTANT:** If you need to fetch multiple specific bills by ID, use the list
+        **IMPORTANT**: If you need to fetch multiple specific bills by ID, use the list
         endpoint instead with the `ids` parameter. It accepts an array of IDs so you can
         batch the request into a single call, which is significantly faster.
 
-        NOTE: The response automatically includes any linked transactions.
+        **NOTE**: The response automatically includes any linked transactions.
 
         Args:
           id: The QuickBooks-assigned unique identifier of the bill to retrieve.
@@ -302,7 +302,7 @@ class BillsResource(SyncAPIResource):
         you must continue to supply the vendor, accounts payable account, and at least
         one expense or item line when you resubmit the bill.
 
-        **NOTE:** If you include `expenseLines`, `itemLines`, or `itemGroupLines`,
+        **NOTE**: If you include `expenseLines`, `itemLines`, or `itemGroupLines`,
         QuickBooks Desktop replaces each included line list with the array you send, so
         include unchanged lines you want to keep and use `id: "-1"` for new lines.
 
@@ -1164,11 +1164,11 @@ class AsyncBillsResource(AsyncAPIResource):
         """
         Retrieves a bill by ID.
 
-        **IMPORTANT:** If you need to fetch multiple specific bills by ID, use the list
+        **IMPORTANT**: If you need to fetch multiple specific bills by ID, use the list
         endpoint instead with the `ids` parameter. It accepts an array of IDs so you can
         batch the request into a single call, which is significantly faster.
 
-        NOTE: The response automatically includes any linked transactions.
+        **NOTE**: The response automatically includes any linked transactions.
 
         Args:
           id: The QuickBooks-assigned unique identifier of the bill to retrieve.
@@ -1240,7 +1240,7 @@ class AsyncBillsResource(AsyncAPIResource):
         you must continue to supply the vendor, accounts payable account, and at least
         one expense or item line when you resubmit the bill.
 
-        **NOTE:** If you include `expenseLines`, `itemLines`, or `itemGroupLines`,
+        **NOTE**: If you include `expenseLines`, `itemLines`, or `itemGroupLines`,
         QuickBooks Desktop replaces each included line list with the array you send, so
         include unchanged lines you want to keep and use `id: "-1"` for new lines.
 

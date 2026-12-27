@@ -212,11 +212,11 @@ class ItemReceiptsResource(SyncAPIResource):
         """
         Retrieves an item receipt by ID.
 
-        **IMPORTANT:** If you need to fetch multiple specific item receipts by ID, use
+        **IMPORTANT**: If you need to fetch multiple specific item receipts by ID, use
         the list endpoint instead with the `ids` parameter. It accepts an array of IDs
         so you can batch the request into a single call, which is significantly faster.
 
-        NOTE: The response automatically includes any linked transactions.
+        **NOTE**: The response automatically includes any linked transactions.
 
         Args:
           id: The QuickBooks-assigned unique identifier of the item receipt to retrieve.
@@ -284,7 +284,7 @@ class ItemReceiptsResource(SyncAPIResource):
         """
         Updates an existing item receipt.
 
-        **NOTE:** If you include `expenseLines`, `itemLines`, or `itemGroupLines`,
+        **NOTE**: If you include `expenseLines`, `itemLines`, or `itemGroupLines`,
         QuickBooks Desktop replaces each included line list with the array you send, so
         include unchanged lines you want to keep and use `id: "-1"` for new lines.
 
@@ -1116,11 +1116,11 @@ class AsyncItemReceiptsResource(AsyncAPIResource):
         """
         Retrieves an item receipt by ID.
 
-        **IMPORTANT:** If you need to fetch multiple specific item receipts by ID, use
+        **IMPORTANT**: If you need to fetch multiple specific item receipts by ID, use
         the list endpoint instead with the `ids` parameter. It accepts an array of IDs
         so you can batch the request into a single call, which is significantly faster.
 
-        NOTE: The response automatically includes any linked transactions.
+        **NOTE**: The response automatically includes any linked transactions.
 
         Args:
           id: The QuickBooks-assigned unique identifier of the item receipt to retrieve.
@@ -1188,7 +1188,7 @@ class AsyncItemReceiptsResource(AsyncAPIResource):
         """
         Updates an existing item receipt.
 
-        **NOTE:** If you include `expenseLines`, `itemLines`, or `itemGroupLines`,
+        **NOTE**: If you include `expenseLines`, `itemLines`, or `itemGroupLines`,
         QuickBooks Desktop replaces each included line list with the array you send, so
         include unchanged lines you want to keep and use `id: "-1"` for new lines.
 

@@ -68,7 +68,7 @@ class BillsToPayResource(SyncAPIResource):
         to `credit.creditTransactionId`, and choose an `appliedAmount` that does not
         exceed `credit.creditRemaining` or the target bill's remaining amount due.
 
-        **NOTE:** QuickBooks Desktop does not support pagination for bills to pay;
+        **NOTE**: QuickBooks Desktop does not support pagination for bills to pay;
         hence, there is no `cursor` parameter. Users typically have few bills to pay.
 
         Args:
@@ -226,7 +226,7 @@ class AsyncBillsToPayResource(AsyncAPIResource):
         to `credit.creditTransactionId`, and choose an `appliedAmount` that does not
         exceed `credit.creditRemaining` or the target bill's remaining amount due.
 
-        **NOTE:** QuickBooks Desktop does not support pagination for bills to pay;
+        **NOTE**: QuickBooks Desktop does not support pagination for bills to pay;
         hence, there is no `cursor` parameter. Users typically have few bills to pay.
 
         Args:

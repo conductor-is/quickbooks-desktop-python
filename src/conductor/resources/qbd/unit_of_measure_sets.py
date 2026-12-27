@@ -70,8 +70,8 @@ class UnitOfMeasureSetsResource(SyncAPIResource):
         """
         Creates a new unit-of-measure set.
 
-        NOTE: The QuickBooks company file must have unit-of-measure enabled (either a
-        single unit per item or multiple units per item). To support both
+        **NOTE**: The QuickBooks company file must have unit-of-measure enabled (either
+        a single unit per item or multiple units per item). To support both
         configurations, prefix all UOM set names with "By the" (for example, "By the
         Barrel"); otherwise, the set may not appear in the QuickBooks UI when the
         company file is configured for a single unit per item.
@@ -152,7 +152,7 @@ class UnitOfMeasureSetsResource(SyncAPIResource):
         """
         Retrieves an unit-of-measure set by ID.
 
-        **IMPORTANT:** If you need to fetch multiple specific unit-of-measure sets by
+        **IMPORTANT**: If you need to fetch multiple specific unit-of-measure sets by
         ID, use the list endpoint instead with the `ids` parameter. It accepts an array
         of IDs so you can batch the request into a single call, which is significantly
         faster.
@@ -206,14 +206,14 @@ class UnitOfMeasureSetsResource(SyncAPIResource):
     ) -> UnitOfMeasureSetListResponse:
         """Lists all unit-of-measure sets.
 
-        NOTE: QuickBooks Desktop does not support
+        **NOTE**: QuickBooks Desktop does not support
         pagination for unit-of-measure sets; hence, there is no cursor parameter. Users
         typically have few unit-of-measure sets.
 
-        NOTE: The QuickBooks company file must have unit-of-measure enabled (either a
-        single unit per item or multiple units per item).
+        **NOTE**: The QuickBooks company file must have unit-of-measure enabled (either
+        a single unit per item or multiple units per item).
 
-        **NOTE:** QuickBooks Desktop does not support pagination for unit-of-measure
+        **NOTE**: QuickBooks Desktop does not support pagination for unit-of-measure
         sets; hence, there is no `cursor` parameter. Users typically have few
         unit-of-measure sets.
 
@@ -498,8 +498,8 @@ class AsyncUnitOfMeasureSetsResource(AsyncAPIResource):
         """
         Creates a new unit-of-measure set.
 
-        NOTE: The QuickBooks company file must have unit-of-measure enabled (either a
-        single unit per item or multiple units per item). To support both
+        **NOTE**: The QuickBooks company file must have unit-of-measure enabled (either
+        a single unit per item or multiple units per item). To support both
         configurations, prefix all UOM set names with "By the" (for example, "By the
         Barrel"); otherwise, the set may not appear in the QuickBooks UI when the
         company file is configured for a single unit per item.
@@ -580,7 +580,7 @@ class AsyncUnitOfMeasureSetsResource(AsyncAPIResource):
         """
         Retrieves an unit-of-measure set by ID.
 
-        **IMPORTANT:** If you need to fetch multiple specific unit-of-measure sets by
+        **IMPORTANT**: If you need to fetch multiple specific unit-of-measure sets by
         ID, use the list endpoint instead with the `ids` parameter. It accepts an array
         of IDs so you can batch the request into a single call, which is significantly
         faster.
@@ -634,14 +634,14 @@ class AsyncUnitOfMeasureSetsResource(AsyncAPIResource):
     ) -> UnitOfMeasureSetListResponse:
         """Lists all unit-of-measure sets.
 
-        NOTE: QuickBooks Desktop does not support
+        **NOTE**: QuickBooks Desktop does not support
         pagination for unit-of-measure sets; hence, there is no cursor parameter. Users
         typically have few unit-of-measure sets.
 
-        NOTE: The QuickBooks company file must have unit-of-measure enabled (either a
-        single unit per item or multiple units per item).
+        **NOTE**: The QuickBooks company file must have unit-of-measure enabled (either
+        a single unit per item or multiple units per item).
 
-        **NOTE:** QuickBooks Desktop does not support pagination for unit-of-measure
+        **NOTE**: QuickBooks Desktop does not support pagination for unit-of-measure
         sets; hence, there is no `cursor` parameter. Users typically have few
         unit-of-measure sets.
 

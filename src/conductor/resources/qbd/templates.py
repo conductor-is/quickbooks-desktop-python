@@ -54,7 +54,7 @@ class TemplatesResource(SyncAPIResource):
         """
         Returns a list of templates.
 
-        **NOTE:** QuickBooks Desktop does not support pagination for templates; hence,
+        **NOTE**: QuickBooks Desktop does not support pagination for templates; hence,
         there is no `cursor` parameter. Users typically have few templates.
 
         Args:
@@ -149,7 +149,7 @@ class AsyncTemplatesResource(AsyncAPIResource):
         """
         Returns a list of templates.
 
-        **NOTE:** QuickBooks Desktop does not support pagination for templates; hence,
+        **NOTE**: QuickBooks Desktop does not support pagination for templates; hence,
         there is no `cursor` parameter. Users typically have few templates.
 
         Args:

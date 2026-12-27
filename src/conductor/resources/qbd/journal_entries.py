@@ -174,7 +174,7 @@ class JournalEntriesResource(SyncAPIResource):
         """
         Retrieves a journal entry by ID.
 
-        **IMPORTANT:** If you need to fetch multiple specific journal entries by ID, use
+        **IMPORTANT**: If you need to fetch multiple specific journal entries by ID, use
         the list endpoint instead with the `ids` parameter. It accepts an array of IDs
         so you can batch the request into a single call, which is significantly faster.
 
@@ -242,7 +242,7 @@ class JournalEntriesResource(SyncAPIResource):
         include the related customer or vendor on any A/R or A/P line you submit in the
         update body.
 
-        **NOTE:** If you include `lines`, QuickBooks Desktop replaces that line list
+        **NOTE**: If you include `lines`, QuickBooks Desktop replaces that line list
         with the array you send, so include unchanged lines you want to keep and use
         `id: "-1"` for new lines.
 
@@ -957,7 +957,7 @@ class AsyncJournalEntriesResource(AsyncAPIResource):
         """
         Retrieves a journal entry by ID.
 
-        **IMPORTANT:** If you need to fetch multiple specific journal entries by ID, use
+        **IMPORTANT**: If you need to fetch multiple specific journal entries by ID, use
         the list endpoint instead with the `ids` parameter. It accepts an array of IDs
         so you can batch the request into a single call, which is significantly faster.
 
@@ -1025,7 +1025,7 @@ class AsyncJournalEntriesResource(AsyncAPIResource):
         include the related customer or vendor on any A/R or A/P line you submit in the
         update body.
 
-        **NOTE:** If you include `lines`, QuickBooks Desktop replaces that line list
+        **NOTE**: If you include `lines`, QuickBooks Desktop replaces that line list
         with the array you send, so include unchanged lines you want to keep and use
         `id: "-1"` for new lines.
 

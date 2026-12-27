@@ -519,7 +519,7 @@ class ItemGroupLineItemLineOverrideUnitOfMeasureSet(BaseModel):
     """
     Specifies an alternative unit-of-measure set when updating this item line's `unitOfMeasure` field (e.g., "pound" or "kilogram"). This allows you to select units from a different set than the item's default unit-of-measure set, which remains unchanged on the item itself. The override applies only to this specific line. For example, you can sell an item typically measured in volume units using weight units in a specific transaction by specifying a different unit-of-measure set with this field.
 
-    IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an alternate `id` for a unit-of-measure set, so match on `fullName` when joining to the unit-of-measure sets list.
+    **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an alternate `id` for a unit-of-measure set, so match on `fullName` when joining to the unit-of-measure sets list.
     """
 
     id: Optional[str] = None
@@ -687,7 +687,7 @@ class ItemGroupLineItemLine(BaseModel):
     weight units in a specific transaction by specifying a different unit-of-measure
     set with this field.
 
-    IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+    **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
     alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
     the unit-of-measure sets list.
     """
@@ -738,7 +738,7 @@ class ItemGroupLineOverrideUnitOfMeasureSet(BaseModel):
     """
     Specifies an alternative unit-of-measure set when updating this item group line's `unitOfMeasure` field (e.g., "pound" or "kilogram"). This allows you to select units from a different set than the item's default unit-of-measure set, which remains unchanged on the item itself. The override applies only to this specific line. For example, you can sell an item typically measured in volume units using weight units in a specific transaction by specifying a different unit-of-measure set with this field.
 
-    IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an alternate `id` for a unit-of-measure set, so match on `fullName` when joining to the unit-of-measure sets list.
+    **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an alternate `id` for a unit-of-measure set, so match on `fullName` when joining to the unit-of-measure sets list.
     """
 
     id: Optional[str] = None
@@ -805,7 +805,7 @@ class ItemGroupLine(BaseModel):
     units using weight units in a specific transaction by specifying a different
     unit-of-measure set with this field.
 
-    IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+    **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
     alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
     the unit-of-measure sets list.
     """
@@ -966,7 +966,7 @@ class ItemLineOverrideUnitOfMeasureSet(BaseModel):
     """
     Specifies an alternative unit-of-measure set when updating this item line's `unitOfMeasure` field (e.g., "pound" or "kilogram"). This allows you to select units from a different set than the item's default unit-of-measure set, which remains unchanged on the item itself. The override applies only to this specific line. For example, you can sell an item typically measured in volume units using weight units in a specific transaction by specifying a different unit-of-measure set with this field.
 
-    IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an alternate `id` for a unit-of-measure set, so match on `fullName` when joining to the unit-of-measure sets list.
+    **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an alternate `id` for a unit-of-measure set, so match on `fullName` when joining to the unit-of-measure sets list.
     """
 
     id: Optional[str] = None
@@ -1134,7 +1134,7 @@ class ItemLine(BaseModel):
     weight units in a specific transaction by specifying a different unit-of-measure
     set with this field.
 
-    IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+    **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
     alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
     the unit-of-measure sets list.
     """

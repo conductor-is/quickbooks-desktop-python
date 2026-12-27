@@ -201,7 +201,7 @@ class InventoryAssemblyItemsResource(SyncAPIResource):
           unit_of_measure_set_id: The unit-of-measure set associated with this inventory assembly item, which
               consists of a base unit and related units.
 
-              IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+              **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
               alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
               the unit-of-measure sets list.
 
@@ -266,7 +266,7 @@ class InventoryAssemblyItemsResource(SyncAPIResource):
         """
         Retrieves an inventory assembly item by ID.
 
-        **IMPORTANT:** If you need to fetch multiple specific inventory assembly items
+        **IMPORTANT**: If you need to fetch multiple specific inventory assembly items
         by ID, use the list endpoint instead with the `ids` parameter. It accepts an
         array of IDs so you can batch the request into a single call, which is
         significantly faster.
@@ -392,7 +392,7 @@ class InventoryAssemblyItemsResource(SyncAPIResource):
               with an error; hence, this field is equivalent to accepting the warning prompt
               in the QuickBooks UI.
 
-              NOTE: Changing the base unit requires you to update the item's
+              **NOTE**: Changing the base unit requires you to update the item's
               quantities-on-hand and cost to reflect the new unit; otherwise, these values
               will be inaccurate. Alternatively, consider creating a new item with the desired
               unit-of-measure set and deactivating the old item.
@@ -466,7 +466,7 @@ class InventoryAssemblyItemsResource(SyncAPIResource):
           unit_of_measure_set_id: The unit-of-measure set associated with this inventory assembly item, which
               consists of a base unit and related units.
 
-              IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+              **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
               alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
               the unit-of-measure sets list.
 
@@ -1068,7 +1068,7 @@ class AsyncInventoryAssemblyItemsResource(AsyncAPIResource):
           unit_of_measure_set_id: The unit-of-measure set associated with this inventory assembly item, which
               consists of a base unit and related units.
 
-              IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+              **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
               alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
               the unit-of-measure sets list.
 
@@ -1133,7 +1133,7 @@ class AsyncInventoryAssemblyItemsResource(AsyncAPIResource):
         """
         Retrieves an inventory assembly item by ID.
 
-        **IMPORTANT:** If you need to fetch multiple specific inventory assembly items
+        **IMPORTANT**: If you need to fetch multiple specific inventory assembly items
         by ID, use the list endpoint instead with the `ids` parameter. It accepts an
         array of IDs so you can batch the request into a single call, which is
         significantly faster.
@@ -1259,7 +1259,7 @@ class AsyncInventoryAssemblyItemsResource(AsyncAPIResource):
               with an error; hence, this field is equivalent to accepting the warning prompt
               in the QuickBooks UI.
 
-              NOTE: Changing the base unit requires you to update the item's
+              **NOTE**: Changing the base unit requires you to update the item's
               quantities-on-hand and cost to reflect the new unit; otherwise, these values
               will be inaccurate. Alternatively, consider creating a new item with the desired
               unit-of-measure set and deactivating the old item.
@@ -1333,7 +1333,7 @@ class AsyncInventoryAssemblyItemsResource(AsyncAPIResource):
           unit_of_measure_set_id: The unit-of-measure set associated with this inventory assembly item, which
               consists of a base unit and related units.
 
-              IMPORTANT: Right after QuickBooks Desktop launches, it can briefly report an
+              **IMPORTANT**: Right after QuickBooks Desktop launches, it can briefly report an
               alternate `id` for a unit-of-measure set, so match on `fullName` when joining to
               the unit-of-measure sets list.
 

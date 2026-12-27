@@ -57,7 +57,7 @@ class PaymentsToDepositResource(SyncAPIResource):
         present, `paymentTransactionLineId` as the corresponding fields on a deposit
         line.
 
-        **NOTE:** QuickBooks Desktop does not support pagination for payments to
+        **NOTE**: QuickBooks Desktop does not support pagination for payments to
         deposit; hence, there is no `cursor` parameter. Users typically have few
         payments to deposit.
 
@@ -156,7 +156,7 @@ class AsyncPaymentsToDepositResource(AsyncAPIResource):
         present, `paymentTransactionLineId` as the corresponding fields on a deposit
         line.
 
-        **NOTE:** QuickBooks Desktop does not support pagination for payments to
+        **NOTE**: QuickBooks Desktop does not support pagination for payments to
         deposit; hence, there is no `cursor` parameter. Users typically have few
         payments to deposit.
 

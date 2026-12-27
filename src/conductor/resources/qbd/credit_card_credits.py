@@ -182,7 +182,7 @@ class CreditCardCreditsResource(SyncAPIResource):
         """
         Retrieves a credit card credit by ID.
 
-        **IMPORTANT:** If you need to fetch multiple specific credit card credits by ID,
+        **IMPORTANT**: If you need to fetch multiple specific credit card credits by ID,
         use the list endpoint instead with the `ids` parameter. It accepts an array of
         IDs so you can batch the request into a single call, which is significantly
         faster.
@@ -253,7 +253,7 @@ class CreditCardCreditsResource(SyncAPIResource):
         """
         Updates an existing credit card credit.
 
-        **NOTE:** If you include `expenseLines`, `itemLines`, or `itemGroupLines`,
+        **NOTE**: If you include `expenseLines`, `itemLines`, or `itemGroupLines`,
         QuickBooks Desktop replaces each included line list with the array you send, so
         include unchanged lines you want to keep and use `id: "-1"` for new lines.
 
@@ -1050,7 +1050,7 @@ class AsyncCreditCardCreditsResource(AsyncAPIResource):
         """
         Retrieves a credit card credit by ID.
 
-        **IMPORTANT:** If you need to fetch multiple specific credit card credits by ID,
+        **IMPORTANT**: If you need to fetch multiple specific credit card credits by ID,
         use the list endpoint instead with the `ids` parameter. It accepts an array of
         IDs so you can batch the request into a single call, which is significantly
         faster.
@@ -1121,7 +1121,7 @@ class AsyncCreditCardCreditsResource(AsyncAPIResource):
         """
         Updates an existing credit card credit.
 
-        **NOTE:** If you include `expenseLines`, `itemLines`, or `itemGroupLines`,
+        **NOTE**: If you include `expenseLines`, `itemLines`, or `itemGroupLines`,
         QuickBooks Desktop replaces each included line list with the array you send, so
         include unchanged lines you want to keep and use `id: "-1"` for new lines.
 

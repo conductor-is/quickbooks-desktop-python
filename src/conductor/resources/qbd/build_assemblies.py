@@ -188,7 +188,7 @@ class BuildAssembliesResource(SyncAPIResource):
         """
         Retrieves a build assembly by ID.
 
-        **IMPORTANT:** If you need to fetch multiple specific build assemblies by ID,
+        **IMPORTANT**: If you need to fetch multiple specific build assemblies by ID,
         use the list endpoint instead with the `ids` parameter. It accepts an array of
         IDs so you can batch the request into a single call, which is significantly
         faster.
@@ -947,7 +947,7 @@ class AsyncBuildAssembliesResource(AsyncAPIResource):
         """
         Retrieves a build assembly by ID.
 
-        **IMPORTANT:** If you need to fetch multiple specific build assemblies by ID,
+        **IMPORTANT**: If you need to fetch multiple specific build assemblies by ID,
         use the list endpoint instead with the `ids` parameter. It accepts an array of
         IDs so you can batch the request into a single call, which is significantly
         faster.

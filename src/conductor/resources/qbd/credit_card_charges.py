@@ -183,7 +183,7 @@ class CreditCardChargesResource(SyncAPIResource):
         """
         Retrieves a credit card charge by ID.
 
-        **IMPORTANT:** If you need to fetch multiple specific credit card charges by ID,
+        **IMPORTANT**: If you need to fetch multiple specific credit card charges by ID,
         use the list endpoint instead with the `ids` parameter. It accepts an array of
         IDs so you can batch the request into a single call, which is significantly
         faster.
@@ -256,7 +256,7 @@ class CreditCardChargesResource(SyncAPIResource):
         account, payee, memo, transaction date, and expense or item lines. The total is
         recalculated from the line details.
 
-        **NOTE:** If you include `expenseLines`, `itemLines`, or `itemGroupLines`,
+        **NOTE**: If you include `expenseLines`, `itemLines`, or `itemGroupLines`,
         QuickBooks Desktop replaces each included line list with the array you send, so
         include unchanged lines you want to keep and use `id: "-1"` for new lines.
 
@@ -1057,7 +1057,7 @@ class AsyncCreditCardChargesResource(AsyncAPIResource):
         """
         Retrieves a credit card charge by ID.
 
-        **IMPORTANT:** If you need to fetch multiple specific credit card charges by ID,
+        **IMPORTANT**: If you need to fetch multiple specific credit card charges by ID,
         use the list endpoint instead with the `ids` parameter. It accepts an array of
         IDs so you can batch the request into a single call, which is significantly
         faster.
@@ -1130,7 +1130,7 @@ class AsyncCreditCardChargesResource(AsyncAPIResource):
         account, payee, memo, transaction date, and expense or item lines. The total is
         recalculated from the line details.
 
-        **NOTE:** If you include `expenseLines`, `itemLines`, or `itemGroupLines`,
+        **NOTE**: If you include `expenseLines`, `itemLines`, or `itemGroupLines`,
         QuickBooks Desktop replaces each included line list with the array you send, so
         include unchanged lines you want to keep and use `id: "-1"` for new lines.
 

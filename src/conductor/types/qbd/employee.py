@@ -78,7 +78,7 @@ class Address(BaseModel):
     the connected company file's edition does not support (e.g., a Canadian province
     on a U.S. company file).
 
-    **NOTE:** This `state` field stays enum-constrained when creating or updating an
+    **NOTE**: This `state` field stays enum-constrained when creating or updating an
     employee, but we've seen QuickBooks return values outside its own enum in
     responses, so Conductor surfaces the raw QuickBooks string unchanged instead of
     enforcing the enum.

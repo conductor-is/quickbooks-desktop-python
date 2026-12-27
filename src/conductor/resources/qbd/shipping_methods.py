@@ -115,7 +115,7 @@ class ShippingMethodsResource(SyncAPIResource):
         """
         Retrieves a shipping method by ID.
 
-        **IMPORTANT:** If you need to fetch multiple specific shipping methods by ID,
+        **IMPORTANT**: If you need to fetch multiple specific shipping methods by ID,
         use the list endpoint instead with the `ids` parameter. It accepts an array of
         IDs so you can batch the request into a single call, which is significantly
         faster.
@@ -169,7 +169,7 @@ class ShippingMethodsResource(SyncAPIResource):
         """
         Returns a list of shipping methods.
 
-        **NOTE:** QuickBooks Desktop does not support pagination for shipping methods;
+        **NOTE**: QuickBooks Desktop does not support pagination for shipping methods;
         hence, there is no `cursor` parameter. Users typically have few shipping
         methods.
 
@@ -514,7 +514,7 @@ class AsyncShippingMethodsResource(AsyncAPIResource):
         """
         Retrieves a shipping method by ID.
 
-        **IMPORTANT:** If you need to fetch multiple specific shipping methods by ID,
+        **IMPORTANT**: If you need to fetch multiple specific shipping methods by ID,
         use the list endpoint instead with the `ids` parameter. It accepts an array of
         IDs so you can batch the request into a single call, which is significantly
         faster.
@@ -568,7 +568,7 @@ class AsyncShippingMethodsResource(AsyncAPIResource):
         """
         Returns a list of shipping methods.
 
-        **NOTE:** QuickBooks Desktop does not support pagination for shipping methods;
+        **NOTE**: QuickBooks Desktop does not support pagination for shipping methods;
         hence, there is no `cursor` parameter. Users typically have few shipping
         methods.
 

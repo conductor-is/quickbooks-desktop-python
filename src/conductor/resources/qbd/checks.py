@@ -207,11 +207,11 @@ class ChecksResource(SyncAPIResource):
         """
         Retrieves a check by ID.
 
-        **IMPORTANT:** If you need to fetch multiple specific checks by ID, use the list
+        **IMPORTANT**: If you need to fetch multiple specific checks by ID, use the list
         endpoint instead with the `ids` parameter. It accepts an array of IDs so you can
         batch the request into a single call, which is significantly faster.
 
-        NOTE: The response automatically includes any linked transactions.
+        **NOTE**: The response automatically includes any linked transactions.
 
         Args:
           id: The QuickBooks-assigned unique identifier of the check to retrieve.
@@ -282,7 +282,7 @@ class ChecksResource(SyncAPIResource):
         memo, transaction date, or expense and item lines. This request cannot modify
         checks created through the bill-payment workflow.
 
-        **NOTE:** If you include `expenseLines`, `itemLines`, or `itemGroupLines`,
+        **NOTE**: If you include `expenseLines`, `itemLines`, or `itemGroupLines`,
         QuickBooks Desktop replaces each included line list with the array you send, so
         include unchanged lines you want to keep and use `id: "-1"` for new lines.
 
@@ -1132,11 +1132,11 @@ class AsyncChecksResource(AsyncAPIResource):
         """
         Retrieves a check by ID.
 
-        **IMPORTANT:** If you need to fetch multiple specific checks by ID, use the list
+        **IMPORTANT**: If you need to fetch multiple specific checks by ID, use the list
         endpoint instead with the `ids` parameter. It accepts an array of IDs so you can
         batch the request into a single call, which is significantly faster.
 
-        NOTE: The response automatically includes any linked transactions.
+        **NOTE**: The response automatically includes any linked transactions.
 
         Args:
           id: The QuickBooks-assigned unique identifier of the check to retrieve.
@@ -1207,7 +1207,7 @@ class AsyncChecksResource(AsyncAPIResource):
         memo, transaction date, or expense and item lines. This request cannot modify
         checks created through the bill-payment workflow.
 
-        **NOTE:** If you include `expenseLines`, `itemLines`, or `itemGroupLines`,
+        **NOTE**: If you include `expenseLines`, `itemLines`, or `itemGroupLines`,
         QuickBooks Desktop replaces each included line list with the array you send, so
         include unchanged lines you want to keep and use `id: "-1"` for new lines.
 
