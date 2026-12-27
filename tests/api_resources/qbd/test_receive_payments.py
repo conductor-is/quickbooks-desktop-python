@@ -9,6 +9,7 @@ import pytest
 
 from conductor import Conductor, AsyncConductor
 from tests.utils import assert_matches_type
+from conductor.types import Count
 from conductor._utils import parse_date
 from conductor.types.qbd import (
     ReceivePayment,
@@ -382,6 +383,56 @@ class TestReceivePayments:
                 id="",
                 conductor_end_user_id="end_usr_1234567abcdefg",
             )
+
+    @parametrize
+    def test_method_count(self, client: Conductor) -> None:
+        receive_payment = client.qbd.receive_payments.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        )
+        assert_matches_type(Count, receive_payment, path=["response"])
+
+    @parametrize
+    def test_method_count_with_all_params(self, client: Conductor) -> None:
+        receive_payment = client.qbd.receive_payments.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+            account_ids=["80000001-1234567890"],
+            currency_ids=["80000001-1234567890"],
+            customer_ids=["80000001-1234567890"],
+            ref_number_contains="PAYMENT-1234",
+            ref_number_ends_with="1234",
+            ref_number_from="PAYMENT-0001",
+            ref_number_starts_with="PAYMENT",
+            ref_number_to="PAYMENT-9999",
+            transaction_date_from=parse_date("2025-01-01"),
+            transaction_date_to=parse_date("2025-02-01"),
+            updated_after="2025-01-01T12:34:56+00:00",
+            updated_before="2025-02-01T12:34:56+00:00",
+        )
+        assert_matches_type(Count, receive_payment, path=["response"])
+
+    @parametrize
+    def test_raw_response_count(self, client: Conductor) -> None:
+        response = client.qbd.receive_payments.with_raw_response.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        receive_payment = response.parse()
+        assert_matches_type(Count, receive_payment, path=["response"])
+
+    @parametrize
+    def test_streaming_response_count(self, client: Conductor) -> None:
+        with client.qbd.receive_payments.with_streaming_response.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            receive_payment = response.parse()
+            assert_matches_type(Count, receive_payment, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
 
     @parametrize
     def test_method_set_custom_fields(self, client: Conductor) -> None:
@@ -815,6 +866,56 @@ class TestAsyncReceivePayments:
                 id="",
                 conductor_end_user_id="end_usr_1234567abcdefg",
             )
+
+    @parametrize
+    async def test_method_count(self, async_client: AsyncConductor) -> None:
+        receive_payment = await async_client.qbd.receive_payments.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        )
+        assert_matches_type(Count, receive_payment, path=["response"])
+
+    @parametrize
+    async def test_method_count_with_all_params(self, async_client: AsyncConductor) -> None:
+        receive_payment = await async_client.qbd.receive_payments.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+            account_ids=["80000001-1234567890"],
+            currency_ids=["80000001-1234567890"],
+            customer_ids=["80000001-1234567890"],
+            ref_number_contains="PAYMENT-1234",
+            ref_number_ends_with="1234",
+            ref_number_from="PAYMENT-0001",
+            ref_number_starts_with="PAYMENT",
+            ref_number_to="PAYMENT-9999",
+            transaction_date_from=parse_date("2025-01-01"),
+            transaction_date_to=parse_date("2025-02-01"),
+            updated_after="2025-01-01T12:34:56+00:00",
+            updated_before="2025-02-01T12:34:56+00:00",
+        )
+        assert_matches_type(Count, receive_payment, path=["response"])
+
+    @parametrize
+    async def test_raw_response_count(self, async_client: AsyncConductor) -> None:
+        response = await async_client.qbd.receive_payments.with_raw_response.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        receive_payment = await response.parse()
+        assert_matches_type(Count, receive_payment, path=["response"])
+
+    @parametrize
+    async def test_streaming_response_count(self, async_client: AsyncConductor) -> None:
+        async with async_client.qbd.receive_payments.with_streaming_response.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            receive_payment = await response.parse()
+            assert_matches_type(Count, receive_payment, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
 
     @parametrize
     async def test_method_set_custom_fields(self, async_client: AsyncConductor) -> None:

@@ -19,10 +19,12 @@ from ..._response import (
 )
 from ...types.qbd import (
     custom_field_definition_list_params,
+    custom_field_definition_count_params,
     custom_field_definition_create_params,
     custom_field_definition_delete_params,
     custom_field_definition_update_params,
 )
+from ...types.count import Count
 from ..._base_client import make_request_options
 from ...types.qbd.custom_field_definition import CustomFieldDefinition
 from ...types.qbd.custom_field_definition_list_response import CustomFieldDefinitionListResponse
@@ -417,6 +419,56 @@ class CustomFieldDefinitionsResource(SyncAPIResource):
             cast_to=CustomFieldDefinitionDeleteResponse,
         )
 
+    def count(
+        self,
+        *,
+        conductor_end_user_id: str,
+        owner_ids: SequenceNotStr[str] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> Count:
+        """
+        Returns the total number of custom field definitions that match your filters,
+        without fetching the records themselves. It accepts only the list operation's
+        filter parameters. Only paginated lists return `remainingCount`, the number of
+        records left after the current page.
+
+        Args:
+          conductor_end_user_id: The ID of the End-User to receive this request.
+
+          owner_ids: The owners whose custom field definitions to return. Defaults to `["0"]`, the
+              owner of public custom fields, which QuickBooks users define and see. To get an
+              application's private custom fields, add its owner ID, a GUID in braces. Only
+              the owners you list are returned, so keep `"0"` in the list to also get the
+              public ones.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        extra_headers = {"Conductor-End-User-Id": conductor_end_user_id, **(extra_headers or {})}
+        return self._get(
+            "/quickbooks-desktop/custom-field-definitions/count",
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {"owner_ids": owner_ids}, custom_field_definition_count_params.CustomFieldDefinitionCountParams
+                ),
+            ),
+            cast_to=Count,
+        )
+
 
 class AsyncCustomFieldDefinitionsResource(AsyncAPIResource):
     @cached_property
@@ -804,6 +856,56 @@ class AsyncCustomFieldDefinitionsResource(AsyncAPIResource):
             cast_to=CustomFieldDefinitionDeleteResponse,
         )
 
+    async def count(
+        self,
+        *,
+        conductor_end_user_id: str,
+        owner_ids: SequenceNotStr[str] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> Count:
+        """
+        Returns the total number of custom field definitions that match your filters,
+        without fetching the records themselves. It accepts only the list operation's
+        filter parameters. Only paginated lists return `remainingCount`, the number of
+        records left after the current page.
+
+        Args:
+          conductor_end_user_id: The ID of the End-User to receive this request.
+
+          owner_ids: The owners whose custom field definitions to return. Defaults to `["0"]`, the
+              owner of public custom fields, which QuickBooks users define and see. To get an
+              application's private custom fields, add its owner ID, a GUID in braces. Only
+              the owners you list are returned, so keep `"0"` in the list to also get the
+              public ones.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        extra_headers = {"Conductor-End-User-Id": conductor_end_user_id, **(extra_headers or {})}
+        return await self._get(
+            "/quickbooks-desktop/custom-field-definitions/count",
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {"owner_ids": owner_ids}, custom_field_definition_count_params.CustomFieldDefinitionCountParams
+                ),
+            ),
+            cast_to=Count,
+        )
+
 
 class CustomFieldDefinitionsResourceWithRawResponse:
     def __init__(self, custom_field_definitions: CustomFieldDefinitionsResource) -> None:
@@ -820,6 +922,9 @@ class CustomFieldDefinitionsResourceWithRawResponse:
         )
         self.delete = to_raw_response_wrapper(
             custom_field_definitions.delete,
+        )
+        self.count = to_raw_response_wrapper(
+            custom_field_definitions.count,
         )
 
 
@@ -839,6 +944,9 @@ class AsyncCustomFieldDefinitionsResourceWithRawResponse:
         self.delete = async_to_raw_response_wrapper(
             custom_field_definitions.delete,
         )
+        self.count = async_to_raw_response_wrapper(
+            custom_field_definitions.count,
+        )
 
 
 class CustomFieldDefinitionsResourceWithStreamingResponse:
@@ -857,6 +965,9 @@ class CustomFieldDefinitionsResourceWithStreamingResponse:
         self.delete = to_streamed_response_wrapper(
             custom_field_definitions.delete,
         )
+        self.count = to_streamed_response_wrapper(
+            custom_field_definitions.count,
+        )
 
 
 class AsyncCustomFieldDefinitionsResourceWithStreamingResponse:
@@ -874,4 +985,7 @@ class AsyncCustomFieldDefinitionsResourceWithStreamingResponse:
         )
         self.delete = async_to_streamed_response_wrapper(
             custom_field_definitions.delete,
+        )
+        self.count = async_to_streamed_response_wrapper(
+            custom_field_definitions.count,
         )
