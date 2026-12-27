@@ -13,6 +13,7 @@ from ..._response import (
     async_to_raw_response_wrapper,
     async_to_streamed_response_wrapper,
 )
+from ...types.count import Count
 from ..._base_client import make_request_options
 from ...types.qbd.payments_to_deposit_list_response import PaymentsToDepositListResponse
 
@@ -80,6 +81,43 @@ class PaymentsToDepositResource(SyncAPIResource):
             cast_to=PaymentsToDepositListResponse,
         )
 
+    def count(
+        self,
+        *,
+        conductor_end_user_id: str,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> Count:
+        """
+        Returns the total number of payments to deposit that match your filters, without
+        fetching the records themselves. It accepts only the list operation's filter
+        parameters. Only paginated lists return `remainingCount`, the number of records
+        left after the current page.
+
+        Args:
+          conductor_end_user_id: The ID of the End-User to receive this request.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        extra_headers = {"Conductor-End-User-Id": conductor_end_user_id, **(extra_headers or {})}
+        return self._get(
+            "/quickbooks-desktop/payments-to-deposit/count",
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=Count,
+        )
+
 
 class AsyncPaymentsToDepositResource(AsyncAPIResource):
     @cached_property
@@ -142,6 +180,43 @@ class AsyncPaymentsToDepositResource(AsyncAPIResource):
             cast_to=PaymentsToDepositListResponse,
         )
 
+    async def count(
+        self,
+        *,
+        conductor_end_user_id: str,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> Count:
+        """
+        Returns the total number of payments to deposit that match your filters, without
+        fetching the records themselves. It accepts only the list operation's filter
+        parameters. Only paginated lists return `remainingCount`, the number of records
+        left after the current page.
+
+        Args:
+          conductor_end_user_id: The ID of the End-User to receive this request.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        extra_headers = {"Conductor-End-User-Id": conductor_end_user_id, **(extra_headers or {})}
+        return await self._get(
+            "/quickbooks-desktop/payments-to-deposit/count",
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=Count,
+        )
+
 
 class PaymentsToDepositResourceWithRawResponse:
     def __init__(self, payments_to_deposit: PaymentsToDepositResource) -> None:
@@ -149,6 +224,9 @@ class PaymentsToDepositResourceWithRawResponse:
 
         self.list = to_raw_response_wrapper(
             payments_to_deposit.list,
+        )
+        self.count = to_raw_response_wrapper(
+            payments_to_deposit.count,
         )
 
 
@@ -159,6 +237,9 @@ class AsyncPaymentsToDepositResourceWithRawResponse:
         self.list = async_to_raw_response_wrapper(
             payments_to_deposit.list,
         )
+        self.count = async_to_raw_response_wrapper(
+            payments_to_deposit.count,
+        )
 
 
 class PaymentsToDepositResourceWithStreamingResponse:
@@ -168,6 +249,9 @@ class PaymentsToDepositResourceWithStreamingResponse:
         self.list = to_streamed_response_wrapper(
             payments_to_deposit.list,
         )
+        self.count = to_streamed_response_wrapper(
+            payments_to_deposit.count,
+        )
 
 
 class AsyncPaymentsToDepositResourceWithStreamingResponse:
@@ -176,4 +260,7 @@ class AsyncPaymentsToDepositResourceWithStreamingResponse:
 
         self.list = async_to_streamed_response_wrapper(
             payments_to_deposit.list,
+        )
+        self.count = async_to_streamed_response_wrapper(
+            payments_to_deposit.count,
         )
