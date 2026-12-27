@@ -20,10 +20,12 @@ from ..._response import (
 )
 from ...types.qbd import (
     time_tracking_activity_list_params,
+    time_tracking_activity_count_params,
     time_tracking_activity_create_params,
     time_tracking_activity_update_params,
 )
 from ...pagination import SyncCursorPage, AsyncCursorPage
+from ...types.count import Count
 from ..._base_client import AsyncPaginator, make_request_options
 from ...types.qbd.time_tracking_activity import TimeTrackingActivity
 from ...types.qbd.time_tracking_activity_delete_response import TimeTrackingActivityDeleteResponse
@@ -512,6 +514,106 @@ class TimeTrackingActivitiesResource(SyncAPIResource):
             cast_to=TimeTrackingActivityDeleteResponse,
         )
 
+    def count(
+        self,
+        *,
+        conductor_end_user_id: str,
+        entity_ids: SequenceNotStr[str] | Omit = omit,
+        transaction_date_from: Union[str, date] | Omit = omit,
+        transaction_date_to: Union[str, date] | Omit = omit,
+        updated_after: str | Omit = omit,
+        updated_before: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> Count:
+        """
+        Returns the total number of time tracking activities that match your filters,
+        without fetching the records themselves. It accepts only the list operation's
+        filter parameters. Only paginated lists return `remainingCount`, the number of
+        records left after the current page.
+
+        Args:
+          conductor_end_user_id: The ID of the End-User to receive this request.
+
+          entity_ids: Filter for time tracking activities tracking the time of these employees,
+              vendors, or persons on QuickBooks's "Other Names" list.
+
+          transaction_date_from: Filter for time tracking activities whose `date` field is on or after this date,
+              in ISO 8601 format (YYYY-MM-DD).
+
+              **NOTE**: QuickBooks Desktop interprets this date as the **start of the
+              specified day** in the local timezone of the end-user's computer (e.g.,
+              `2025-01-01` → `2025-01-01T00:00:00`).
+
+              **NOTE**: If you use this parameter, you cannot also use `updatedAfter` or
+              `updatedBefore`.
+
+          transaction_date_to: Filter for time tracking activities whose `date` field is on or before this
+              date, in ISO 8601 format (YYYY-MM-DD).
+
+              **NOTE**: QuickBooks Desktop interprets this date as the **end of the specified
+              day** in the local timezone of the end-user's computer (e.g., `2025-01-01` →
+              `2025-01-01T23:59:59`).
+
+              **NOTE**: If you use this parameter, you cannot also use `updatedAfter` or
+              `updatedBefore`.
+
+          updated_after: Filter for time tracking activities updated on or after this date/time. Accepts
+              the following ISO 8601 formats:
+
+              - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+                **start of the specified day** in the local timezone of the end-user's
+                computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).
+              - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+                interprets the timestamp in the local timezone of the end-user's computer.
+              - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+                interprets the timestamp using the specified timezone.
+
+          updated_before: Filter for time tracking activities updated on or before this date/time. Accepts
+              the following ISO 8601 formats:
+
+              - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+                **end of the specified day** in the local timezone of the end-user's computer
+                (e.g., `2025-01-01` → `2025-01-01T23:59:59`).
+              - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+                interprets the timestamp in the local timezone of the end-user's computer.
+              - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+                interprets the timestamp using the specified timezone.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        extra_headers = {"Conductor-End-User-Id": conductor_end_user_id, **(extra_headers or {})}
+        return self._get(
+            "/quickbooks-desktop/time-tracking-activities/count",
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "entity_ids": entity_ids,
+                        "transaction_date_from": transaction_date_from,
+                        "transaction_date_to": transaction_date_to,
+                        "updated_after": updated_after,
+                        "updated_before": updated_before,
+                    },
+                    time_tracking_activity_count_params.TimeTrackingActivityCountParams,
+                ),
+            ),
+            cast_to=Count,
+        )
+
 
 class AsyncTimeTrackingActivitiesResource(AsyncAPIResource):
     @cached_property
@@ -994,6 +1096,106 @@ class AsyncTimeTrackingActivitiesResource(AsyncAPIResource):
             cast_to=TimeTrackingActivityDeleteResponse,
         )
 
+    async def count(
+        self,
+        *,
+        conductor_end_user_id: str,
+        entity_ids: SequenceNotStr[str] | Omit = omit,
+        transaction_date_from: Union[str, date] | Omit = omit,
+        transaction_date_to: Union[str, date] | Omit = omit,
+        updated_after: str | Omit = omit,
+        updated_before: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> Count:
+        """
+        Returns the total number of time tracking activities that match your filters,
+        without fetching the records themselves. It accepts only the list operation's
+        filter parameters. Only paginated lists return `remainingCount`, the number of
+        records left after the current page.
+
+        Args:
+          conductor_end_user_id: The ID of the End-User to receive this request.
+
+          entity_ids: Filter for time tracking activities tracking the time of these employees,
+              vendors, or persons on QuickBooks's "Other Names" list.
+
+          transaction_date_from: Filter for time tracking activities whose `date` field is on or after this date,
+              in ISO 8601 format (YYYY-MM-DD).
+
+              **NOTE**: QuickBooks Desktop interprets this date as the **start of the
+              specified day** in the local timezone of the end-user's computer (e.g.,
+              `2025-01-01` → `2025-01-01T00:00:00`).
+
+              **NOTE**: If you use this parameter, you cannot also use `updatedAfter` or
+              `updatedBefore`.
+
+          transaction_date_to: Filter for time tracking activities whose `date` field is on or before this
+              date, in ISO 8601 format (YYYY-MM-DD).
+
+              **NOTE**: QuickBooks Desktop interprets this date as the **end of the specified
+              day** in the local timezone of the end-user's computer (e.g., `2025-01-01` →
+              `2025-01-01T23:59:59`).
+
+              **NOTE**: If you use this parameter, you cannot also use `updatedAfter` or
+              `updatedBefore`.
+
+          updated_after: Filter for time tracking activities updated on or after this date/time. Accepts
+              the following ISO 8601 formats:
+
+              - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+                **start of the specified day** in the local timezone of the end-user's
+                computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).
+              - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+                interprets the timestamp in the local timezone of the end-user's computer.
+              - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+                interprets the timestamp using the specified timezone.
+
+          updated_before: Filter for time tracking activities updated on or before this date/time. Accepts
+              the following ISO 8601 formats:
+
+              - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+                **end of the specified day** in the local timezone of the end-user's computer
+                (e.g., `2025-01-01` → `2025-01-01T23:59:59`).
+              - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+                interprets the timestamp in the local timezone of the end-user's computer.
+              - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+                interprets the timestamp using the specified timezone.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        extra_headers = {"Conductor-End-User-Id": conductor_end_user_id, **(extra_headers or {})}
+        return await self._get(
+            "/quickbooks-desktop/time-tracking-activities/count",
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "entity_ids": entity_ids,
+                        "transaction_date_from": transaction_date_from,
+                        "transaction_date_to": transaction_date_to,
+                        "updated_after": updated_after,
+                        "updated_before": updated_before,
+                    },
+                    time_tracking_activity_count_params.TimeTrackingActivityCountParams,
+                ),
+            ),
+            cast_to=Count,
+        )
+
 
 class TimeTrackingActivitiesResourceWithRawResponse:
     def __init__(self, time_tracking_activities: TimeTrackingActivitiesResource) -> None:
@@ -1013,6 +1215,9 @@ class TimeTrackingActivitiesResourceWithRawResponse:
         )
         self.delete = to_raw_response_wrapper(
             time_tracking_activities.delete,
+        )
+        self.count = to_raw_response_wrapper(
+            time_tracking_activities.count,
         )
 
 
@@ -1035,6 +1240,9 @@ class AsyncTimeTrackingActivitiesResourceWithRawResponse:
         self.delete = async_to_raw_response_wrapper(
             time_tracking_activities.delete,
         )
+        self.count = async_to_raw_response_wrapper(
+            time_tracking_activities.count,
+        )
 
 
 class TimeTrackingActivitiesResourceWithStreamingResponse:
@@ -1056,6 +1264,9 @@ class TimeTrackingActivitiesResourceWithStreamingResponse:
         self.delete = to_streamed_response_wrapper(
             time_tracking_activities.delete,
         )
+        self.count = to_streamed_response_wrapper(
+            time_tracking_activities.count,
+        )
 
 
 class AsyncTimeTrackingActivitiesResourceWithStreamingResponse:
@@ -1076,4 +1287,7 @@ class AsyncTimeTrackingActivitiesResourceWithStreamingResponse:
         )
         self.delete = async_to_streamed_response_wrapper(
             time_tracking_activities.delete,
+        )
+        self.count = async_to_streamed_response_wrapper(
+            time_tracking_activities.count,
         )
