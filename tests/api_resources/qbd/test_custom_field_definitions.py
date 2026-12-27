@@ -9,6 +9,7 @@ import pytest
 
 from conductor import Conductor, AsyncConductor
 from tests.utils import assert_matches_type
+from conductor.types import Count
 from conductor.types.qbd import (
     CustomFieldDefinition,
     CustomFieldDefinitionListResponse,
@@ -213,6 +214,45 @@ class TestCustomFieldDefinitions:
                 conductor_end_user_id="end_usr_1234567abcdefg",
             )
 
+    @parametrize
+    def test_method_count(self, client: Conductor) -> None:
+        custom_field_definition = client.qbd.custom_field_definitions.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        )
+        assert_matches_type(Count, custom_field_definition, path=["response"])
+
+    @parametrize
+    def test_method_count_with_all_params(self, client: Conductor) -> None:
+        custom_field_definition = client.qbd.custom_field_definitions.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+            owner_ids=["0"],
+        )
+        assert_matches_type(Count, custom_field_definition, path=["response"])
+
+    @parametrize
+    def test_raw_response_count(self, client: Conductor) -> None:
+        response = client.qbd.custom_field_definitions.with_raw_response.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        custom_field_definition = response.parse()
+        assert_matches_type(Count, custom_field_definition, path=["response"])
+
+    @parametrize
+    def test_streaming_response_count(self, client: Conductor) -> None:
+        with client.qbd.custom_field_definitions.with_streaming_response.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            custom_field_definition = response.parse()
+            assert_matches_type(Count, custom_field_definition, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
 
 class TestAsyncCustomFieldDefinitions:
     parametrize = pytest.mark.parametrize(
@@ -410,3 +450,42 @@ class TestAsyncCustomFieldDefinitions:
                 id="",
                 conductor_end_user_id="end_usr_1234567abcdefg",
             )
+
+    @parametrize
+    async def test_method_count(self, async_client: AsyncConductor) -> None:
+        custom_field_definition = await async_client.qbd.custom_field_definitions.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        )
+        assert_matches_type(Count, custom_field_definition, path=["response"])
+
+    @parametrize
+    async def test_method_count_with_all_params(self, async_client: AsyncConductor) -> None:
+        custom_field_definition = await async_client.qbd.custom_field_definitions.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+            owner_ids=["0"],
+        )
+        assert_matches_type(Count, custom_field_definition, path=["response"])
+
+    @parametrize
+    async def test_raw_response_count(self, async_client: AsyncConductor) -> None:
+        response = await async_client.qbd.custom_field_definitions.with_raw_response.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        custom_field_definition = await response.parse()
+        assert_matches_type(Count, custom_field_definition, path=["response"])
+
+    @parametrize
+    async def test_streaming_response_count(self, async_client: AsyncConductor) -> None:
+        async with async_client.qbd.custom_field_definitions.with_streaming_response.count(
+            conductor_end_user_id="end_usr_1234567abcdefg",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            custom_field_definition = await response.parse()
+            assert_matches_type(Count, custom_field_definition, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
