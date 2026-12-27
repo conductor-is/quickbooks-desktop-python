@@ -25,10 +25,10 @@ from ...types.qbd import (
     inventory_adjustment_retrieve_params,
     inventory_adjustment_set_custom_fields_params,
 )
+from ...pagination import SyncCursorPage, AsyncCursorPage
 from ...types.count import Count
-from ..._base_client import make_request_options
+from ..._base_client import AsyncPaginator, make_request_options
 from ...types.qbd.inventory_adjustment import InventoryAdjustment
-from ...types.qbd.inventory_adjustment_list_response import InventoryAdjustmentListResponse
 from ...types.qbd.inventory_adjustment_void_response import InventoryAdjustmentVoidResponse
 from ...types.qbd.inventory_adjustment_delete_response import InventoryAdjustmentDeleteResponse
 
@@ -329,6 +329,7 @@ class InventoryAdjustmentsResource(SyncAPIResource):
         *,
         conductor_end_user_id: str,
         account_ids: SequenceNotStr[str] | Omit = omit,
+        cursor: str | Omit = omit,
         customer_ids: SequenceNotStr[str] | Omit = omit,
         custom_field_owner_ids: SequenceNotStr[str] | Omit = omit,
         ids: SequenceNotStr[str] | Omit = omit,
@@ -351,18 +352,26 @@ class InventoryAdjustmentsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> InventoryAdjustmentListResponse:
-        """
-        Returns a list of inventory adjustments.
+    ) -> SyncCursorPage[InventoryAdjustment]:
+        """Returns a list of inventory adjustments.
 
-        **NOTE:** QuickBooks Desktop does not support pagination for inventory
-        adjustments; hence, there is no `cursor` parameter. Users typically have few
-        inventory adjustments.
+        Use the `cursor` parameter to paginate
+        through the results.
 
         Args:
           conductor_end_user_id: The ID of the End-User to receive this request.
 
           account_ids: Filter for inventory adjustments associated with these accounts.
+
+          cursor: The pagination token to fetch the next set of results when paginating with the
+              `limit` parameter. Do not include this parameter on the first call. Use the
+              `nextCursor` value returned in the previous response to request subsequent
+              results.
+
+              **IMPORTANT**: The cursor is the same value for every page, and requests that
+              send it are not idempotent: each one returns the next page. Send each request
+              within 20 seconds of the previous response. If you miss that window or a request
+              fails, start over without a cursor.
 
           customer_ids: Filter for inventory adjustments associated with these customers.
 
@@ -386,13 +395,14 @@ class InventoryAdjustmentsResource(SyncAPIResource):
 
           item_ids: Filter for inventory adjustments containing these inventory items.
 
-          limit: The maximum number of objects to return.
+          limit: The maximum number of objects to return. When used with cursor-based pagination,
+              this parameter controls how many results are returned per page. To paginate
+              through results, combine this with the `cursor` parameter. If `hasMore` is
+              `true`, include `limit` and pass `nextCursor` as `cursor` on the next request.
 
-              **IMPORTANT**: QuickBooks Desktop does not support cursor-based pagination for
-              inventory adjustments, so this parameter only limits the response size.
-
-              When this parameter is omitted, the endpoint returns all inventory adjustments
-              without limit, unlike paginated endpoints which default to 150 records.
+              **NOTE**: `limit` accepts any positive integer and has no default or maximum. If
+              you omit `limit`, the endpoint returns all matching inventory adjustments in one
+              response.
 
           ref_number_contains: Filter for inventory adjustments whose `refNumber` contains this substring.
 
@@ -486,8 +496,9 @@ class InventoryAdjustmentsResource(SyncAPIResource):
           timeout: Override the client-level default timeout for this request, in seconds
         """
         extra_headers = {"Conductor-End-User-Id": conductor_end_user_id, **(extra_headers or {})}
-        return self._get(
+        return self._get_api_list(
             "/quickbooks-desktop/inventory-adjustments",
+            page=SyncCursorPage[InventoryAdjustment],
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -496,6 +507,7 @@ class InventoryAdjustmentsResource(SyncAPIResource):
                 query=maybe_transform(
                     {
                         "account_ids": account_ids,
+                        "cursor": cursor,
                         "customer_ids": customer_ids,
                         "custom_field_owner_ids": custom_field_owner_ids,
                         "ids": ids,
@@ -516,7 +528,7 @@ class InventoryAdjustmentsResource(SyncAPIResource):
                     inventory_adjustment_list_params.InventoryAdjustmentListParams,
                 ),
             ),
-            cast_to=InventoryAdjustmentListResponse,
+            model=InventoryAdjustment,
         )
 
     def delete(
@@ -1100,11 +1112,12 @@ class AsyncInventoryAdjustmentsResource(AsyncAPIResource):
             cast_to=InventoryAdjustment,
         )
 
-    async def list(
+    def list(
         self,
         *,
         conductor_end_user_id: str,
         account_ids: SequenceNotStr[str] | Omit = omit,
+        cursor: str | Omit = omit,
         customer_ids: SequenceNotStr[str] | Omit = omit,
         custom_field_owner_ids: SequenceNotStr[str] | Omit = omit,
         ids: SequenceNotStr[str] | Omit = omit,
@@ -1127,18 +1140,26 @@ class AsyncInventoryAdjustmentsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> InventoryAdjustmentListResponse:
-        """
-        Returns a list of inventory adjustments.
+    ) -> AsyncPaginator[InventoryAdjustment, AsyncCursorPage[InventoryAdjustment]]:
+        """Returns a list of inventory adjustments.
 
-        **NOTE:** QuickBooks Desktop does not support pagination for inventory
-        adjustments; hence, there is no `cursor` parameter. Users typically have few
-        inventory adjustments.
+        Use the `cursor` parameter to paginate
+        through the results.
 
         Args:
           conductor_end_user_id: The ID of the End-User to receive this request.
 
           account_ids: Filter for inventory adjustments associated with these accounts.
+
+          cursor: The pagination token to fetch the next set of results when paginating with the
+              `limit` parameter. Do not include this parameter on the first call. Use the
+              `nextCursor` value returned in the previous response to request subsequent
+              results.
+
+              **IMPORTANT**: The cursor is the same value for every page, and requests that
+              send it are not idempotent: each one returns the next page. Send each request
+              within 20 seconds of the previous response. If you miss that window or a request
+              fails, start over without a cursor.
 
           customer_ids: Filter for inventory adjustments associated with these customers.
 
@@ -1162,13 +1183,14 @@ class AsyncInventoryAdjustmentsResource(AsyncAPIResource):
 
           item_ids: Filter for inventory adjustments containing these inventory items.
 
-          limit: The maximum number of objects to return.
+          limit: The maximum number of objects to return. When used with cursor-based pagination,
+              this parameter controls how many results are returned per page. To paginate
+              through results, combine this with the `cursor` parameter. If `hasMore` is
+              `true`, include `limit` and pass `nextCursor` as `cursor` on the next request.
 
-              **IMPORTANT**: QuickBooks Desktop does not support cursor-based pagination for
-              inventory adjustments, so this parameter only limits the response size.
-
-              When this parameter is omitted, the endpoint returns all inventory adjustments
-              without limit, unlike paginated endpoints which default to 150 records.
+              **NOTE**: `limit` accepts any positive integer and has no default or maximum. If
+              you omit `limit`, the endpoint returns all matching inventory adjustments in one
+              response.
 
           ref_number_contains: Filter for inventory adjustments whose `refNumber` contains this substring.
 
@@ -1262,16 +1284,18 @@ class AsyncInventoryAdjustmentsResource(AsyncAPIResource):
           timeout: Override the client-level default timeout for this request, in seconds
         """
         extra_headers = {"Conductor-End-User-Id": conductor_end_user_id, **(extra_headers or {})}
-        return await self._get(
+        return self._get_api_list(
             "/quickbooks-desktop/inventory-adjustments",
+            page=AsyncCursorPage[InventoryAdjustment],
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
-                query=await async_maybe_transform(
+                query=maybe_transform(
                     {
                         "account_ids": account_ids,
+                        "cursor": cursor,
                         "customer_ids": customer_ids,
                         "custom_field_owner_ids": custom_field_owner_ids,
                         "ids": ids,
@@ -1292,7 +1316,7 @@ class AsyncInventoryAdjustmentsResource(AsyncAPIResource):
                     inventory_adjustment_list_params.InventoryAdjustmentListParams,
                 ),
             ),
-            cast_to=InventoryAdjustmentListResponse,
+            model=InventoryAdjustment,
         )
 
     async def delete(
