@@ -19,12 +19,14 @@ from ..._response import (
 )
 from ...types.qbd import (
     check_list_params,
+    check_count_params,
     check_create_params,
     check_update_params,
     check_retrieve_params,
     check_set_custom_fields_params,
 )
 from ...pagination import SyncCursorPage, AsyncCursorPage
+from ...types.count import Count
 from ..._base_client import AsyncPaginator, make_request_options
 from ...types.qbd.check import Check
 from ...types.qbd.check_void_response import CheckVoidResponse
@@ -688,6 +690,158 @@ class ChecksResource(SyncAPIResource):
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
             cast_to=CheckDeleteResponse,
+        )
+
+    def count(
+        self,
+        *,
+        conductor_end_user_id: str,
+        account_ids: SequenceNotStr[str] | Omit = omit,
+        currency_ids: SequenceNotStr[str] | Omit = omit,
+        payee_ids: SequenceNotStr[str] | Omit = omit,
+        ref_number_contains: str | Omit = omit,
+        ref_number_ends_with: str | Omit = omit,
+        ref_number_from: str | Omit = omit,
+        ref_number_starts_with: str | Omit = omit,
+        ref_number_to: str | Omit = omit,
+        transaction_date_from: Union[str, date] | Omit = omit,
+        transaction_date_to: Union[str, date] | Omit = omit,
+        updated_after: str | Omit = omit,
+        updated_before: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> Count:
+        """
+        Returns the total number of checks that match your filters, without fetching the
+        records themselves. It accepts only the list operation's filter parameters. Only
+        paginated lists return `remainingCount`, the number of records left after the
+        current page.
+
+        Args:
+          conductor_end_user_id: The ID of the End-User to receive this request.
+
+          account_ids: Filter for checks associated with these accounts.
+
+          currency_ids: Filter for checks in these currencies.
+
+          payee_ids: Filter for checks addressed to these payees. These are the people or companies
+              who will receive these checks.
+
+          ref_number_contains: Filter for checks whose `refNumber` contains this substring. (For checks, this
+              field is the check number.)
+
+              **NOTE**: If you use this parameter, you cannot also use `refNumberStartsWith`
+              or `refNumberEndsWith`.
+
+          ref_number_ends_with: Filter for checks whose `refNumber` ends with this substring. (For checks, this
+              field is the check number.)
+
+              **NOTE**: If you use this parameter, you cannot also use `refNumberContains` or
+              `refNumberStartsWith`.
+
+          ref_number_from: Filter for checks whose `refNumber` is greater than or equal to this value. (For
+              checks, this field is the check number.) If omitted, the range will begin with
+              the first number of the list. Uses a numerical comparison for values that
+              contain only digits; otherwise, uses a lexicographical comparison.
+
+              **NOTE**: If you use this parameter, you cannot also use `refNumberContains`,
+              `refNumberStartsWith`, or `refNumberEndsWith`.
+
+          ref_number_starts_with: Filter for checks whose `refNumber` starts with this substring. (For checks,
+              this field is the check number.)
+
+              **NOTE**: If you use this parameter, you cannot also use `refNumberContains` or
+              `refNumberEndsWith`.
+
+          ref_number_to: Filter for checks whose `refNumber` is less than or equal to this value. (For
+              checks, this field is the check number.) If omitted, the range will end with the
+              last number of the list. Uses a numerical comparison for values that contain
+              only digits; otherwise, uses a lexicographical comparison.
+
+              **NOTE**: If you use this parameter, you cannot also use `refNumberContains`,
+              `refNumberStartsWith`, or `refNumberEndsWith`.
+
+          transaction_date_from: Filter for checks whose `date` field is on or after this date, in ISO 8601
+              format (YYYY-MM-DD).
+
+              **NOTE**: QuickBooks Desktop interprets this date as the **start of the
+              specified day** in the local timezone of the end-user's computer (e.g.,
+              `2025-01-01` → `2025-01-01T00:00:00`).
+
+              **NOTE**: If you use this parameter, you cannot also use `updatedAfter` or
+              `updatedBefore`.
+
+          transaction_date_to: Filter for checks whose `date` field is on or before this date, in ISO 8601
+              format (YYYY-MM-DD).
+
+              **NOTE**: QuickBooks Desktop interprets this date as the **end of the specified
+              day** in the local timezone of the end-user's computer (e.g., `2025-01-01` →
+              `2025-01-01T23:59:59`).
+
+              **NOTE**: If you use this parameter, you cannot also use `updatedAfter` or
+              `updatedBefore`.
+
+          updated_after: Filter for checks updated on or after this date/time. Accepts the following ISO
+              8601 formats:
+
+              - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+                **start of the specified day** in the local timezone of the end-user's
+                computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).
+              - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+                interprets the timestamp in the local timezone of the end-user's computer.
+              - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+                interprets the timestamp using the specified timezone.
+
+          updated_before: Filter for checks updated on or before this date/time. Accepts the following ISO
+              8601 formats:
+
+              - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+                **end of the specified day** in the local timezone of the end-user's computer
+                (e.g., `2025-01-01` → `2025-01-01T23:59:59`).
+              - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+                interprets the timestamp in the local timezone of the end-user's computer.
+              - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+                interprets the timestamp using the specified timezone.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        extra_headers = {"Conductor-End-User-Id": conductor_end_user_id, **(extra_headers or {})}
+        return self._get(
+            "/quickbooks-desktop/checks/count",
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "account_ids": account_ids,
+                        "currency_ids": currency_ids,
+                        "payee_ids": payee_ids,
+                        "ref_number_contains": ref_number_contains,
+                        "ref_number_ends_with": ref_number_ends_with,
+                        "ref_number_from": ref_number_from,
+                        "ref_number_starts_with": ref_number_starts_with,
+                        "ref_number_to": ref_number_to,
+                        "transaction_date_from": transaction_date_from,
+                        "transaction_date_to": transaction_date_to,
+                        "updated_after": updated_after,
+                        "updated_before": updated_before,
+                    },
+                    check_count_params.CheckCountParams,
+                ),
+            ),
+            cast_to=Count,
         )
 
     def set_custom_fields(
@@ -1463,6 +1617,158 @@ class AsyncChecksResource(AsyncAPIResource):
             cast_to=CheckDeleteResponse,
         )
 
+    async def count(
+        self,
+        *,
+        conductor_end_user_id: str,
+        account_ids: SequenceNotStr[str] | Omit = omit,
+        currency_ids: SequenceNotStr[str] | Omit = omit,
+        payee_ids: SequenceNotStr[str] | Omit = omit,
+        ref_number_contains: str | Omit = omit,
+        ref_number_ends_with: str | Omit = omit,
+        ref_number_from: str | Omit = omit,
+        ref_number_starts_with: str | Omit = omit,
+        ref_number_to: str | Omit = omit,
+        transaction_date_from: Union[str, date] | Omit = omit,
+        transaction_date_to: Union[str, date] | Omit = omit,
+        updated_after: str | Omit = omit,
+        updated_before: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> Count:
+        """
+        Returns the total number of checks that match your filters, without fetching the
+        records themselves. It accepts only the list operation's filter parameters. Only
+        paginated lists return `remainingCount`, the number of records left after the
+        current page.
+
+        Args:
+          conductor_end_user_id: The ID of the End-User to receive this request.
+
+          account_ids: Filter for checks associated with these accounts.
+
+          currency_ids: Filter for checks in these currencies.
+
+          payee_ids: Filter for checks addressed to these payees. These are the people or companies
+              who will receive these checks.
+
+          ref_number_contains: Filter for checks whose `refNumber` contains this substring. (For checks, this
+              field is the check number.)
+
+              **NOTE**: If you use this parameter, you cannot also use `refNumberStartsWith`
+              or `refNumberEndsWith`.
+
+          ref_number_ends_with: Filter for checks whose `refNumber` ends with this substring. (For checks, this
+              field is the check number.)
+
+              **NOTE**: If you use this parameter, you cannot also use `refNumberContains` or
+              `refNumberStartsWith`.
+
+          ref_number_from: Filter for checks whose `refNumber` is greater than or equal to this value. (For
+              checks, this field is the check number.) If omitted, the range will begin with
+              the first number of the list. Uses a numerical comparison for values that
+              contain only digits; otherwise, uses a lexicographical comparison.
+
+              **NOTE**: If you use this parameter, you cannot also use `refNumberContains`,
+              `refNumberStartsWith`, or `refNumberEndsWith`.
+
+          ref_number_starts_with: Filter for checks whose `refNumber` starts with this substring. (For checks,
+              this field is the check number.)
+
+              **NOTE**: If you use this parameter, you cannot also use `refNumberContains` or
+              `refNumberEndsWith`.
+
+          ref_number_to: Filter for checks whose `refNumber` is less than or equal to this value. (For
+              checks, this field is the check number.) If omitted, the range will end with the
+              last number of the list. Uses a numerical comparison for values that contain
+              only digits; otherwise, uses a lexicographical comparison.
+
+              **NOTE**: If you use this parameter, you cannot also use `refNumberContains`,
+              `refNumberStartsWith`, or `refNumberEndsWith`.
+
+          transaction_date_from: Filter for checks whose `date` field is on or after this date, in ISO 8601
+              format (YYYY-MM-DD).
+
+              **NOTE**: QuickBooks Desktop interprets this date as the **start of the
+              specified day** in the local timezone of the end-user's computer (e.g.,
+              `2025-01-01` → `2025-01-01T00:00:00`).
+
+              **NOTE**: If you use this parameter, you cannot also use `updatedAfter` or
+              `updatedBefore`.
+
+          transaction_date_to: Filter for checks whose `date` field is on or before this date, in ISO 8601
+              format (YYYY-MM-DD).
+
+              **NOTE**: QuickBooks Desktop interprets this date as the **end of the specified
+              day** in the local timezone of the end-user's computer (e.g., `2025-01-01` →
+              `2025-01-01T23:59:59`).
+
+              **NOTE**: If you use this parameter, you cannot also use `updatedAfter` or
+              `updatedBefore`.
+
+          updated_after: Filter for checks updated on or after this date/time. Accepts the following ISO
+              8601 formats:
+
+              - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+                **start of the specified day** in the local timezone of the end-user's
+                computer (e.g., `2025-01-01` → `2025-01-01T00:00:00`).
+              - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+                interprets the timestamp in the local timezone of the end-user's computer.
+              - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+                interprets the timestamp using the specified timezone.
+
+          updated_before: Filter for checks updated on or before this date/time. Accepts the following ISO
+              8601 formats:
+
+              - **date-only** (YYYY-MM-DD) - QuickBooks Desktop interprets the date as the
+                **end of the specified day** in the local timezone of the end-user's computer
+                (e.g., `2025-01-01` → `2025-01-01T23:59:59`).
+              - **datetime without timezone** (YYYY-MM-DDTHH:mm:ss) - QuickBooks Desktop
+                interprets the timestamp in the local timezone of the end-user's computer.
+              - **datetime with timezone** (YYYY-MM-DDTHH:mm:ss±HH:mm) - QuickBooks Desktop
+                interprets the timestamp using the specified timezone.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        extra_headers = {"Conductor-End-User-Id": conductor_end_user_id, **(extra_headers or {})}
+        return await self._get(
+            "/quickbooks-desktop/checks/count",
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "account_ids": account_ids,
+                        "currency_ids": currency_ids,
+                        "payee_ids": payee_ids,
+                        "ref_number_contains": ref_number_contains,
+                        "ref_number_ends_with": ref_number_ends_with,
+                        "ref_number_from": ref_number_from,
+                        "ref_number_starts_with": ref_number_starts_with,
+                        "ref_number_to": ref_number_to,
+                        "transaction_date_from": transaction_date_from,
+                        "transaction_date_to": transaction_date_to,
+                        "updated_after": updated_after,
+                        "updated_before": updated_before,
+                    },
+                    check_count_params.CheckCountParams,
+                ),
+            ),
+            cast_to=Count,
+        )
+
     async def set_custom_fields(
         self,
         id: str,
@@ -1598,6 +1904,9 @@ class ChecksResourceWithRawResponse:
         self.delete = to_raw_response_wrapper(
             checks.delete,
         )
+        self.count = to_raw_response_wrapper(
+            checks.count,
+        )
         self.set_custom_fields = to_raw_response_wrapper(
             checks.set_custom_fields,
         )
@@ -1624,6 +1933,9 @@ class AsyncChecksResourceWithRawResponse:
         )
         self.delete = async_to_raw_response_wrapper(
             checks.delete,
+        )
+        self.count = async_to_raw_response_wrapper(
+            checks.count,
         )
         self.set_custom_fields = async_to_raw_response_wrapper(
             checks.set_custom_fields,
@@ -1652,6 +1964,9 @@ class ChecksResourceWithStreamingResponse:
         self.delete = to_streamed_response_wrapper(
             checks.delete,
         )
+        self.count = to_streamed_response_wrapper(
+            checks.count,
+        )
         self.set_custom_fields = to_streamed_response_wrapper(
             checks.set_custom_fields,
         )
@@ -1678,6 +1993,9 @@ class AsyncChecksResourceWithStreamingResponse:
         )
         self.delete = async_to_streamed_response_wrapper(
             checks.delete,
+        )
+        self.count = async_to_streamed_response_wrapper(
+            checks.count,
         )
         self.set_custom_fields = async_to_streamed_response_wrapper(
             checks.set_custom_fields,
