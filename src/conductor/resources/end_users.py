@@ -66,12 +66,18 @@ class EndUsersResource(SyncAPIResource):
         Args:
           company_name: The end-user's company name that will be shown elsewhere in Conductor.
 
+              Maximum length: 1000 characters.
+
           email: The end-user's email address for identification purposes. Setting this field
               will not cause any emails to be sent.
 
+              Maximum length: 320 characters.
+
           source_id: The end-user's unique identifier from your system. Maps users between your
               database and Conductor. Must be unique for each user. If you have only one user,
-              you may use any string value.
+              you may use a fixed string.
+
+              Maximum length: 800 characters.
 
           extra_headers: Send extra headers
 
@@ -288,12 +294,18 @@ class AsyncEndUsersResource(AsyncAPIResource):
         Args:
           company_name: The end-user's company name that will be shown elsewhere in Conductor.
 
+              Maximum length: 1000 characters.
+
           email: The end-user's email address for identification purposes. Setting this field
               will not cause any emails to be sent.
 
+              Maximum length: 320 characters.
+
           source_id: The end-user's unique identifier from your system. Maps users between your
               database and Conductor. Must be unique for each user. If you have only one user,
-              you may use any string value.
+              you may use a fixed string.
+
+              Maximum length: 800 characters.
 
           extra_headers: Send extra headers
 
