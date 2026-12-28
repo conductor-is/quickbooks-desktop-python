@@ -1,5 +1,18 @@
 # Changelog
 
+## [3.6.0](https://github.com/conductor-is/quickbooks-desktop-python/compare/v3.5.0...v3.6.0) (2026-12-28)
+
+
+### Features
+
+* **api:** count records through the passthrough endpoint ([ac2b611](https://github.com/conductor-is/quickbooks-desktop-python/commit/ac2b611038ceaf39736d8ec865c2868205a4bd62))
+* **api:** limit the length of an end-user's text fields ([fe13143](https://github.com/conductor-is/quickbooks-desktop-python/commit/fe131431eacde458e1d4632db796597b9b081e23))
+
+
+### Bug Fixes
+
+* **api:** require firstName on additional contacts in updates ([ac2b611](https://github.com/conductor-is/quickbooks-desktop-python/commit/ac2b611038ceaf39736d8ec865c2868205a4bd62))
+
 ## [3.5.0](https://github.com/conductor-is/quickbooks-desktop-python/compare/v3.4.1...v3.5.0) (2026-12-27)
 
 
