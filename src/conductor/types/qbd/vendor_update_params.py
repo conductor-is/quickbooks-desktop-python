@@ -327,6 +327,12 @@ class AdditionalContact(TypedDict, total=False):
     id: Required[str]
     """The QuickBooks-assigned unique identifier of the contact to update."""
 
+    first_name: Required[Annotated[str, PropertyInfo(alias="firstName")]]
+    """The contact's first name.
+
+    Maximum length: 25 characters.
+    """
+
     revision_number: Required[Annotated[str, PropertyInfo(alias="revisionNumber")]]
     """
     The current QuickBooks-assigned revision number of the contact object you are
@@ -343,12 +349,6 @@ class AdditionalContact(TypedDict, total=False):
     email addresses.
 
     Maximum: 5 items.
-    """
-
-    first_name: Annotated[str, PropertyInfo(alias="firstName")]
-    """The contact's first name.
-
-    Maximum length: 25 characters.
     """
 
     job_title: Annotated[str, PropertyInfo(alias="jobTitle")]
