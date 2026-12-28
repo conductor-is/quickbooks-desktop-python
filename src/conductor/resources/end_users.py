@@ -208,7 +208,11 @@ class EndUsersResource(SyncAPIResource):
         documentation, IDE autocomplete, and the API Playground. Use passthrough only
         when you need one of the few qbXML operations that is not yet available as a
         native Conductor endpoint, or while testing an unsupported qbXML operation.
-        Known gaps are listed in [Missing QBD types](/api-ref/missing-qbd-types).
+        Known gaps are listed in [Missing QBD types](/api-ref/missing-qbd-types). On
+        supported queries, you can
+        [page through the results with an iterator](/api-ref/qbd/utilities/passthrough#pagination)
+        or [count matching records](/api-ref/qbd/utilities/passthrough#counting-records)
+        without fetching them.
 
         Args:
           id: The ID of the end-user who owns the integration connection.
@@ -217,8 +221,11 @@ class EndUsersResource(SyncAPIResource):
 
           qbd_payload: The raw qbXML request object to send to the integration connection. For
               QuickBooks Desktop, use a qbXML request wrapper such as `InvoiceQueryRq` or
-              `CustomerQueryRq`. This body is forwarded directly and does not use Conductor
-              field names.
+              `CustomerQueryRq`. This body does not use Conductor field names. For
+              [pagination](/api-ref/qbd/utilities/passthrough#pagination), put `MaxReturned`
+              inside the query and `IteratorID` beside it on subsequent requests. To
+              [count all matches](/api-ref/qbd/utilities/passthrough#counting-records), put
+              `MetaData` inside the query and omit `MaxReturned`.
 
           extra_headers: Send extra headers
 
@@ -423,7 +430,11 @@ class AsyncEndUsersResource(AsyncAPIResource):
         documentation, IDE autocomplete, and the API Playground. Use passthrough only
         when you need one of the few qbXML operations that is not yet available as a
         native Conductor endpoint, or while testing an unsupported qbXML operation.
-        Known gaps are listed in [Missing QBD types](/api-ref/missing-qbd-types).
+        Known gaps are listed in [Missing QBD types](/api-ref/missing-qbd-types). On
+        supported queries, you can
+        [page through the results with an iterator](/api-ref/qbd/utilities/passthrough#pagination)
+        or [count matching records](/api-ref/qbd/utilities/passthrough#counting-records)
+        without fetching them.
 
         Args:
           id: The ID of the end-user who owns the integration connection.
@@ -432,8 +443,11 @@ class AsyncEndUsersResource(AsyncAPIResource):
 
           qbd_payload: The raw qbXML request object to send to the integration connection. For
               QuickBooks Desktop, use a qbXML request wrapper such as `InvoiceQueryRq` or
-              `CustomerQueryRq`. This body is forwarded directly and does not use Conductor
-              field names.
+              `CustomerQueryRq`. This body does not use Conductor field names. For
+              [pagination](/api-ref/qbd/utilities/passthrough#pagination), put `MaxReturned`
+              inside the query and `IteratorID` beside it on subsequent requests. To
+              [count all matches](/api-ref/qbd/utilities/passthrough#counting-records), put
+              `MetaData` inside the query and omit `MaxReturned`.
 
           extra_headers: Send extra headers
 
