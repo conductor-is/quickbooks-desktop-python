@@ -1376,6 +1376,16 @@ class CreditMemo(BaseModel):
     related items.
     """
 
+    line_order: List[Literal["line", "line_group"]] = FieldInfo(alias="lineOrder")
+    """
+    An array with one string per line item or line item group, from top to bottom on
+    the credit memo (`line` for the next entry in `lines` or `line_group` for the
+    next in `lineGroups`).
+
+    **NOTE**: Each group counts once. `lineOrder` is always present and is `[]` when
+    both arrays are empty, including when `includeLineItems=false`.
+    """
+
     lines: List[Line]
     """
     The credit memo's line items, each representing a single product or service

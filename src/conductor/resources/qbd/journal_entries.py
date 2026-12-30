@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
-from typing import Union, Iterable
+from typing import List, Union, Iterable
 from datetime import date
+from typing_extensions import Literal
 
 import httpx
 
@@ -68,6 +69,7 @@ class JournalEntriesResource(SyncAPIResource):
         external_id: str | Omit = omit,
         is_adjustment: bool | Omit = omit,
         is_home_currency_adjustment: bool | Omit = omit,
+        line_order: List[Literal["debit", "credit"]] | Omit = omit,
         ref_number: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -118,6 +120,17 @@ class JournalEntriesResource(SyncAPIResource):
           is_home_currency_adjustment: Indicates whether this journal entry is an adjustment made in the company's home
               currency for a transaction that was originally recorded in a foreign currency.
 
+          line_order: An array that sets the order of the journal entry's debit and credit lines, with
+              one string per entry (`debit` for the next entry in `debitLines` or `credit` for
+              the next in `creditLines`).
+
+              **NOTE**: Without `lineOrder`, QuickBooks Desktop places all entries in
+              `debitLines` before those in `creditLines`. The response shows the saved order
+              in `lineOrder`.
+
+              **IMPORTANT**: Conductor returns HTTP `400` (`INVALID_PARAMETERS`) if a value is
+              invalid or its count differs from its array's length.
+
           ref_number: The case-sensitive user-defined reference number for this journal entry, which
               can be used to identify the transaction in QuickBooks. This value is not
               required to be unique and can be arbitrarily changed by the QuickBooks user.
@@ -148,6 +161,7 @@ class JournalEntriesResource(SyncAPIResource):
                     "external_id": external_id,
                     "is_adjustment": is_adjustment,
                     "is_home_currency_adjustment": is_home_currency_adjustment,
+                    "line_order": line_order,
                     "ref_number": ref_number,
                 },
                 journal_entry_create_params.JournalEntryCreateParams,
@@ -851,6 +865,7 @@ class AsyncJournalEntriesResource(AsyncAPIResource):
         external_id: str | Omit = omit,
         is_adjustment: bool | Omit = omit,
         is_home_currency_adjustment: bool | Omit = omit,
+        line_order: List[Literal["debit", "credit"]] | Omit = omit,
         ref_number: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -901,6 +916,17 @@ class AsyncJournalEntriesResource(AsyncAPIResource):
           is_home_currency_adjustment: Indicates whether this journal entry is an adjustment made in the company's home
               currency for a transaction that was originally recorded in a foreign currency.
 
+          line_order: An array that sets the order of the journal entry's debit and credit lines, with
+              one string per entry (`debit` for the next entry in `debitLines` or `credit` for
+              the next in `creditLines`).
+
+              **NOTE**: Without `lineOrder`, QuickBooks Desktop places all entries in
+              `debitLines` before those in `creditLines`. The response shows the saved order
+              in `lineOrder`.
+
+              **IMPORTANT**: Conductor returns HTTP `400` (`INVALID_PARAMETERS`) if a value is
+              invalid or its count differs from its array's length.
+
           ref_number: The case-sensitive user-defined reference number for this journal entry, which
               can be used to identify the transaction in QuickBooks. This value is not
               required to be unique and can be arbitrarily changed by the QuickBooks user.
@@ -931,6 +957,7 @@ class AsyncJournalEntriesResource(AsyncAPIResource):
                     "external_id": external_id,
                     "is_adjustment": is_adjustment,
                     "is_home_currency_adjustment": is_home_currency_adjustment,
+                    "line_order": line_order,
                     "ref_number": ref_number,
                 },
                 journal_entry_create_params.JournalEntryCreateParams,

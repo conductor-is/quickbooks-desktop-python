@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Union, Iterable
+from typing import List, Union, Iterable
 from datetime import date
 from typing_extensions import Literal, Required, Annotated, TypedDict
 
@@ -66,6 +66,20 @@ class JournalEntryCreateParams(TypedDict, total=False):
     """
     Indicates whether this journal entry is an adjustment made in the company's home
     currency for a transaction that was originally recorded in a foreign currency.
+    """
+
+    line_order: Annotated[List[Literal["debit", "credit"]], PropertyInfo(alias="lineOrder")]
+    """
+    An array that sets the order of the journal entry's debit and credit lines, with
+    one string per entry (`debit` for the next entry in `debitLines` or `credit` for
+    the next in `creditLines`).
+
+    **NOTE**: Without `lineOrder`, QuickBooks Desktop places all entries in
+    `debitLines` before those in `creditLines`. The response shows the saved order
+    in `lineOrder`.
+
+    **IMPORTANT**: Conductor returns HTTP `400` (`INVALID_PARAMETERS`) if a value is
+    invalid or its count differs from its array's length.
     """
 
     ref_number: Annotated[str, PropertyInfo(alias="refNumber")]

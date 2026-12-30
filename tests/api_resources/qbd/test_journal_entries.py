@@ -65,6 +65,7 @@ class TestJournalEntries:
             external_id="12345678-abcd-1234-abcd-1234567890ab",
             is_adjustment=False,
             is_home_currency_adjustment=False,
+            line_order=["debit", "credit", "debit"],
             ref_number="JE-1234",
         )
         assert_matches_type(JournalEntry, journal_entry, path=["response"])
@@ -523,6 +524,7 @@ class TestAsyncJournalEntries:
             external_id="12345678-abcd-1234-abcd-1234567890ab",
             is_adjustment=False,
             is_home_currency_adjustment=False,
+            line_order=["debit", "credit", "debit"],
             ref_number="JE-1234",
         )
         assert_matches_type(JournalEntry, journal_entry, path=["response"])

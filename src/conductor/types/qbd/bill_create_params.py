@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Union, Iterable
+from typing import List, Union, Iterable
 from datetime import date
 from typing_extensions import Literal, Required, Annotated, TypedDict
 
@@ -60,6 +60,21 @@ class BillCreateParams(TypedDict, total=False):
     The bill's item group lines, each representing a predefined set of items bundled
     together because they are commonly purchased together or grouped for faster
     entry.
+    """
+
+    item_line_order: Annotated[List[Literal["item_line", "item_group_line"]], PropertyInfo(alias="itemLineOrder")]
+    """
+    An array that sets the order of the bill's item lines and item group lines, with
+    one string per entry (`item_line` for the next entry in `itemLines` or
+    `item_group_line` for the next in `itemGroupLines`).
+
+    **NOTE**: Without `itemLineOrder`, QuickBooks Desktop places all entries in
+    `itemLines` before those in `itemGroupLines`. The response shows the saved order
+    in `itemLineOrder`.
+
+    **IMPORTANT**: Count each group once. Do not count `expenseLines` or lines
+    inside groups. Conductor returns HTTP `400` (`INVALID_PARAMETERS`) if a value is
+    invalid or its count differs from its array's length.
     """
 
     item_lines: Annotated[Iterable[ItemLine], PropertyInfo(alias="itemLines")]

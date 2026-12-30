@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
-from typing import Union, Iterable
+from typing import List, Union, Iterable
 from datetime import date
+from typing_extensions import Literal
 
 import httpx
 
@@ -68,6 +69,7 @@ class ChecksResource(SyncAPIResource):
         external_id: str | Omit = omit,
         is_queued_for_print: bool | Omit = omit,
         item_group_lines: Iterable[check_create_params.ItemGroupLine] | Omit = omit,
+        item_line_order: List[Literal["item_line", "item_group_line"]] | Omit = omit,
         item_lines: Iterable[check_create_params.ItemLine] | Omit = omit,
         memo: str | Omit = omit,
         payee_id: str | Omit = omit,
@@ -126,6 +128,18 @@ class ChecksResource(SyncAPIResource):
               bundled together because they are commonly purchased together or grouped for
               faster entry.
 
+          item_line_order: An array that sets the order of the check's item lines and item group lines,
+              with one string per entry (`item_line` for the next entry in `itemLines` or
+              `item_group_line` for the next in `itemGroupLines`).
+
+              **NOTE**: Without `itemLineOrder`, QuickBooks Desktop places all entries in
+              `itemLines` before those in `itemGroupLines`. The response shows the saved order
+              in `itemLineOrder`.
+
+              **IMPORTANT**: Count each group once. Do not count `expenseLines` or lines
+              inside groups. Conductor returns HTTP `400` (`INVALID_PARAMETERS`) if a value is
+              invalid or its count differs from its array's length.
+
           item_lines: The check's item lines, each representing the purchase of a specific item or
               service.
 
@@ -177,6 +191,7 @@ class ChecksResource(SyncAPIResource):
                     "external_id": external_id,
                     "is_queued_for_print": is_queued_for_print,
                     "item_group_lines": item_group_lines,
+                    "item_line_order": item_line_order,
                     "item_lines": item_lines,
                     "memo": memo,
                     "payee_id": payee_id,
@@ -264,6 +279,7 @@ class ChecksResource(SyncAPIResource):
         expense_lines: Iterable[check_update_params.ExpenseLine] | Omit = omit,
         is_queued_for_print: bool | Omit = omit,
         item_group_lines: Iterable[check_update_params.ItemGroupLine] | Omit = omit,
+        item_line_order: List[Literal["item_line", "item_group_line"]] | Omit = omit,
         item_lines: Iterable[check_update_params.ItemLine] | Omit = omit,
         memo: str | Omit = omit,
         payee_id: str | Omit = omit,
@@ -377,6 +393,22 @@ class ChecksResource(SyncAPIResource):
               3. To leave the entire list unchanged, omit both `itemGroupLines` and
                  `itemLines`.
 
+          item_line_order: To insert entries anywhere on the check, preserve existing entries' relative
+              order and send an array with one string per listed item line or group
+              (`item_line` for the next in `itemLines` or `item_group_line` for the next in
+              `itemGroupLines`).
+
+              **IMPORTANT**: Count each group once. Do not count `expenseLines` or lines
+              inside groups. Conductor returns HTTP `400` (`INVALID_PARAMETERS`) for invalid
+              values or counts. Keep existing entries in the order last returned in
+              `itemLineOrder`. Otherwise, QuickBooks Desktop rejects the entire update (error
+              `3290`, HTTP `502`, `QBD_REQUEST_ERROR`).
+
+              **NOTE**: Without `itemLineOrder`, existing entries keep their order. Each added
+              item line goes directly after the previous entry in `itemLines`, or first if
+              none precedes it. Each added item group line goes directly before the next
+              existing entry in `itemGroupLines`, or last if none follows.
+
           item_lines: The check's item lines, each representing the purchase of a specific item or
               service.
 
@@ -446,6 +478,7 @@ class ChecksResource(SyncAPIResource):
                     "expense_lines": expense_lines,
                     "is_queued_for_print": is_queued_for_print,
                     "item_group_lines": item_group_lines,
+                    "item_line_order": item_line_order,
                     "item_lines": item_lines,
                     "memo": memo,
                     "payee_id": payee_id,
@@ -1015,6 +1048,7 @@ class AsyncChecksResource(AsyncAPIResource):
         external_id: str | Omit = omit,
         is_queued_for_print: bool | Omit = omit,
         item_group_lines: Iterable[check_create_params.ItemGroupLine] | Omit = omit,
+        item_line_order: List[Literal["item_line", "item_group_line"]] | Omit = omit,
         item_lines: Iterable[check_create_params.ItemLine] | Omit = omit,
         memo: str | Omit = omit,
         payee_id: str | Omit = omit,
@@ -1073,6 +1107,18 @@ class AsyncChecksResource(AsyncAPIResource):
               bundled together because they are commonly purchased together or grouped for
               faster entry.
 
+          item_line_order: An array that sets the order of the check's item lines and item group lines,
+              with one string per entry (`item_line` for the next entry in `itemLines` or
+              `item_group_line` for the next in `itemGroupLines`).
+
+              **NOTE**: Without `itemLineOrder`, QuickBooks Desktop places all entries in
+              `itemLines` before those in `itemGroupLines`. The response shows the saved order
+              in `itemLineOrder`.
+
+              **IMPORTANT**: Count each group once. Do not count `expenseLines` or lines
+              inside groups. Conductor returns HTTP `400` (`INVALID_PARAMETERS`) if a value is
+              invalid or its count differs from its array's length.
+
           item_lines: The check's item lines, each representing the purchase of a specific item or
               service.
 
@@ -1124,6 +1170,7 @@ class AsyncChecksResource(AsyncAPIResource):
                     "external_id": external_id,
                     "is_queued_for_print": is_queued_for_print,
                     "item_group_lines": item_group_lines,
+                    "item_line_order": item_line_order,
                     "item_lines": item_lines,
                     "memo": memo,
                     "payee_id": payee_id,
@@ -1211,6 +1258,7 @@ class AsyncChecksResource(AsyncAPIResource):
         expense_lines: Iterable[check_update_params.ExpenseLine] | Omit = omit,
         is_queued_for_print: bool | Omit = omit,
         item_group_lines: Iterable[check_update_params.ItemGroupLine] | Omit = omit,
+        item_line_order: List[Literal["item_line", "item_group_line"]] | Omit = omit,
         item_lines: Iterable[check_update_params.ItemLine] | Omit = omit,
         memo: str | Omit = omit,
         payee_id: str | Omit = omit,
@@ -1324,6 +1372,22 @@ class AsyncChecksResource(AsyncAPIResource):
               3. To leave the entire list unchanged, omit both `itemGroupLines` and
                  `itemLines`.
 
+          item_line_order: To insert entries anywhere on the check, preserve existing entries' relative
+              order and send an array with one string per listed item line or group
+              (`item_line` for the next in `itemLines` or `item_group_line` for the next in
+              `itemGroupLines`).
+
+              **IMPORTANT**: Count each group once. Do not count `expenseLines` or lines
+              inside groups. Conductor returns HTTP `400` (`INVALID_PARAMETERS`) for invalid
+              values or counts. Keep existing entries in the order last returned in
+              `itemLineOrder`. Otherwise, QuickBooks Desktop rejects the entire update (error
+              `3290`, HTTP `502`, `QBD_REQUEST_ERROR`).
+
+              **NOTE**: Without `itemLineOrder`, existing entries keep their order. Each added
+              item line goes directly after the previous entry in `itemLines`, or first if
+              none precedes it. Each added item group line goes directly before the next
+              existing entry in `itemGroupLines`, or last if none follows.
+
           item_lines: The check's item lines, each representing the purchase of a specific item or
               service.
 
@@ -1393,6 +1457,7 @@ class AsyncChecksResource(AsyncAPIResource):
                     "expense_lines": expense_lines,
                     "is_queued_for_print": is_queued_for_print,
                     "item_group_lines": item_group_lines,
+                    "item_line_order": item_line_order,
                     "item_lines": item_lines,
                     "memo": memo,
                     "payee_id": payee_id,

@@ -438,6 +438,16 @@ class JournalEntry(BaseModel):
     currency for a transaction that was originally recorded in a foreign currency.
     """
 
+    line_order: List[Literal["debit", "credit"]] = FieldInfo(alias="lineOrder")
+    """
+    An array with one string per debit or credit line, from top to bottom on the
+    journal entry (`debit` for the next entry in `debitLines` or `credit` for the
+    next in `creditLines`).
+
+    **NOTE**: `lineOrder` is always present and is `[]` when both arrays are empty,
+    including when `includeLineItems=false`.
+    """
+
     object_type: Literal["qbd_journal_entry"] = FieldInfo(alias="objectType")
     """The type of object. This value is always `"qbd_journal_entry"`."""
 

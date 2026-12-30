@@ -85,6 +85,7 @@ class TestInvoices:
                     "unit_of_measure": "Each",
                 }
             ],
+            line_order=["line", "line_group", "line"],
             lines=[
                 {
                     "amount": "1000.00",
@@ -303,6 +304,7 @@ class TestInvoices:
                     "unit_of_measure": "Each",
                 }
             ],
+            line_order=["line", "line_group", "line"],
             lines=[
                 {
                     "id": "456DEF-1234567890",
@@ -722,6 +724,7 @@ class TestAsyncInvoices:
                     "unit_of_measure": "Each",
                 }
             ],
+            line_order=["line", "line_group", "line"],
             lines=[
                 {
                     "amount": "1000.00",
@@ -940,6 +943,7 @@ class TestAsyncInvoices:
                     "unit_of_measure": "Each",
                 }
             ],
+            line_order=["line", "line_group", "line"],
             lines=[
                 {
                     "id": "456DEF-1234567890",

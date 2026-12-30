@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
-from typing import Union, Iterable
+from typing import List, Union, Iterable
 from datetime import date
+from typing_extensions import Literal
 
 import httpx
 
@@ -65,6 +66,7 @@ class CreditCardChargesResource(SyncAPIResource):
         expense_lines: Iterable[credit_card_charge_create_params.ExpenseLine] | Omit = omit,
         external_id: str | Omit = omit,
         item_group_lines: Iterable[credit_card_charge_create_params.ItemGroupLine] | Omit = omit,
+        item_line_order: List[Literal["item_line", "item_group_line"]] | Omit = omit,
         item_lines: Iterable[credit_card_charge_create_params.ItemLine] | Omit = omit,
         memo: str | Omit = omit,
         payee_id: str | Omit = omit,
@@ -105,6 +107,18 @@ class CreditCardChargesResource(SyncAPIResource):
           item_group_lines: The credit card charge's item group lines, each representing a predefined set of
               items bundled together because they are commonly purchased together or grouped
               for faster entry.
+
+          item_line_order: An array that sets the order of the credit card charge's item lines and item
+              group lines, with one string per entry (`item_line` for the next entry in
+              `itemLines` or `item_group_line` for the next in `itemGroupLines`).
+
+              **NOTE**: Without `itemLineOrder`, QuickBooks Desktop places all entries in
+              `itemLines` before those in `itemGroupLines`. The response shows the saved order
+              in `itemLineOrder`.
+
+              **IMPORTANT**: Count each group once. Do not count `expenseLines` or lines
+              inside groups. Conductor returns HTTP `400` (`INVALID_PARAMETERS`) if a value is
+              invalid or its count differs from its array's length.
 
           item_lines: The credit card charge's item lines, each representing the purchase of a
               specific item or service.
@@ -153,6 +167,7 @@ class CreditCardChargesResource(SyncAPIResource):
                     "expense_lines": expense_lines,
                     "external_id": external_id,
                     "item_group_lines": item_group_lines,
+                    "item_line_order": item_line_order,
                     "item_lines": item_lines,
                     "memo": memo,
                     "payee_id": payee_id,
@@ -238,6 +253,7 @@ class CreditCardChargesResource(SyncAPIResource):
         exchange_rate: float | Omit = omit,
         expense_lines: Iterable[credit_card_charge_update_params.ExpenseLine] | Omit = omit,
         item_group_lines: Iterable[credit_card_charge_update_params.ItemGroupLine] | Omit = omit,
+        item_line_order: List[Literal["item_line", "item_group_line"]] | Omit = omit,
         item_lines: Iterable[credit_card_charge_update_params.ItemLine] | Omit = omit,
         memo: str | Omit = omit,
         payee_id: str | Omit = omit,
@@ -336,6 +352,22 @@ class CreditCardChargesResource(SyncAPIResource):
               3. To leave the entire list unchanged, omit both `itemGroupLines` and
                  `itemLines`.
 
+          item_line_order: To insert entries anywhere on the credit card charge, preserve existing entries'
+              relative order and send an array with one string per listed item line or group
+              (`item_line` for the next in `itemLines` or `item_group_line` for the next in
+              `itemGroupLines`).
+
+              **IMPORTANT**: Count each group once. Do not count `expenseLines` or lines
+              inside groups. Conductor returns HTTP `400` (`INVALID_PARAMETERS`) for invalid
+              values or counts. Keep existing entries in the order last returned in
+              `itemLineOrder`. Otherwise, QuickBooks Desktop rejects the entire update (error
+              `3290`, HTTP `502`, `QBD_REQUEST_ERROR`).
+
+              **NOTE**: Without `itemLineOrder`, existing entries keep their order. Each added
+              item line goes directly after the previous entry in `itemLines`, or first if
+              none precedes it. Each added item group line goes directly before the next
+              existing entry in `itemGroupLines`, or last if none follows.
+
           item_lines: The credit card charge's item lines, each representing the purchase of a
               specific item or service.
 
@@ -401,6 +433,7 @@ class CreditCardChargesResource(SyncAPIResource):
                     "exchange_rate": exchange_rate,
                     "expense_lines": expense_lines,
                     "item_group_lines": item_group_lines,
+                    "item_line_order": item_line_order,
                     "item_lines": item_lines,
                     "memo": memo,
                     "payee_id": payee_id,
@@ -961,6 +994,7 @@ class AsyncCreditCardChargesResource(AsyncAPIResource):
         expense_lines: Iterable[credit_card_charge_create_params.ExpenseLine] | Omit = omit,
         external_id: str | Omit = omit,
         item_group_lines: Iterable[credit_card_charge_create_params.ItemGroupLine] | Omit = omit,
+        item_line_order: List[Literal["item_line", "item_group_line"]] | Omit = omit,
         item_lines: Iterable[credit_card_charge_create_params.ItemLine] | Omit = omit,
         memo: str | Omit = omit,
         payee_id: str | Omit = omit,
@@ -1001,6 +1035,18 @@ class AsyncCreditCardChargesResource(AsyncAPIResource):
           item_group_lines: The credit card charge's item group lines, each representing a predefined set of
               items bundled together because they are commonly purchased together or grouped
               for faster entry.
+
+          item_line_order: An array that sets the order of the credit card charge's item lines and item
+              group lines, with one string per entry (`item_line` for the next entry in
+              `itemLines` or `item_group_line` for the next in `itemGroupLines`).
+
+              **NOTE**: Without `itemLineOrder`, QuickBooks Desktop places all entries in
+              `itemLines` before those in `itemGroupLines`. The response shows the saved order
+              in `itemLineOrder`.
+
+              **IMPORTANT**: Count each group once. Do not count `expenseLines` or lines
+              inside groups. Conductor returns HTTP `400` (`INVALID_PARAMETERS`) if a value is
+              invalid or its count differs from its array's length.
 
           item_lines: The credit card charge's item lines, each representing the purchase of a
               specific item or service.
@@ -1049,6 +1095,7 @@ class AsyncCreditCardChargesResource(AsyncAPIResource):
                     "expense_lines": expense_lines,
                     "external_id": external_id,
                     "item_group_lines": item_group_lines,
+                    "item_line_order": item_line_order,
                     "item_lines": item_lines,
                     "memo": memo,
                     "payee_id": payee_id,
@@ -1134,6 +1181,7 @@ class AsyncCreditCardChargesResource(AsyncAPIResource):
         exchange_rate: float | Omit = omit,
         expense_lines: Iterable[credit_card_charge_update_params.ExpenseLine] | Omit = omit,
         item_group_lines: Iterable[credit_card_charge_update_params.ItemGroupLine] | Omit = omit,
+        item_line_order: List[Literal["item_line", "item_group_line"]] | Omit = omit,
         item_lines: Iterable[credit_card_charge_update_params.ItemLine] | Omit = omit,
         memo: str | Omit = omit,
         payee_id: str | Omit = omit,
@@ -1232,6 +1280,22 @@ class AsyncCreditCardChargesResource(AsyncAPIResource):
               3. To leave the entire list unchanged, omit both `itemGroupLines` and
                  `itemLines`.
 
+          item_line_order: To insert entries anywhere on the credit card charge, preserve existing entries'
+              relative order and send an array with one string per listed item line or group
+              (`item_line` for the next in `itemLines` or `item_group_line` for the next in
+              `itemGroupLines`).
+
+              **IMPORTANT**: Count each group once. Do not count `expenseLines` or lines
+              inside groups. Conductor returns HTTP `400` (`INVALID_PARAMETERS`) for invalid
+              values or counts. Keep existing entries in the order last returned in
+              `itemLineOrder`. Otherwise, QuickBooks Desktop rejects the entire update (error
+              `3290`, HTTP `502`, `QBD_REQUEST_ERROR`).
+
+              **NOTE**: Without `itemLineOrder`, existing entries keep their order. Each added
+              item line goes directly after the previous entry in `itemLines`, or first if
+              none precedes it. Each added item group line goes directly before the next
+              existing entry in `itemGroupLines`, or last if none follows.
+
           item_lines: The credit card charge's item lines, each representing the purchase of a
               specific item or service.
 
@@ -1297,6 +1361,7 @@ class AsyncCreditCardChargesResource(AsyncAPIResource):
                     "exchange_rate": exchange_rate,
                     "expense_lines": expense_lines,
                     "item_group_lines": item_group_lines,
+                    "item_line_order": item_line_order,
                     "item_lines": item_lines,
                     "memo": memo,
                     "payee_id": payee_id,

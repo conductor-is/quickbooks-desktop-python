@@ -1414,6 +1414,17 @@ class Check(BaseModel):
     faster entry.
     """
 
+    item_line_order: List[Literal["item_line", "item_group_line"]] = FieldInfo(alias="itemLineOrder")
+    """
+    An array with one string per item line or item group line, from top to bottom on
+    the check (`item_line` for the next entry in `itemLines` or `item_group_line`
+    for the next in `itemGroupLines`).
+
+    **NOTE**: Each group counts once. `itemLineOrder` is always present and is `[]`
+    when both arrays are empty, including when `includeLineItems=false`.
+    `expenseLines` form a separate list.
+    """
+
     item_lines: List[ItemLine] = FieldInfo(alias="itemLines")
     """
     The check's item lines, each representing the purchase of a specific item or
