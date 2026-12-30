@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from typing import Union, Iterable
+from typing import List, Union, Iterable
 from datetime import date
-from typing_extensions import Required, Annotated, TypedDict
+from typing_extensions import Literal, Required, Annotated, TypedDict
 
 from ..._utils import PropertyInfo
 
@@ -95,6 +95,27 @@ class CreditMemoCreateParams(TypedDict, total=False):
 
     **IMPORTANT**: You must specify `lines`, `lineGroups`, or both when creating a
     credit memo.
+    """
+
+    line_order: Annotated[List[Literal["line", "line_group"]], PropertyInfo(alias="lineOrder")]
+    """Use this array to choose where line items and groups appear on the credit memo.
+
+    `lineOrder` lists one value for each row, from top to bottom. `line` means the
+    next row in `lines`. `line_group` means the next row in `lineGroups`.
+
+    For example, `lineGroups` lists groups A and B. `lines` lists A's service
+    charge, then B's. To put each charge directly below its group, set `lineOrder`
+    to `["line_group", "line", "line_group", "line"]`. The four rows are
+    `lineGroups[0]`, `lines[0]`, `lineGroups[1]`, and `lines[1]`.
+
+    **IMPORTANT**: Include one `line` per row in `lines` and one `line_group` per
+    group in `lineGroups`. Do not count lines inside groups. Conductor rejects other
+    values or incorrect counts with HTTP `400` (`INVALID_PARAMETERS`) before
+    contacting QuickBooks Desktop.
+
+    **NOTE**: If you omit `lineOrder`, QuickBooks Desktop places all rows from
+    `lines` before those from `lineGroups`. Check `lineOrder` in the response to
+    verify the stored order.
     """
 
     lines: Iterable[Line]

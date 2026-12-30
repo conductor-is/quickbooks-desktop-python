@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Union, Iterable
+from typing import List, Union, Iterable
 from datetime import date
 from typing_extensions import Literal, Required, Annotated, TypedDict
 
@@ -66,6 +66,27 @@ class JournalEntryCreateParams(TypedDict, total=False):
     """
     Indicates whether this journal entry is an adjustment made in the company's home
     currency for a transaction that was originally recorded in a foreign currency.
+    """
+
+    line_order: Annotated[List[Literal["debit", "credit"]], PropertyInfo(alias="lineOrder")]
+    """
+    Use this array to choose where debit and credit lines appear on the journal
+    entry. `lineOrder` lists one value for each row, from top to bottom. `debit`
+    means the next row in `debitLines`. `credit` means the next row in
+    `creditLines`.
+
+    For example, suppose `creditLines` and `debitLines` each contain two rows. To
+    put a credit directly above each debit, set `lineOrder` to
+    `["credit", "debit", "credit", "debit"]`. The four rows are `creditLines[0]`,
+    `debitLines[0]`, `creditLines[1]`, and `debitLines[1]`.
+
+    **IMPORTANT**: Include one `debit` per row in `debitLines` and one `credit` per
+    row in `creditLines`. Conductor rejects other values or incorrect counts with
+    HTTP `400` (`INVALID_PARAMETERS`) before contacting QuickBooks Desktop.
+
+    **NOTE**: If you omit `lineOrder`, QuickBooks Desktop places all rows from
+    `debitLines` before those from `creditLines`. Check `lineOrder` in the response
+    to verify the stored order.
     """
 
     ref_number: Annotated[str, PropertyInfo(alias="refNumber")]

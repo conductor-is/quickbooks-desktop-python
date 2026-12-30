@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Union, Iterable
+from typing import List, Union, Iterable
 from datetime import date
 from typing_extensions import Literal, Required, Annotated, TypedDict
 
@@ -89,6 +89,32 @@ class CreditCardChargeUpdateParams(TypedDict, total=False):
 
     3. To leave the entire list unchanged, omit both `itemGroupLines` and
        `itemLines`.
+    """
+
+    item_line_order: Annotated[List[Literal["item_line", "item_group_line"]], PropertyInfo(alias="itemLineOrder")]
+    """
+    Use this array to choose where new item lines and groups appear on the credit
+    card charge. `itemLineOrder` lists one value per row you keep or add, from top
+    to bottom. `item_line` means the next row in `itemLines`. `item_group_line`
+    means the next row in `itemGroupLines`.
+
+    For example, `itemGroupLines` lists groups A and B. `itemLines` lists A's
+    service charge, then B's. Set each charge's `id` to `-1`. To put each charge
+    directly below its group, set `itemLineOrder` to
+    `["item_group_line", "item_line", "item_group_line", "item_line"]`. The four
+    rows are `itemGroupLines[0]`, `itemLines[0]`, `itemGroupLines[1]`, and
+    `itemLines[1]`.
+
+    **IMPORTANT**: You choose only where new rows go. Keep existing rows in the
+    relative order last returned in `itemLineOrder`. Otherwise, QuickBooks Desktop
+    rejects the entire update (error `3290`, HTTP `502`, `QBD_REQUEST_ERROR`). Each
+    group counts once. Do not count its lines or `expenseLines`. Invalid values or
+    counts return HTTP `400` (`INVALID_PARAMETERS`).
+
+    **NOTE**: Without `itemLineOrder`, a new line immediately follows the line you
+    list before it in `itemLines`. If listed first in `itemLines`, it goes first. A
+    new group goes directly before the next existing group you list in
+    `itemGroupLines`. If there is none, it goes last.
     """
 
     item_lines: Annotated[Iterable[ItemLine], PropertyInfo(alias="itemLines")]

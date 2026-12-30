@@ -1816,6 +1816,24 @@ class SalesReceipt(BaseModel):
     related items.
     """
 
+    line_order: List[Literal["line", "line_group"]] = FieldInfo(alias="lineOrder")
+    """
+    This array shows the order in which QuickBooks Desktop stores the sales
+    receipt's line items and groups. `lineOrder` lists one value for each row, from
+    top to bottom. `line` means the next row in `lines`. `line_group` means the next
+    row in `lineGroups`.
+
+    For example, `lineGroups` lists groups A and B. `lines` lists A's service
+    charge, then B's. If `lineOrder` is
+    `["line_group", "line", "line_group", "line"]`, the four rows are
+    `lineGroups[0]`, `lines[0]`, `lineGroups[1]`, and `lines[1]`. Each charge
+    appears directly below its group.
+
+    **NOTE**: Each group counts once. `lineOrder` excludes lines inside groups.
+    Every response includes `lineOrder`. It is `[]` when `lines` and `lineGroups`
+    are empty, including when `includeLineItems=false`.
+    """
+
     lines: List[Line]
     """
     The sales receipt's line items, each representing a single product or service
