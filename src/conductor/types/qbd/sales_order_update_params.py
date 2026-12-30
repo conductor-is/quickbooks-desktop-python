@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Union, Iterable
+from typing import List, Union, Iterable
 from datetime import date
 from typing_extensions import Literal, Required, Annotated, TypedDict
 
@@ -101,6 +101,31 @@ class SalesOrderUpdateParams(TypedDict, total=False):
        `-1`.
 
     3. To leave the entire list unchanged, omit both `lineGroups` and `lines`.
+    """
+
+    line_order: Annotated[List[Literal["line", "line_group"]], PropertyInfo(alias="lineOrder")]
+    """
+    Use this array to choose where new line items and groups appear on the sales
+    order. `lineOrder` lists one value per row you keep or add, from top to bottom.
+    `line` means the next row in `lines`. `line_group` means the next row in
+    `lineGroups`.
+
+    For example, `lineGroups` lists groups A and B. `lines` lists A's service
+    charge, then B's. Set each charge's `id` to `-1`. To put each charge directly
+    below its group, set `lineOrder` to
+    `["line_group", "line", "line_group", "line"]`. The four rows are
+    `lineGroups[0]`, `lines[0]`, `lineGroups[1]`, and `lines[1]`.
+
+    **IMPORTANT**: You choose only where new rows go. Keep existing rows in the
+    relative order last returned in `lineOrder`. Otherwise, QuickBooks Desktop
+    rejects the entire update (error `3290`, HTTP `502`, `QBD_REQUEST_ERROR`). Each
+    group counts once. Do not count its lines. Invalid values or counts return HTTP
+    `400` (`INVALID_PARAMETERS`).
+
+    **NOTE**: Without `lineOrder`, a new line immediately follows the line you list
+    before it in `lines`. If listed first in `lines`, it goes first. A new group
+    goes directly before the next existing group you list in `lineGroups`. If there
+    is none, it goes last.
     """
 
     lines: Iterable[Line]

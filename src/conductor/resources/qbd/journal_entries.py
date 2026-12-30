@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
-from typing import Union, Iterable
+from typing import List, Union, Iterable
 from datetime import date
+from typing_extensions import Literal
 
 import httpx
 
@@ -68,6 +69,7 @@ class JournalEntriesResource(SyncAPIResource):
         external_id: str | Omit = omit,
         is_adjustment: bool | Omit = omit,
         is_home_currency_adjustment: bool | Omit = omit,
+        line_order: List[Literal["debit", "credit"]] | Omit = omit,
         ref_number: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -118,6 +120,24 @@ class JournalEntriesResource(SyncAPIResource):
           is_home_currency_adjustment: Indicates whether this journal entry is an adjustment made in the company's home
               currency for a transaction that was originally recorded in a foreign currency.
 
+          line_order: Use this array to choose where debit and credit lines appear on the journal
+              entry. `lineOrder` lists one value for each row, from top to bottom. `debit`
+              means the next row in `debitLines`. `credit` means the next row in
+              `creditLines`.
+
+              For example, suppose `creditLines` and `debitLines` each contain two rows. To
+              put a credit directly above each debit, set `lineOrder` to
+              `["credit", "debit", "credit", "debit"]`. The four rows are `creditLines[0]`,
+              `debitLines[0]`, `creditLines[1]`, and `debitLines[1]`.
+
+              **IMPORTANT**: Include one `debit` per row in `debitLines` and one `credit` per
+              row in `creditLines`. Conductor rejects other values or incorrect counts with
+              HTTP `400` (`INVALID_PARAMETERS`) before contacting QuickBooks Desktop.
+
+              **NOTE**: If you omit `lineOrder`, QuickBooks Desktop places all rows from
+              `debitLines` before those from `creditLines`. Check `lineOrder` in the response
+              to verify the stored order.
+
           ref_number: The case-sensitive user-defined reference number for this journal entry, which
               can be used to identify the transaction in QuickBooks. This value is not
               required to be unique and can be arbitrarily changed by the QuickBooks user.
@@ -148,6 +168,7 @@ class JournalEntriesResource(SyncAPIResource):
                     "external_id": external_id,
                     "is_adjustment": is_adjustment,
                     "is_home_currency_adjustment": is_home_currency_adjustment,
+                    "line_order": line_order,
                     "ref_number": ref_number,
                 },
                 journal_entry_create_params.JournalEntryCreateParams,
@@ -851,6 +872,7 @@ class AsyncJournalEntriesResource(AsyncAPIResource):
         external_id: str | Omit = omit,
         is_adjustment: bool | Omit = omit,
         is_home_currency_adjustment: bool | Omit = omit,
+        line_order: List[Literal["debit", "credit"]] | Omit = omit,
         ref_number: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -901,6 +923,24 @@ class AsyncJournalEntriesResource(AsyncAPIResource):
           is_home_currency_adjustment: Indicates whether this journal entry is an adjustment made in the company's home
               currency for a transaction that was originally recorded in a foreign currency.
 
+          line_order: Use this array to choose where debit and credit lines appear on the journal
+              entry. `lineOrder` lists one value for each row, from top to bottom. `debit`
+              means the next row in `debitLines`. `credit` means the next row in
+              `creditLines`.
+
+              For example, suppose `creditLines` and `debitLines` each contain two rows. To
+              put a credit directly above each debit, set `lineOrder` to
+              `["credit", "debit", "credit", "debit"]`. The four rows are `creditLines[0]`,
+              `debitLines[0]`, `creditLines[1]`, and `debitLines[1]`.
+
+              **IMPORTANT**: Include one `debit` per row in `debitLines` and one `credit` per
+              row in `creditLines`. Conductor rejects other values or incorrect counts with
+              HTTP `400` (`INVALID_PARAMETERS`) before contacting QuickBooks Desktop.
+
+              **NOTE**: If you omit `lineOrder`, QuickBooks Desktop places all rows from
+              `debitLines` before those from `creditLines`. Check `lineOrder` in the response
+              to verify the stored order.
+
           ref_number: The case-sensitive user-defined reference number for this journal entry, which
               can be used to identify the transaction in QuickBooks. This value is not
               required to be unique and can be arbitrarily changed by the QuickBooks user.
@@ -931,6 +971,7 @@ class AsyncJournalEntriesResource(AsyncAPIResource):
                     "external_id": external_id,
                     "is_adjustment": is_adjustment,
                     "is_home_currency_adjustment": is_home_currency_adjustment,
+                    "line_order": line_order,
                     "ref_number": ref_number,
                 },
                 journal_entry_create_params.JournalEntryCreateParams,
