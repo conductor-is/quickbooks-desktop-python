@@ -1432,6 +1432,25 @@ class Bill(BaseModel):
     entry.
     """
 
+    item_line_order: List[Literal["item_line", "item_group_line"]] = FieldInfo(alias="itemLineOrder")
+    """
+    This array shows the order in which QuickBooks Desktop stores the bill's item
+    lines and groups. `itemLineOrder` lists one value for each row, from top to
+    bottom. `item_line` means the next row in `itemLines`. `item_group_line` means
+    the next row in `itemGroupLines`.
+
+    For example, `itemGroupLines` lists groups A and B. `itemLines` lists A's
+    service charge, then B's. If `itemLineOrder` is
+    `["item_group_line", "item_line", "item_group_line", "item_line"]`, the four
+    rows are `itemGroupLines[0]`, `itemLines[0]`, `itemGroupLines[1]`, and
+    `itemLines[1]`. Each charge appears directly below its group.
+
+    **NOTE**: Each group counts once. `itemLineOrder` excludes `expenseLines` and
+    lines inside groups. Every response includes `itemLineOrder`. It is `[]` when
+    `itemLines` and `itemGroupLines` are empty, including when
+    `includeLineItems=false`.
+    """
+
     item_lines: List[ItemLine] = FieldInfo(alias="itemLines")
     """
     The bill's item lines, each representing the purchase of a specific item or

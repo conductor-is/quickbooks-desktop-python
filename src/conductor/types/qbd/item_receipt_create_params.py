@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Union, Iterable
+from typing import List, Union, Iterable
 from datetime import date
 from typing_extensions import Literal, Required, Annotated, TypedDict
 
@@ -56,6 +56,30 @@ class ItemReceiptCreateParams(TypedDict, total=False):
     The item receipt's item group lines, each representing a predefined set of items
     bundled together because they are commonly purchased together or grouped for
     faster entry.
+    """
+
+    item_line_order: Annotated[List[Literal["item_line", "item_group_line"]], PropertyInfo(alias="itemLineOrder")]
+    """Use this array to choose where item lines and groups appear on the item receipt.
+
+    `itemLineOrder` lists one value for each row, from top to bottom. `item_line`
+    means the next row in `itemLines`. `item_group_line` means the next row in
+    `itemGroupLines`.
+
+    For example, `itemGroupLines` lists groups A and B. `itemLines` lists A's
+    service charge, then B's. To put each charge directly below its group, set
+    `itemLineOrder` to
+    `["item_group_line", "item_line", "item_group_line", "item_line"]`. The four
+    rows are `itemGroupLines[0]`, `itemLines[0]`, `itemGroupLines[1]`, and
+    `itemLines[1]`.
+
+    **IMPORTANT**: Include one `item_line` per row in `itemLines` and one
+    `item_group_line` per group in `itemGroupLines`. Do not count `expenseLines` or
+    lines inside groups. Conductor rejects other values or incorrect counts with
+    HTTP `400` (`INVALID_PARAMETERS`) before contacting QuickBooks Desktop.
+
+    **NOTE**: If you omit `itemLineOrder`, QuickBooks Desktop places all rows from
+    `itemLines` before those from `itemGroupLines`. Check `itemLineOrder` in the
+    response to verify the stored order.
     """
 
     item_lines: Annotated[Iterable[ItemLine], PropertyInfo(alias="itemLines")]

@@ -77,6 +77,7 @@ class TestCreditMemos:
                     "unit_of_measure": "Each",
                 }
             ],
+            line_order=["line_group", "line", "line_group", "line"],
             lines=[
                 {
                     "amount": "1000.00",
@@ -281,6 +282,7 @@ class TestCreditMemos:
                     "unit_of_measure": "Each",
                 }
             ],
+            line_order=["line_group", "line", "line_group", "line"],
             lines=[
                 {
                     "id": "456DEF-1234567890",
@@ -689,6 +691,7 @@ class TestAsyncCreditMemos:
                     "unit_of_measure": "Each",
                 }
             ],
+            line_order=["line_group", "line", "line_group", "line"],
             lines=[
                 {
                     "amount": "1000.00",
@@ -893,6 +896,7 @@ class TestAsyncCreditMemos:
                     "unit_of_measure": "Each",
                 }
             ],
+            line_order=["line_group", "line", "line_group", "line"],
             lines=[
                 {
                     "id": "456DEF-1234567890",
