@@ -438,6 +438,22 @@ class JournalEntry(BaseModel):
     currency for a transaction that was originally recorded in a foreign currency.
     """
 
+    line_order: List[Literal["debit", "credit"]] = FieldInfo(alias="lineOrder")
+    """
+    This array shows the order in which QuickBooks Desktop stores the journal
+    entry's debit and credit lines. `lineOrder` lists one value for each row, from
+    top to bottom. `debit` means the next row in `debitLines`. `credit` means the
+    next row in `creditLines`.
+
+    For example, suppose `creditLines` and `debitLines` each contain two rows. If
+    `lineOrder` is `["credit", "debit", "credit", "debit"]`, the four rows are
+    `creditLines[0]`, `debitLines[0]`, `creditLines[1]`, and `debitLines[1]`. The
+    form shows a credit directly above each debit.
+
+    **NOTE**: Every response includes `lineOrder`. It is `[]` when `debitLines` and
+    `creditLines` are empty, including when `includeLineItems=false`.
+    """
+
     object_type: Literal["qbd_journal_entry"] = FieldInfo(alias="objectType")
     """The type of object. This value is always `"qbd_journal_entry"`."""
 

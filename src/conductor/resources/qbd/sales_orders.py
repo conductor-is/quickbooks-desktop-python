@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Union, Iterable
+from typing import List, Union, Iterable
 from datetime import date
 from typing_extensions import Literal
 
@@ -72,6 +72,7 @@ class SalesOrdersResource(SyncAPIResource):
         is_queued_for_email: bool | Omit = omit,
         is_queued_for_print: bool | Omit = omit,
         line_groups: Iterable[sales_order_create_params.LineGroup] | Omit = omit,
+        line_order: List[Literal["line", "line_group"]] | Omit = omit,
         lines: Iterable[sales_order_create_params.Line] | Omit = omit,
         memo: str | Omit = omit,
         other_custom_field: str | Omit = omit,
@@ -146,6 +147,24 @@ class SalesOrdersResource(SyncAPIResource):
 
               **IMPORTANT**: You must specify `lines`, `lineGroups`, or both when creating a
               sales order.
+
+          line_order: Use this array to choose where line items and groups appear on the sales order.
+              `lineOrder` lists one value for each row, from top to bottom. `line` means the
+              next row in `lines`. `line_group` means the next row in `lineGroups`.
+
+              For example, `lineGroups` lists groups A and B. `lines` lists A's service
+              charge, then B's. To put each charge directly below its group, set `lineOrder`
+              to `["line_group", "line", "line_group", "line"]`. The four rows are
+              `lineGroups[0]`, `lines[0]`, `lineGroups[1]`, and `lines[1]`.
+
+              **IMPORTANT**: Include one `line` per row in `lines` and one `line_group` per
+              group in `lineGroups`. Do not count lines inside groups. Conductor rejects other
+              values or incorrect counts with HTTP `400` (`INVALID_PARAMETERS`) before
+              contacting QuickBooks Desktop.
+
+              **NOTE**: If you omit `lineOrder`, QuickBooks Desktop places all rows from
+              `lines` before those from `lineGroups`. Check `lineOrder` in the response to
+              verify the stored order.
 
           lines: The sales order's line items, each representing a single product or service
               ordered.
@@ -249,6 +268,7 @@ class SalesOrdersResource(SyncAPIResource):
                     "is_queued_for_email": is_queued_for_email,
                     "is_queued_for_print": is_queued_for_print,
                     "line_groups": line_groups,
+                    "line_order": line_order,
                     "lines": lines,
                     "memo": memo,
                     "other_custom_field": other_custom_field,
@@ -351,6 +371,7 @@ class SalesOrdersResource(SyncAPIResource):
         is_queued_for_email: bool | Omit = omit,
         is_queued_for_print: bool | Omit = omit,
         line_groups: Iterable[sales_order_update_params.LineGroup] | Omit = omit,
+        line_order: List[Literal["line", "line_group"]] | Omit = omit,
         lines: Iterable[sales_order_update_params.Line] | Omit = omit,
         memo: str | Omit = omit,
         other_custom_field: str | Omit = omit,
@@ -456,6 +477,28 @@ class SalesOrdersResource(SyncAPIResource):
                  `-1`.
 
               3. To leave the entire list unchanged, omit both `lineGroups` and `lines`.
+
+          line_order: Use this array to choose where new line items and groups appear on the sales
+              order. `lineOrder` lists one value per row you keep or add, from top to bottom.
+              `line` means the next row in `lines`. `line_group` means the next row in
+              `lineGroups`.
+
+              For example, `lineGroups` lists groups A and B. `lines` lists A's service
+              charge, then B's. Set each charge's `id` to `-1`. To put each charge directly
+              below its group, set `lineOrder` to
+              `["line_group", "line", "line_group", "line"]`. The four rows are
+              `lineGroups[0]`, `lines[0]`, `lineGroups[1]`, and `lines[1]`.
+
+              **IMPORTANT**: You choose only where new rows go. Keep existing rows in the
+              relative order last returned in `lineOrder`. Otherwise, QuickBooks Desktop
+              rejects the entire update (error `3290`, HTTP `502`, `QBD_REQUEST_ERROR`). Each
+              group counts once. Do not count its lines. Invalid values or counts return HTTP
+              `400` (`INVALID_PARAMETERS`).
+
+              **NOTE**: Without `lineOrder`, a new line immediately follows the line you list
+              before it in `lines`. If listed first in `lines`, it goes first. A new group
+              goes directly before the next existing group you list in `lineGroups`. If there
+              is none, it goes last.
 
           lines: The sales order's line items, each representing a single product or service
               ordered.
@@ -574,6 +617,7 @@ class SalesOrdersResource(SyncAPIResource):
                     "is_queued_for_email": is_queued_for_email,
                     "is_queued_for_print": is_queued_for_print,
                     "line_groups": line_groups,
+                    "line_order": line_order,
                     "lines": lines,
                     "memo": memo,
                     "other_custom_field": other_custom_field,
@@ -1104,6 +1148,7 @@ class AsyncSalesOrdersResource(AsyncAPIResource):
         is_queued_for_email: bool | Omit = omit,
         is_queued_for_print: bool | Omit = omit,
         line_groups: Iterable[sales_order_create_params.LineGroup] | Omit = omit,
+        line_order: List[Literal["line", "line_group"]] | Omit = omit,
         lines: Iterable[sales_order_create_params.Line] | Omit = omit,
         memo: str | Omit = omit,
         other_custom_field: str | Omit = omit,
@@ -1178,6 +1223,24 @@ class AsyncSalesOrdersResource(AsyncAPIResource):
 
               **IMPORTANT**: You must specify `lines`, `lineGroups`, or both when creating a
               sales order.
+
+          line_order: Use this array to choose where line items and groups appear on the sales order.
+              `lineOrder` lists one value for each row, from top to bottom. `line` means the
+              next row in `lines`. `line_group` means the next row in `lineGroups`.
+
+              For example, `lineGroups` lists groups A and B. `lines` lists A's service
+              charge, then B's. To put each charge directly below its group, set `lineOrder`
+              to `["line_group", "line", "line_group", "line"]`. The four rows are
+              `lineGroups[0]`, `lines[0]`, `lineGroups[1]`, and `lines[1]`.
+
+              **IMPORTANT**: Include one `line` per row in `lines` and one `line_group` per
+              group in `lineGroups`. Do not count lines inside groups. Conductor rejects other
+              values or incorrect counts with HTTP `400` (`INVALID_PARAMETERS`) before
+              contacting QuickBooks Desktop.
+
+              **NOTE**: If you omit `lineOrder`, QuickBooks Desktop places all rows from
+              `lines` before those from `lineGroups`. Check `lineOrder` in the response to
+              verify the stored order.
 
           lines: The sales order's line items, each representing a single product or service
               ordered.
@@ -1281,6 +1344,7 @@ class AsyncSalesOrdersResource(AsyncAPIResource):
                     "is_queued_for_email": is_queued_for_email,
                     "is_queued_for_print": is_queued_for_print,
                     "line_groups": line_groups,
+                    "line_order": line_order,
                     "lines": lines,
                     "memo": memo,
                     "other_custom_field": other_custom_field,
@@ -1383,6 +1447,7 @@ class AsyncSalesOrdersResource(AsyncAPIResource):
         is_queued_for_email: bool | Omit = omit,
         is_queued_for_print: bool | Omit = omit,
         line_groups: Iterable[sales_order_update_params.LineGroup] | Omit = omit,
+        line_order: List[Literal["line", "line_group"]] | Omit = omit,
         lines: Iterable[sales_order_update_params.Line] | Omit = omit,
         memo: str | Omit = omit,
         other_custom_field: str | Omit = omit,
@@ -1488,6 +1553,28 @@ class AsyncSalesOrdersResource(AsyncAPIResource):
                  `-1`.
 
               3. To leave the entire list unchanged, omit both `lineGroups` and `lines`.
+
+          line_order: Use this array to choose where new line items and groups appear on the sales
+              order. `lineOrder` lists one value per row you keep or add, from top to bottom.
+              `line` means the next row in `lines`. `line_group` means the next row in
+              `lineGroups`.
+
+              For example, `lineGroups` lists groups A and B. `lines` lists A's service
+              charge, then B's. Set each charge's `id` to `-1`. To put each charge directly
+              below its group, set `lineOrder` to
+              `["line_group", "line", "line_group", "line"]`. The four rows are
+              `lineGroups[0]`, `lines[0]`, `lineGroups[1]`, and `lines[1]`.
+
+              **IMPORTANT**: You choose only where new rows go. Keep existing rows in the
+              relative order last returned in `lineOrder`. Otherwise, QuickBooks Desktop
+              rejects the entire update (error `3290`, HTTP `502`, `QBD_REQUEST_ERROR`). Each
+              group counts once. Do not count its lines. Invalid values or counts return HTTP
+              `400` (`INVALID_PARAMETERS`).
+
+              **NOTE**: Without `lineOrder`, a new line immediately follows the line you list
+              before it in `lines`. If listed first in `lines`, it goes first. A new group
+              goes directly before the next existing group you list in `lineGroups`. If there
+              is none, it goes last.
 
           lines: The sales order's line items, each representing a single product or service
               ordered.
@@ -1606,6 +1693,7 @@ class AsyncSalesOrdersResource(AsyncAPIResource):
                     "is_queued_for_email": is_queued_for_email,
                     "is_queued_for_print": is_queued_for_print,
                     "line_groups": line_groups,
+                    "line_order": line_order,
                     "lines": lines,
                     "memo": memo,
                     "other_custom_field": other_custom_field,

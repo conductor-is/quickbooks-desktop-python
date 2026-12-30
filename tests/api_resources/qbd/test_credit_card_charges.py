@@ -76,6 +76,7 @@ class TestCreditCardCharges:
                     "unit_of_measure": "Each",
                 }
             ],
+            item_line_order=["item_group_line", "item_line", "item_group_line", "item_line"],
             item_lines=[
                 {
                     "amount": "1000.00",
@@ -258,6 +259,7 @@ class TestCreditCardCharges:
                     "unit_of_measure": "Each",
                 }
             ],
+            item_line_order=["item_group_line", "item_line", "item_group_line", "item_line"],
             item_lines=[
                 {
                     "id": "456DEF-1234567890",
@@ -643,6 +645,7 @@ class TestAsyncCreditCardCharges:
                     "unit_of_measure": "Each",
                 }
             ],
+            item_line_order=["item_group_line", "item_line", "item_group_line", "item_line"],
             item_lines=[
                 {
                     "amount": "1000.00",
@@ -825,6 +828,7 @@ class TestAsyncCreditCardCharges:
                     "unit_of_measure": "Each",
                 }
             ],
+            item_line_order=["item_group_line", "item_line", "item_group_line", "item_line"],
             item_lines=[
                 {
                     "id": "456DEF-1234567890",
