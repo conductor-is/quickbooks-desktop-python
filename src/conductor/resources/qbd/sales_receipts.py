@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
-from typing import Union, Iterable
+from typing import List, Union, Iterable
 from datetime import date
+from typing_extensions import Literal
 
 import httpx
 
@@ -75,6 +76,7 @@ class SalesReceiptsResource(SyncAPIResource):
         is_queued_for_email: bool | Omit = omit,
         is_queued_for_print: bool | Omit = omit,
         line_groups: Iterable[sales_receipt_create_params.LineGroup] | Omit = omit,
+        line_order: List[Literal["line", "line_group"]] | Omit = omit,
         lines: Iterable[sales_receipt_create_params.Line] | Omit = omit,
         memo: str | Omit = omit,
         other_custom_field: str | Omit = omit,
@@ -164,6 +166,17 @@ class SalesReceiptsResource(SyncAPIResource):
 
               **IMPORTANT**: You must specify `lines`, `lineGroups`, or both when creating a
               sales receipt.
+
+          line_order: An array that sets the order of the sales receipt's line items and line item
+              groups, with one string per entry (`line` for the next entry in `lines` or
+              `line_group` for the next in `lineGroups`).
+
+              **NOTE**: Without `lineOrder`, QuickBooks Desktop places all entries in `lines`
+              before those in `lineGroups`. The response shows the saved order in `lineOrder`.
+
+              **IMPORTANT**: Count each group once. Do not count lines inside groups.
+              Conductor returns HTTP `400` (`INVALID_PARAMETERS`) if a value is invalid or its
+              count differs from its array's length.
 
           lines: The sales receipt's line items, each representing a single product or service
               sold.
@@ -272,6 +285,7 @@ class SalesReceiptsResource(SyncAPIResource):
                     "is_queued_for_email": is_queued_for_email,
                     "is_queued_for_print": is_queued_for_print,
                     "line_groups": line_groups,
+                    "line_order": line_order,
                     "lines": lines,
                     "memo": memo,
                     "other_custom_field": other_custom_field,
@@ -370,6 +384,7 @@ class SalesReceiptsResource(SyncAPIResource):
         is_queued_for_email: bool | Omit = omit,
         is_queued_for_print: bool | Omit = omit,
         line_groups: Iterable[sales_receipt_update_params.LineGroup] | Omit = omit,
+        line_order: List[Literal["line", "line_group"]] | Omit = omit,
         lines: Iterable[sales_receipt_update_params.Line] | Omit = omit,
         memo: str | Omit = omit,
         other_custom_field: str | Omit = omit,
@@ -484,6 +499,21 @@ class SalesReceiptsResource(SyncAPIResource):
                  `-1`.
 
               3. To leave the entire list unchanged, omit both `lineGroups` and `lines`.
+
+          line_order: To insert entries anywhere on the sales receipt, preserve existing entries'
+              relative order and send an array with one string per listed line item or group
+              (`line` for the next in `lines` or `line_group` for the next in `lineGroups`).
+
+              **IMPORTANT**: Count each group once. Do not count lines inside groups.
+              Conductor returns HTTP `400` (`INVALID_PARAMETERS`) for invalid values or
+              counts. Keep existing entries in the order last returned in `lineOrder`.
+              Otherwise, QuickBooks Desktop rejects the entire update (error `3290`, HTTP
+              `502`, `QBD_REQUEST_ERROR`).
+
+              **NOTE**: Without `lineOrder`, existing entries keep their order. Each added
+              line item goes directly after the previous entry in `lines`, or first if none
+              precedes it. Each added group goes directly before the next existing entry in
+              `lineGroups`, or last if none follows.
 
           lines: The sales receipt's line items, each representing a single product or service
               sold.
@@ -602,6 +632,7 @@ class SalesReceiptsResource(SyncAPIResource):
                     "is_queued_for_email": is_queued_for_email,
                     "is_queued_for_print": is_queued_for_print,
                     "line_groups": line_groups,
+                    "line_order": line_order,
                     "lines": lines,
                     "memo": memo,
                     "other_custom_field": other_custom_field,
@@ -1175,6 +1206,7 @@ class AsyncSalesReceiptsResource(AsyncAPIResource):
         is_queued_for_email: bool | Omit = omit,
         is_queued_for_print: bool | Omit = omit,
         line_groups: Iterable[sales_receipt_create_params.LineGroup] | Omit = omit,
+        line_order: List[Literal["line", "line_group"]] | Omit = omit,
         lines: Iterable[sales_receipt_create_params.Line] | Omit = omit,
         memo: str | Omit = omit,
         other_custom_field: str | Omit = omit,
@@ -1264,6 +1296,17 @@ class AsyncSalesReceiptsResource(AsyncAPIResource):
 
               **IMPORTANT**: You must specify `lines`, `lineGroups`, or both when creating a
               sales receipt.
+
+          line_order: An array that sets the order of the sales receipt's line items and line item
+              groups, with one string per entry (`line` for the next entry in `lines` or
+              `line_group` for the next in `lineGroups`).
+
+              **NOTE**: Without `lineOrder`, QuickBooks Desktop places all entries in `lines`
+              before those in `lineGroups`. The response shows the saved order in `lineOrder`.
+
+              **IMPORTANT**: Count each group once. Do not count lines inside groups.
+              Conductor returns HTTP `400` (`INVALID_PARAMETERS`) if a value is invalid or its
+              count differs from its array's length.
 
           lines: The sales receipt's line items, each representing a single product or service
               sold.
@@ -1372,6 +1415,7 @@ class AsyncSalesReceiptsResource(AsyncAPIResource):
                     "is_queued_for_email": is_queued_for_email,
                     "is_queued_for_print": is_queued_for_print,
                     "line_groups": line_groups,
+                    "line_order": line_order,
                     "lines": lines,
                     "memo": memo,
                     "other_custom_field": other_custom_field,
@@ -1470,6 +1514,7 @@ class AsyncSalesReceiptsResource(AsyncAPIResource):
         is_queued_for_email: bool | Omit = omit,
         is_queued_for_print: bool | Omit = omit,
         line_groups: Iterable[sales_receipt_update_params.LineGroup] | Omit = omit,
+        line_order: List[Literal["line", "line_group"]] | Omit = omit,
         lines: Iterable[sales_receipt_update_params.Line] | Omit = omit,
         memo: str | Omit = omit,
         other_custom_field: str | Omit = omit,
@@ -1584,6 +1629,21 @@ class AsyncSalesReceiptsResource(AsyncAPIResource):
                  `-1`.
 
               3. To leave the entire list unchanged, omit both `lineGroups` and `lines`.
+
+          line_order: To insert entries anywhere on the sales receipt, preserve existing entries'
+              relative order and send an array with one string per listed line item or group
+              (`line` for the next in `lines` or `line_group` for the next in `lineGroups`).
+
+              **IMPORTANT**: Count each group once. Do not count lines inside groups.
+              Conductor returns HTTP `400` (`INVALID_PARAMETERS`) for invalid values or
+              counts. Keep existing entries in the order last returned in `lineOrder`.
+              Otherwise, QuickBooks Desktop rejects the entire update (error `3290`, HTTP
+              `502`, `QBD_REQUEST_ERROR`).
+
+              **NOTE**: Without `lineOrder`, existing entries keep their order. Each added
+              line item goes directly after the previous entry in `lines`, or first if none
+              precedes it. Each added group goes directly before the next existing entry in
+              `lineGroups`, or last if none follows.
 
           lines: The sales receipt's line items, each representing a single product or service
               sold.
@@ -1702,6 +1762,7 @@ class AsyncSalesReceiptsResource(AsyncAPIResource):
                     "is_queued_for_email": is_queued_for_email,
                     "is_queued_for_print": is_queued_for_print,
                     "line_groups": line_groups,
+                    "line_order": line_order,
                     "lines": lines,
                     "memo": memo,
                     "other_custom_field": other_custom_field,

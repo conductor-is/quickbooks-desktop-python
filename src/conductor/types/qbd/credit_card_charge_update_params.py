@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Union, Iterable
+from typing import List, Union, Iterable
 from datetime import date
 from typing_extensions import Literal, Required, Annotated, TypedDict
 
@@ -89,6 +89,25 @@ class CreditCardChargeUpdateParams(TypedDict, total=False):
 
     3. To leave the entire list unchanged, omit both `itemGroupLines` and
        `itemLines`.
+    """
+
+    item_line_order: Annotated[List[Literal["item_line", "item_group_line"]], PropertyInfo(alias="itemLineOrder")]
+    """
+    To insert entries anywhere on the credit card charge, preserve existing entries'
+    relative order and send an array with one string per listed item line or group
+    (`item_line` for the next in `itemLines` or `item_group_line` for the next in
+    `itemGroupLines`).
+
+    **IMPORTANT**: Count each group once. Do not count `expenseLines` or lines
+    inside groups. Conductor returns HTTP `400` (`INVALID_PARAMETERS`) for invalid
+    values or counts. Keep existing entries in the order last returned in
+    `itemLineOrder`. Otherwise, QuickBooks Desktop rejects the entire update (error
+    `3290`, HTTP `502`, `QBD_REQUEST_ERROR`).
+
+    **NOTE**: Without `itemLineOrder`, existing entries keep their order. Each added
+    item line goes directly after the previous entry in `itemLines`, or first if
+    none precedes it. Each added item group line goes directly before the next
+    existing entry in `itemGroupLines`, or last if none follows.
     """
 
     item_lines: Annotated[Iterable[ItemLine], PropertyInfo(alias="itemLines")]

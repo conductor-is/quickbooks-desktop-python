@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Union, Iterable
+from typing import List, Union, Iterable
 from datetime import date
 from typing_extensions import Literal, Required, Annotated, TypedDict
 
@@ -117,6 +117,24 @@ class SalesReceiptUpdateParams(TypedDict, total=False):
        `-1`.
 
     3. To leave the entire list unchanged, omit both `lineGroups` and `lines`.
+    """
+
+    line_order: Annotated[List[Literal["line", "line_group"]], PropertyInfo(alias="lineOrder")]
+    """
+    To insert entries anywhere on the sales receipt, preserve existing entries'
+    relative order and send an array with one string per listed line item or group
+    (`line` for the next in `lines` or `line_group` for the next in `lineGroups`).
+
+    **IMPORTANT**: Count each group once. Do not count lines inside groups.
+    Conductor returns HTTP `400` (`INVALID_PARAMETERS`) for invalid values or
+    counts. Keep existing entries in the order last returned in `lineOrder`.
+    Otherwise, QuickBooks Desktop rejects the entire update (error `3290`, HTTP
+    `502`, `QBD_REQUEST_ERROR`).
+
+    **NOTE**: Without `lineOrder`, existing entries keep their order. Each added
+    line item goes directly after the previous entry in `lines`, or first if none
+    precedes it. Each added group goes directly before the next existing entry in
+    `lineGroups`, or last if none follows.
     """
 
     lines: Iterable[Line]

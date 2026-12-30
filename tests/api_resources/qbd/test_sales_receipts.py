@@ -107,6 +107,7 @@ class TestSalesReceipts:
                     "unit_of_measure": "Each",
                 }
             ],
+            line_order=["line", "line_group", "line"],
             lines=[
                 {
                     "amount": "1000.00",
@@ -340,6 +341,7 @@ class TestSalesReceipts:
                     "unit_of_measure": "Each",
                 }
             ],
+            line_order=["line", "line_group", "line"],
             lines=[
                 {
                     "id": "456DEF-1234567890",
@@ -776,6 +778,7 @@ class TestAsyncSalesReceipts:
                     "unit_of_measure": "Each",
                 }
             ],
+            line_order=["line", "line_group", "line"],
             lines=[
                 {
                     "amount": "1000.00",
@@ -1009,6 +1012,7 @@ class TestAsyncSalesReceipts:
                     "unit_of_measure": "Each",
                 }
             ],
+            line_order=["line", "line_group", "line"],
             lines=[
                 {
                     "id": "456DEF-1234567890",

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Union, Iterable
+from typing import List, Union, Iterable
 from datetime import date
 from typing_extensions import Literal, Required, Annotated, TypedDict
 
@@ -90,6 +90,20 @@ class EstimateCreateParams(TypedDict, total=False):
 
     **IMPORTANT**: You must specify `lines`, `lineGroups`, or both when creating an
     estimate.
+    """
+
+    line_order: Annotated[List[Literal["line", "line_group"]], PropertyInfo(alias="lineOrder")]
+    """
+    An array that sets the order of the estimate's line items and line item groups,
+    with one string per entry (`line` for the next entry in `lines` or `line_group`
+    for the next in `lineGroups`).
+
+    **NOTE**: Without `lineOrder`, QuickBooks Desktop places all entries in `lines`
+    before those in `lineGroups`. The response shows the saved order in `lineOrder`.
+
+    **IMPORTANT**: Count each group once. Do not count lines inside groups.
+    Conductor returns HTTP `400` (`INVALID_PARAMETERS`) if a value is invalid or its
+    count differs from its array's length.
     """
 
     lines: Iterable[Line]
