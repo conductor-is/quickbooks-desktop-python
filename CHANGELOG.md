@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.7.0](https://github.com/conductor-is/quickbooks-desktop-python/compare/v3.6.0...v3.7.0) (2026-12-30)
+
+
+### Features
+
+* **api:** state and return the order of lines and line groups ([e222f31](https://github.com/conductor-is/quickbooks-desktop-python/commit/e222f31e0143a682ce97e6b773c09bea6ad64985))
+
+
+### Bug Fixes
+
+* **api:** correct the texts on what an update's line arrays remove ([461bb4a](https://github.com/conductor-is/quickbooks-desktop-python/commit/461bb4a52a319f5fb7cb55a010522cc6dc32d0b0))
+
 ## [3.6.0](https://github.com/conductor-is/quickbooks-desktop-python/compare/v3.5.0...v3.6.0) (2026-12-28)
 
 
